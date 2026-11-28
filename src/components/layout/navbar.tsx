@@ -42,9 +42,11 @@ export default function Navbar() {
         <NavLink
           key={link.to}
           to={link.to}
-          end={link.end}
+          end={link.end ?? false}
           className={navLinkClass}
-          onClick={() => mobile && setMobileOpen(false)}
+          onClick={() => {
+            if (mobile) setMobileOpen(false);
+          }}
         >
           {link.label}
         </NavLink>
