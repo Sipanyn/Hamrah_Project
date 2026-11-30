@@ -34,11 +34,16 @@
 
 .arrow {
   width: 1.35rem;
-  stroke: white;
+  stroke: var(--text);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.8;
   animation: arrow-bob 1.6s ease-in-out infinite;
+}
+
+:root[data-theme="dark"] .arrow,
+:root.dark .arrow {
+  stroke: white;
 }
 
 .label {
