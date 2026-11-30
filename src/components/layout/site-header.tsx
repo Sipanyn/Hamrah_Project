@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
 import BrandLogo from "../brand/brand-logo";
 import ThemeSwitch from "../theme-switch/theme-switch";
@@ -13,7 +13,15 @@ const labels = {
 export default function Navbar() {
   const { locale, direction, setLocale } = usePreferences();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const t = labels[locale];
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 12);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
   const links = [
     { to: "/", label: t.home, end: true },
     { to: "/team", label: t.team },
@@ -46,8 +54,7 @@ export default function Navbar() {
   );
 
   return (
-    <header dir={direction} className={`${styles.novaNavbar} fixed inset-x-3 top-3 z-50 mx-auto max-w-[1720px] rounded-full bg-[var(--bg)]/55 text-[var(--text)] shadow-lg shadow-black/5 backdrop-blur-xl supports-[backdrop-filter]:bg-[var(--bg)]/40 sm:inset-x-6 lg:inset-x-10`}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-25 dark:opacity-20 light:opacity-10 [background-image:radial-gradient(1px_1px_at_8%_40%,rgba(255,255,255,.7)_50%,transparent),radial-gradient(1px_1px_at_42%_22%,rgba(255,255,255,.55)_50%,transparent),radial-gradient(1px_1px_at_82%_68%,rgba(255,255,255,.65)_50%,transparent)]" />
+    <header dir={direction} data-scrolled={isScrolled} className={`${styles.novaNavbar} fixed inset-x-3 top-3 z-50 mx-auto max-w-[1720px] rounded-full text-[var(--text)] sm:inset-x-6 lg:inset-x-10`}>
       <div className="relative mx-auto flex min-h-[64px] max-w-[1720px] items-center gap-4 px-5 sm:px-8 lg:gap-7 lg:px-10">
         <BrandLogo />
         <span aria-hidden="true" className="hidden h-px min-w-6 flex-1 bg-[var(--border)] md:block" />
