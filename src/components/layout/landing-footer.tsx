@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import BrandLogo from "../shared/brand-logo";
+import GlassButton from "../ui/glass-button";
 import { usePreferences } from "../../preferences/preferences-context";
 
 const copy = {
@@ -49,9 +50,9 @@ export default function SiteFooter() {
         <div aria-hidden="true" className="footer-planet absolute -bottom-[15rem] left-1/2 -z-10 h-[22rem] w-[150%] -translate-x-1/2 rounded-[50%] border-t border-cosmic-blue/60" />
         <p className="text-xl font-medium text-[var(--text)] sm:text-2xl" dir={direction}>{t.heading}</p>
         <p className="mt-1 text-base text-[var(--text-secondary)] sm:text-lg" dir={direction}>{t.subheading}</p>
-        <a href="#contact" className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/40 px-4 py-2 text-[10px] text-[var(--text)] no-underline transition hover:border-nova-orange hover:text-nova-orange sm:text-[11px]">
+        <GlassButton to="/#contact" size="sm" className="mt-5 text-[10px] no-underline sm:text-[11px]">
           {t.contact}<span aria-hidden="true">→</span>
-        </a>
+        </GlassButton>
       </section>
 
       <div className="border-t border-[var(--border)] px-5 py-5 sm:px-8 lg:px-10">

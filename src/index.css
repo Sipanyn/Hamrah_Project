@@ -47,6 +47,11 @@
   --nova-orange: #FF7A30;
   --cosmic-blue: #0466C8;
   --on-accent: #08090C;
+  --glass-button-bg: rgb(222 231 251 / 52%);
+  --glass-button-hover: rgb(210 223 250 / 76%);
+  --glass-button-border: rgb(142 161 201 / 45%);
+  --glass-button-hover-border: rgb(104 133 190 / 65%);
+  --glass-button-highlight: rgb(255 255 255 / 82%);
   background: var(--bg);
   color: var(--text);
 }
@@ -62,6 +67,11 @@
   --text-muted: #686D78;
   --border: #292D36;
   --input: #17191F;
+  --glass-button-bg: rgb(12 23 41 / 56%);
+  --glass-button-hover: rgb(22 39 65 / 78%);
+  --glass-button-border: rgb(210 226 255 / 38%);
+  --glass-button-hover-border: rgb(230 240 255 / 68%);
+  --glass-button-highlight: rgb(255 255 255 / 16%);
 }
 
 * {

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import GlassButton from "../../components/ui/glass-button";
 // import styles from './home.module.css';
 
 const Home = (): React.ReactElement => {
@@ -25,32 +25,12 @@ const Home = (): React.ReactElement => {
           flexWrap: "wrap",
         }}
       >
-        <Link
-          to="/team"
-          style={{
-            padding: "0.75rem 1.5rem",
-            background: "var(--nova-orange)",
-            color: "var(--on-accent)",
-            textDecoration: "none",
-            borderRadius: "6px",
-            fontWeight: "600",
-          }}
-        >
-          Meet the Team
-        </Link>
-        <Link
-          to="/projects"
-          style={{
-            padding: "0.75rem 1.5rem",
-            border: "1px solid var(--border)",
-            color: "var(--text)",
-            textDecoration: "none",
-            borderRadius: "6px",
-            fontWeight: "600",
-          }}
-        >
-          View Projects
-        </Link>
+        <GlassButton to="/team" size="md" className="font-medium no-underline">
+          Meet the Team <span aria-hidden="true">→</span>
+        </GlassButton>
+        <GlassButton to="/projects" size="md" className="font-medium no-underline">
+          View Projects <span aria-hidden="true">→</span>
+        </GlassButton>
       </div>
     </div>
   );
