@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import BrandLogo from "../brand/brand-logo";
+import ThemeSwitch from "../theme-switch/theme-switch";
 import { usePreferences } from "../../preferences/preferences-context";
 import styles from "./site-header.module.css";
 
@@ -9,22 +10,8 @@ const labels = {
   fa: { home: "خانه", team: "تیم", projects: "پروژه‌ها", journal: "یادداشت‌ها", contact: "تماس", light: "رفتن به حالت روشن", dark: "رفتن به حالت تاریک", menu: "نمایش منو", english: "تغییر زبان به انگلیسی", persian: "تغییر زبان به فارسی" },
 };
 
-function ThemeIcon({ theme }: { theme: "light" | "dark" }) {
-  return theme === "dark" ? (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-[17px]">
-      <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-[17px]">
-      <path d="M20.2 15.1A8.7 8.7 0 0 1 8.9 3.8a8.8 8.8 0 1 0 11.3 11.3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="m16.5 3 .4 1.3 1.3.4-1.3.4-.4 1.3-.4-1.3-1.3-.4 1.3-.4.4-1.3Z" fill="currentColor" />
-    </svg>
-  );
-}
-
 export default function Navbar() {
-  const { locale, theme, direction, setLocale, toggleTheme } = usePreferences();
+  const { locale, direction, setLocale } = usePreferences();
   const [mobileOpen, setMobileOpen] = useState(false);
   const t = labels[locale];
   const links = [
@@ -76,9 +63,7 @@ export default function Navbar() {
             <button type="button" onClick={() => setLocale("fa")} aria-label={t.persian} aria-pressed={locale === "fa"} className={`rounded-full px-1 py-2 transition-colors hover:text-[var(--text)] ${locale === "fa" ? "text-[var(--text)]" : "text-[var(--text-secondary)]"}`}>FA</button>
           </div>
           <span aria-hidden="true" className="h-4 w-px bg-[var(--border)]" />
-          <button type="button" onClick={toggleTheme} aria-label={theme === "dark" ? t.light : t.dark} title={theme === "dark" ? t.light : t.dark} className="grid size-8 place-items-center rounded-full border border-[var(--border)] text-[var(--text-secondary)] transition hover:text-[var(--text)]">
-            <ThemeIcon theme={theme} />
-          </button>
+          <ThemeSwitch />
           <button type="button" onClick={() => setMobileOpen((open) => !open)} aria-label={t.menu} aria-expanded={mobileOpen} className="grid size-8 place-items-center rounded-full border border-[var(--border)] text-[var(--text)] md:hidden">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-4"><path d={mobileOpen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
           </button>

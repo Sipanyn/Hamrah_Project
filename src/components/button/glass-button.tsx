@@ -19,7 +19,7 @@ const sizeClasses = {
 };
 
 export default function GlassButton(props: GlassButtonProps) {
-  const classes = `glass-button inline-flex items-center justify-center rounded-full leading-none text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-blue/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${sizeClasses[props.size ?? "md"]} ${props.className ?? ""}`;
+  const classes = `glass-button inline-flex items-center justify-center rounded-full leading-none text-[var(--text)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${sizeClasses[props.size ?? "md"]} ${props.className ?? ""}`;
 
   if ("to" in props) {
     const { children, size: _size, className: _className, to, ...linkProps } = props;
