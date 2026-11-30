@@ -1,4 +1,5 @@
-import GlassButton from "../../components/ui/glass-button";
+import GlassButton from "../../components/button/glass-button";
+import ScrollDownIndicator from "../../components/scroll-indicator/scroll-down-indicator";
 // import styles from './home.module.css';
 
 const Home = (): React.ReactElement => {
@@ -31,6 +32,9 @@ const Home = (): React.ReactElement => {
         <GlassButton to="/projects" size="md" className="font-medium no-underline">
           View Projects <span aria-hidden="true">→</span>
         </GlassButton>
+      </div>
+      <div style={{ marginTop: "2.25rem" }}>
+        <ScrollDownIndicator />
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
-import { Outlet } from "react-router";
-import { useLocation } from "react-router";
-import Navbar from "./navbar";
+import { Outlet, useLocation } from "react-router";
+import SiteHeader from "./site-header";
 import LandingFooter from "./landing-footer";
 import CompactFooter from "./compact-footer";
 
@@ -9,12 +8,16 @@ export default function SiteLayout() {
   const isLanding = pathname === "/";
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg)]">
-      <Navbar />
+      <SiteHeader />
       <div aria-hidden="true" className="h-20 shrink-0" />
       <main className="flex-1">
         <Outlet />
       </main>
-      {isLanding ? <LandingFooter /> : <CompactFooter />}
+      {isLanding ? (
+        <LandingFooter />
+      ) : (
+        <CompactFooter />
+      )}
     </div>
   );
 }

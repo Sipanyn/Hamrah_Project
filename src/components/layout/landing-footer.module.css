@@ -1,0 +1,13 @@
+.footerHorizon {
+  background: radial-gradient(ellipse at 50% 120%, rgb(4 102 200 / 13%), transparent 65%);
+}
+
+.footerPlanet {
+  background: radial-gradient(ellipse at 50% 0%, rgb(4 102 200 / 38%), rgb(8 23 42 / 78%) 24%, var(--bg) 76%);
+  box-shadow: 0 -12px 60px rgb(4 102 200 / 24%);
+}
+
+:global(:root[data-theme="light"]) .footerPlanet {
+  background: radial-gradient(ellipse at 50% 0%, rgb(4 102 200 / 25%), rgb(151 181 211 / 45%) 26%, var(--bg) 76%);
+  box-shadow: 0 -12px 60px rgb(4 102 200 / 15%);
+}
