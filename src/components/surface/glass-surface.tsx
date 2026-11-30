@@ -1,5 +1,4 @@
 import type { HTMLAttributes } from "react";
-import "../button/glass-button.css";
 import "./glass-surface.css";
 import { glassSurfaceClassName } from "./glass-surface-classes";
 
