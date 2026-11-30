@@ -1,0 +1,79 @@
+.indicator {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.circle {
+  --liquid-fill: rgb(255 255 255 / 42%);
+  --liquid-edge: color-mix(in srgb, var(--text) 17%, transparent);
+
+  display: grid;
+  width: 3rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--liquid-fill);
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+  backdrop-filter: blur(12px) saturate(155%);
+  box-shadow:
+    inset 0 0 0 1px var(--liquid-edge),
+    inset 0 1px 1px rgb(255 255 255 / 36%),
+    inset 0 -2px 4px rgb(0 0 0 / 10%),
+    0 4px 12px rgb(0 0 0 / 12%);
+}
+
+:root[data-theme="dark"] .circle,
+:root.dark .circle {
+  --liquid-fill: rgb(255 255 255 / 7%);
+}
+
+.arrow {
+  width: 1.35rem;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  animation: arrow-bob 1.6s ease-in-out infinite;
+}
+
+:root[data-theme="dark"] .arrow,
+:root.dark .arrow {
+  stroke: white;
+}
+
+.label {
+  font-family: var(--font-space-grotesk);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.indicator:dir(rtl) .label {
+  font-family: var(--font-persian);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@keyframes arrow-bob {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    animation: none;
+  }
+
+}

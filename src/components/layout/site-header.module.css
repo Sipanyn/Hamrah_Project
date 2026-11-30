@@ -1,0 +1,26 @@
+.novaNavbar {
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(0) saturate(100%);
+  backdrop-filter: blur(0) saturate(100%);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition:
+    background-color 320ms ease,
+    backdrop-filter 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.novaNavbar[data-scrolled="true"] {
+  background-color: rgb(255 255 255 / 42%);
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+  backdrop-filter: blur(12px) saturate(155%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--text) 17%, transparent),
+    inset 0 1px 1px rgb(255 255 255 / 36%),
+    inset 0 -2px 4px rgb(0 0 0 / 10%),
+    0 4px 12px rgb(0 0 0 / 12%);
+}
+
+:global(:root[data-theme="dark"]) .novaNavbar[data-scrolled="true"],
+:global(:root.dark) .novaNavbar[data-scrolled="true"] {
+  background-color: rgb(255 255 255 / 7%);
+}

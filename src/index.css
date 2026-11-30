@@ -47,6 +47,11 @@
   --nova-orange: #FF7A30;
   --cosmic-blue: #0466C8;
   --on-accent: #08090C;
+  --glass-button-bg: rgb(222 231 251 / 52%);
+  --glass-button-hover: rgb(210 223 250 / 76%);
+  --glass-button-border: rgb(142 161 201 / 45%);
+  --glass-button-hover-border: rgb(104 133 190 / 65%);
+  --glass-button-highlight: rgb(255 255 255 / 82%);
   background: var(--bg);
   color: var(--text);
 }
@@ -62,6 +67,11 @@
   --text-muted: #686D78;
   --border: #292D36;
   --input: #17191F;
+  --glass-button-bg: rgb(12 23 41 / 56%);
+  --glass-button-hover: rgb(22 39 65 / 78%);
+  --glass-button-border: rgb(210 226 255 / 38%);
+  --glass-button-hover-border: rgb(230 240 255 / 68%);
+  --glass-button-highlight: rgb(255 255 255 / 16%);
 }
 
 * {
@@ -152,24 +162,6 @@ button {
 ::selection {
   color: #fff;
   background: var(--nova-orange);
-}
-
-.nova-navbar {
-  background-image: linear-gradient(90deg, rgb(0 0 0 / 2%), transparent 50%, rgb(0 0 0 / 2%));
-}
-
-.footer-horizon {
-  background: radial-gradient(ellipse at 50% 120%, rgb(4 102 200 / 13%), transparent 65%);
-}
-
-.footer-planet {
-  background: radial-gradient(ellipse at 50% 0%, rgb(4 102 200 / 38%), rgb(8 23 42 / 78%) 24%, var(--bg) 76%);
-  box-shadow: 0 -12px 60px rgb(4 102 200 / 24%);
-}
-
-:root[data-theme="light"] .footer-planet {
-  background: radial-gradient(ellipse at 50% 0%, rgb(4 102 200 / 25%), rgb(151 181 211 / 45%) 26%, var(--bg) 76%);
-  box-shadow: 0 -12px 60px rgb(4 102 200 / 15%);
 }
 
 @media (prefers-reduced-motion: reduce) {

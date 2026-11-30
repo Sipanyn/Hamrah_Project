@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import BrandLogo from "../shared/brand-logo";
+import BrandLogo from "../brand/brand-logo";
 import { usePreferences } from "../../preferences/preferences-context";
 
 const labels = {
@@ -21,8 +21,10 @@ function SocialLinks() {
 export default function CompactFooter() {
   const { locale, direction } = usePreferences();
   const t = labels[locale];
+
   return (
-    <footer dir={direction} className="border-t border-[var(--border)] bg-[var(--bg)] px-5 py-6 text-[var(--text)] sm:px-8 lg:px-10">
+    <footer className="text-[var(--text)]">
+      <div dir={direction} className="border-t border-[var(--border)] bg-[var(--bg)] px-5 py-6 text-[var(--text)] sm:px-8 lg:px-10">
       <div className="mx-auto flex max-w-[1720px] flex-wrap items-center justify-between gap-x-8 gap-y-5">
         <div className="flex min-w-[210px] flex-col gap-2">
           <BrandLogo />
@@ -36,6 +38,7 @@ export default function CompactFooter() {
           <Link to="/#about" className="no-underline hover:text-[var(--text)]">{t.about}</Link>
         </nav>
         <SocialLinks />
+      </div>
       </div>
     </footer>
   );
