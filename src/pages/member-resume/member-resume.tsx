@@ -20,6 +20,11 @@ const MemberResume = (): React.ReactElement => {
       role: "Product Manager",
       bio: "Bridges the gap between design, engineering, and business to deliver great products.",
     },
+    "shayan-mohammadi": {
+      name: "Shayan Mohammadi",
+      role: "Backend Developer",
+      bio: "Builds reliable backend services and scalable systems for the team’s projects.",
+    },
   };
 
   const member = members[slug ?? ""];

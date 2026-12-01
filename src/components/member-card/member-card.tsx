@@ -1,0 +1,48 @@
+import { Link } from "react-router";
+import GlassSurface from "../surface/glass-surface";
+import styles from "./member-card.module.css";
+
+type MemberCardProps = {
+  name: string;
+  role: string;
+  image: string;
+  to: string;
+  className?: string;
+};
+
+export default function MemberCard({
+  name,
+  role,
+  image,
+  to,
+  className = "",
+}: MemberCardProps) {
+  return (
+    <Link
+      to={to}
+      className={`group block rounded-card text-text no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-nova-orange focus-visible:outline-offset-4 ${className}`}
+    >
+      <GlassSurface interactive className="rounded-card">
+        <div className={styles.portrait}>
+          <img
+            src={image}
+            alt={name}
+            className={`${styles.portraitImage} aspect-[4/3] w-full object-cover object-top`}
+          />
+        </div>
+        <div className="flex items-end justify-between gap-3 p-4">
+          <div className="min-w-0">
+            <h2 className="truncate text-sm font-medium text-text">{name}</h2>
+            <p className="mt-1 text-meta text-text-secondary">{role}</p>
+          </div>
+          <span
+            aria-hidden="true"
+            className="inline-block shrink-0 text-base leading-none text-text-secondary transition-transform group-hover:-translate-y-0.5 rtl:-scale-x-100"
+          >
+            ↗
+          </span>
+        </div>
+      </GlassSurface>
+    </Link>
+  );
+}
