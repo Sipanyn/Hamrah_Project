@@ -41,7 +41,7 @@ const Contact = (): React.ReactElement => {
           {t.subheading}
         </p>
         <div className={styles.actions}>
-          <GlassButton to="/#contact" size="sm" className="no-underline">
+          <GlassButton to="/#contact" size="md" className="no-underline">
             {t.contact}
             <span className="ms-3" aria-hidden="true">
               {" "}
