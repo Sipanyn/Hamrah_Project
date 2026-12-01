@@ -2,7 +2,11 @@ import { Link } from "react-router";
 
 export default function BrandLogo() {
   return (
-    <Link to="/" aria-label="NOVA home" className="block h-4 w-[104px] shrink-0 overflow-hidden text-[var(--text)] no-underline sm:h-5 sm:w-[132px]">
+    <Link
+      to="/"
+      aria-label="NOVA home"
+      className="block h-4 w-26 shrink-0 overflow-hidden text-(--text) no-underline sm:h-5 sm:w-33"
+    >
       <img
         src="/images/Nova-logo-dark.png"
         alt="NOVA"
