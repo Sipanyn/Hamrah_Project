@@ -1,0 +1,37 @@
+.portrait {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.portrait::before {
+  position: absolute;
+  z-index: 0;
+  inset: 6% 10% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    color-mix(in srgb, var(--cosmic-blue) 12%, transparent) 0%,
+    color-mix(in srgb, var(--cosmic-blue) 4%, transparent) 42%,
+    transparent 74%
+  );
+  content: "";
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.portraitImage {
+  position: relative;
+  z-index: 1;
+}
+
+:global(:root[data-theme="dark"]) .portrait::before,
+:global(:root.dark) .portrait::before {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    color-mix(in srgb, var(--cosmic-blue) 22%, transparent) 0%,
+    color-mix(in srgb, var(--cosmic-blue) 8%, transparent) 42%,
+    transparent 74%
+  );
+}
