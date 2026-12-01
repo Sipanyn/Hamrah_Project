@@ -29,7 +29,11 @@ const Home = (): React.ReactElement => {
         <GlassButton to="/team" size="md" className="font-medium no-underline">
           Meet the Team <span aria-hidden="true">→</span>
         </GlassButton>
-        <GlassButton to="/projects" size="md" className="font-medium no-underline">
+        <GlassButton
+          to="/projects"
+          size="md"
+          className="font-medium no-underline"
+        >
           View Projects <span aria-hidden="true">→</span>
         </GlassButton>
       </div>

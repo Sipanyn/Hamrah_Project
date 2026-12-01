@@ -55,7 +55,7 @@ export default function Navbar() {
 
   return (
     <header dir={direction} data-scrolled={isScrolled} className={`${styles.novaNavbar} fixed inset-x-3 top-3 z-50 mx-auto max-w-[1720px] rounded-full text-[var(--text)] sm:inset-x-6 lg:inset-x-10`}>
-      <div className="relative mx-auto flex min-h-[64px] max-w-[1720px] items-center gap-4 px-5 sm:px-8 lg:gap-7 lg:px-10">
+      <div className="relative mx-auto flex min-h-[64px] max-w-[1720px] items-center gap-2 px-5 sm:gap-4 sm:px-8 lg:gap-7 lg:px-10">
         <BrandLogo />
         <span aria-hidden="true" className="hidden h-px min-w-6 flex-1 bg-[var(--border)] md:block" />
         <nav aria-label={locale === "fa" ? "ناوبری اصلی" : "Main navigation"} className="hidden items-center gap-5 md:flex lg:gap-8">
@@ -63,7 +63,7 @@ export default function Navbar() {
         </nav>
         <span aria-hidden="true" className="hidden h-px min-w-6 flex-1 bg-[var(--border)] md:block" />
 
-        <div className="ms-auto flex shrink-0 items-center gap-2 sm:gap-3 md:ms-0">
+        <div className="ms-auto flex shrink-0 items-center gap-1 sm:gap-3 md:ms-0">
           <div aria-label={locale === "fa" ? "انتخاب زبان" : "Language selection"} className="flex items-center gap-0.5 text-[12px]">
             <button type="button" onClick={() => setLocale("en")} aria-label={t.english} aria-pressed={locale === "en"} className={`rounded-full px-1 py-2 transition-colors hover:text-[var(--text)] ${locale === "en" ? "text-[var(--text)]" : "text-[var(--text-secondary)]"}`}>EN</button>
             <span aria-hidden="true" className="text-[var(--text-muted)]">/</span>

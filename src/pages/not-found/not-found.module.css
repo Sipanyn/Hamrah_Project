@@ -1,1 +1,171 @@
- 
+/* Full-bleed 404 scene: your astronaut image fills the space between the
+   fixed header and the compact footer. Text and button are real elements. */
+
+/* The shared layout gives <main> an auto height, so a child's height:100%
+   won't resolve. This scoped rule lets the scene fill the whole area. */
+:global(main):has(.notFound) {
+  display: flex;
+  flex-direction: column;
+}
+
+.notFound {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  flex: 1 1 auto;
+  /* The shared layout reserves 80px above <main>; pull the art up behind the fixed header. */
+  margin-top: -5rem;
+  min-height: 72vh;
+  padding: clamp(5.5rem, 9vh, 7rem) 1rem clamp(1.75rem, 5vh, 3.5rem);
+  overflow: hidden;
+  background-color: #08090c;
+}
+
+/* Soft, blurred copy of the art fills the edges on wide screens. */
+.ambient {
+  position: absolute;
+  inset: -6%;
+  z-index: -3;
+  background-image: url("/images/nova-404-space.png");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(28px) saturate(1.2) brightness(0.85);
+  transform: scale(1.08);
+}
+
+.notFound::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/images/nova-404-space.png");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  content: "";
+}
+
+@media (min-width: 768px) {
+  .notFound::before {
+    background-image: url("/images/nova-404-space-wide.png");
+    background-position: center top;
+    background-size: cover;
+  }
+
+  .ambient {
+    display: none;
+  }
+}
+
+/* The scene always keeps its dark space look, in either site theme. */
+.notFound::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgb(8 9 12 / 58%) 0%,
+    rgb(8 9 12 / 8%) 38%,
+    rgb(8 9 12 / 6%) 62%,
+    rgb(8 9 12 / 48%) 100%
+  );
+  content: "";
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.35rem, 1.2vh, 0.8rem);
+  width: 100%;
+  text-align: center;
+}
+
+/* index.css forces headings to the locale font/weight; keep the poster look. */
+.code,
+.title,
+.subtitle {
+  font-family: var(--font-space-grotesk) !important;
+  letter-spacing: normal !important;
+}
+
+.code {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(4.5rem, 15vw, 10rem);
+  font-weight: 400 !important;
+  line-height: 0.92;
+  text-shadow: 0 2px 28px rgb(0 0 0 / 22%);
+}
+
+.title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.4rem, 4vw, 2.6rem);
+  font-weight: 400 !important;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0;
+  color: #a6a9b2;
+  font-size: clamp(0.85rem, 1.9vw, 1.1rem);
+  font-weight: 400 !important;
+  line-height: 1.4;
+}
+
+/* Keeps the astronaut visible between the copy and the button. */
+.space {
+  flex: 1 1 auto;
+  min-height: clamp(6rem, 26vh, 22rem);
+}
+
+.actions {
+  padding-bottom: clamp(0.5rem, 4vh, 3rem);
+}
+
+.button {
+  gap: 0.55rem !important;
+  padding-block: 0.9rem !important;
+  padding-inline: 1.15rem !important;
+  border: 1.5px solid var(--nova-orange) !important;
+  color: #fff !important;
+  font-family: var(--font-space-grotesk) !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  background-color: rgb(8 9 12 / 62%) !important;
+}
+
+/* .button:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--nova-orange) 20%,
+    transparent
+  ) !important;
+} */
+
+/* Persian copy uses the bundled Dana font despite index.css forcing heading fonts. */
+.notFound .persian {
+  font-family: var(--font-persian) !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+}
+
+@media (max-width: 640px) {
+  .space {
+    min-height: clamp(5rem, 18vh, 12rem);
+  }
+}
+
+@media (max-height: 700px) {
+  .space {
+    min-height: 4rem;
+  }
+
+  .actions {
+    padding-bottom: 0.5rem;
+  }
+}
