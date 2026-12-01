@@ -9,7 +9,7 @@ const labels = {
     mission: "Explore Our Mission",
   },
   fa: {
-    heading: "نوا — چهار ذهن، یک کیهان.",
+    heading: "نوا — چهار ذهن، یک جهان.",
     mission: "مأموریت ما را کشف کنید",
   },
 } as const;
@@ -31,19 +31,26 @@ export default function Hero({ missionTo = "/#about" }: HeroProps) {
         {t.heading}
       </h1>
 
-      <div className={styles.mission}>
-        <GlassButton
-          to={missionTo}
-          size="md"
-          className={`${styles.missionButton} font-medium no-underline`}
-        >
-          {t.mission}
-          <span aria-hidden="true">{direction === "rtl" ? "←" : "→"}</span>
-        </GlassButton>
-      </div>
+      {/* On desktop this is transparent to layout (display: contents), so the
+          overlays stay relative to the hero. On mobile it becomes the full
+          artwork stage, keeping all four astronauts in frame. */}
+      <div className={styles.content}>
+        <div className={styles.mission}>
+          <GlassButton
+            to={missionTo}
+            size="md"
+            className={`${styles.missionButton} font-medium no-underline`}
+          >
+            {t.mission}
+            <span aria-hidden="true" className="ms-3">
+              {direction === "rtl" ? "←" : "→"}
+            </span>
+          </GlassButton>
+        </div>
 
-      <div className={styles.scroll}>
-        <ScrollDownIndicator />
+        <div className={styles.scroll}>
+          <ScrollDownIndicator />
+        </div>
       </div>
     </section>
   );

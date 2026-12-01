@@ -5,7 +5,7 @@ import styles from "./contact.module.css";
 const copy = {
   en: {
     heading: "Have an idea?",
-    subheading: "Let's make it shine.",
+    subheading: "Let's make it shine",
     contact: "Get in Touch",
     arrow: "→",
   },
@@ -26,7 +26,7 @@ const Contact = (): React.ReactElement => {
       id="contact"
       dir={direction}
       aria-labelledby="have-idea-heading"
-      className={`${styles.haveIdea} border-t border-[var(--border)]`}
+      className={`${styles.haveIdea} border-t border-(--border)`}
     >
       <div aria-hidden="true" className={styles.horizon} />
       <div aria-hidden="true" className={styles.veil} />

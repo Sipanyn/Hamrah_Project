@@ -1,7 +1,7 @@
-/* Full-bleed landing hero. The two artworks already contain the NOVA wordmark
-   and "Four minds. One universe." line, so this component only layers the
-   mission button and the scroll cue over them. Light is the default theme;
-   dark swaps the artwork and tokens back to the deep-space illustration. */
+/* Full-bleed landing hero. The artworks already contain the NOVA wordmark and
+   the tagline (English or Persian), so this component only layers the mission
+   button and the scroll cue over them. The artwork is picked by locale and
+   theme: EN/FA × light/dark. */
 
 .hero {
   --hero-image: url("/images/hero/hero-light.webp");
@@ -28,9 +28,26 @@
   background-size: cover;
 }
 
+/* Farsi keeps the same composition but swaps the baked-in tagline. */
+:global(html[lang="fa"]) .hero {
+  --hero-image: url("/images/hero/hero-light-persian.webp");
+}
+
+/* English dark: original deep-space artwork. */
 :global(:root[data-theme="dark"]) .hero,
 :global(:root.dark) .hero {
   --hero-image: url("/images/hero/hero.webp");
+  --hero-veil: linear-gradient(
+    to bottom,
+    transparent 55%,
+    rgb(8 9 12 / 34%) 100%
+  );
+}
+
+/* Farsi dark wins over both rules above thanks to the extra attribute. */
+:global(html[lang="fa"][data-theme="dark"]) .hero,
+:global(html[lang="fa"].dark) .hero {
+  --hero-image: url("/images/hero/hero-dark-persian.webp");
   --hero-veil: linear-gradient(
     to bottom,
     transparent 55%,
@@ -61,12 +78,19 @@
   border: 0;
 }
 
-/* Sits just below the tagline baked into the artwork. */
+/* Transparent wrapper on desktop; see the mobile query below. */
+.content {
+  display: contents;
+}
+
+/* The baked-in tagline center sits at ~54-55% of the hero height on both
+   artwork sets. 65% leaves a clear gap so the pill never covers the text. */
 .mission {
   position: absolute;
-  top: 62%;
+  top: 65%;
   left: 50%;
   z-index: 1;
+  max-width: calc(100% - 2rem);
   transform: translate(-50%, -50%);
 }
 
@@ -74,6 +98,8 @@
   font-family: var(--font-space-grotesk) !important;
   font-size: 0.8125rem !important;
   letter-spacing: 0.02em;
+  /* English and Persian labels must stay on a single line at every width. */
+  white-space: nowrap;
 }
 
 .scroll {
@@ -84,8 +110,66 @@
   transform: translateX(-50%);
 }
 
-@media (max-width: 640px) {
+/* On very wide viewports cover crops more of the artwork's top/bottom, which
+   pushes the baked-in tagline down; nudge the pill to keep the same gap. */
+@media (min-width: 1600px) {
   .mission {
-    top: 60%;
+    top: 67%;
+  }
+}
+
+/* Mobile: a tall container with `cover` crops the sides and hides two of the
+   astronauts. Give the artwork its own 1672:941 stage below the header so the
+   full composition — all four astronauts — is always visible. */
+@media (max-width: 640px) {
+  .hero {
+    min-height: 0;
+    background-image: none;
+  }
+
+  .content {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1672 / 941;
+    background-image: var(--hero-image);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  /* The mobile stage shows a brighter part of the artwork behind the pill.
+     This tint matches the darker blue backdrop the same button samples on
+     desktop, so the glass effect reads identically at both sizes. */
+  .content::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background:
+      linear-gradient(
+        to bottom,
+        transparent 55%,
+        color-mix(in srgb, var(--cosmic-blue) 22%, transparent) 70%,
+        transparent 100%
+      ),
+      var(--hero-veil);
+    content: "";
+    pointer-events: none;
+  }
+
+  .mission {
+    top: 70%;
+  }
+
+  .scroll {
+    bottom: 0;
+    transform: translateX(-50%) scale(0.55);
+    transform-origin: center bottom;
+  }
+}
+
+@media (max-width: 360px) {
+  .scroll {
+    transform: translateX(-50%) scale(0.5);
   }
 }
