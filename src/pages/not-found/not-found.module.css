@@ -16,7 +16,7 @@
   --scene-image-wide: url("/images/not-found/nova-404-space-wide-light.webp");
   --scene-bg: #f5f5f2;
   --scene-ink: #08090c;
-  --scene-muted: #4b5563;
+  --scene-muted: var(--surface);
   --scene-ink-shadow: 0 2px 28px rgb(255 255 255 / 38%);
   --scene-button-bg: rgb(245 245 242 / 74%);
 
