@@ -1,5 +1,6 @@
-/* Full-bleed 404 scene: your astronaut image fills the space between the
-   fixed header and the compact footer. Text and button are real elements. */
+/* Full-bleed 404 scene: the astronaut art fills the space between the fixed
+   header and the compact footer. Light theme uses a bright local illustration;
+   dark theme keeps the original deep-space artwork. */
 
 /* The shared layout gives <main> an auto height, so a child's height:100%
    won't resolve. This scoped rule lets the scene fill the whole area. */
@@ -9,6 +10,16 @@
 }
 
 .notFound {
+  /* Light theme is the default; dark theme swaps these tokens back to the
+     original deep-space artwork and white copy. */
+  --scene-image: url("./images/not-found/nova-404-space-light.webp");
+  --scene-image-wide: url("./images/not-found/nova-404-space-wide-light.webp");
+  --scene-bg: #f5f5f2;
+  --scene-ink: #08090c;
+  --scene-muted: #4b5563;
+  --scene-ink-shadow: 0 2px 28px rgb(255 255 255 / 38%);
+  --scene-button-bg: rgb(245 245 242 / 74%);
+
   position: relative;
   isolation: isolate;
   display: flex;
@@ -21,7 +32,17 @@
   min-height: 72vh;
   padding: clamp(5.5rem, 9vh, 7rem) 1rem clamp(1.75rem, 5vh, 3.5rem);
   overflow: hidden;
-  background-color: #08090c;
+  background-color: var(--scene-bg);
+}
+
+:global(html[data-theme="dark"]) .notFound {
+  --scene-image: url("/images/not-found/nova-404-space.webp");
+  --scene-image-wide: url("/images/not-found/nova-404-space-wide.webp");
+  --scene-bg: #08090c;
+  --scene-ink: #fff;
+  --scene-muted: #a6a9b2;
+  --scene-ink-shadow: 0 2px 28px rgb(0 0 0 / 22%);
+  --scene-button-bg: rgb(8 9 12 / 62%);
 }
 
 /* Soft, blurred copy of the art fills the edges on wide screens. */
@@ -29,7 +50,7 @@
   position: absolute;
   inset: -6%;
   z-index: -3;
-  background-image: url("/images/nova-404-space.png");
+  background-image: var(--scene-image);
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -41,7 +62,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url("/images/nova-404-space.png");
+  background-image: var(--scene-image);
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -50,7 +71,7 @@
 
 @media (min-width: 768px) {
   .notFound::before {
-    background-image: url("/images/nova-404-space-wide.png");
+    background-image: var(--scene-image-wide);
     background-position: center top;
     background-size: cover;
   }
@@ -60,18 +81,12 @@
   }
 }
 
-/* The scene always keeps its dark space look, in either site theme. */
+/* Keeps the copy legible over both the light and dark artworks. */
 .notFound::after {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgb(8 9 12 / 58%) 0%,
-    rgb(8 9 12 / 8%) 38%,
-    rgb(8 9 12 / 6%) 62%,
-    rgb(8 9 12 / 48%) 100%
-  );
+  background: var(--scene-veil);
   content: "";
 }
 
@@ -94,16 +109,16 @@
 
 .code {
   margin: 0;
-  color: #fff;
+  color: var(--scene-ink);
   font-size: clamp(4.5rem, 15vw, 10rem);
   font-weight: 400 !important;
   line-height: 0.92;
-  text-shadow: 0 2px 28px rgb(0 0 0 / 22%);
+  text-shadow: var(--scene-ink-shadow);
 }
 
 .title {
   margin: 0;
-  color: #fff;
+  color: var(--scene-ink);
   font-size: clamp(1.4rem, 4vw, 2.6rem);
   font-weight: 400 !important;
   line-height: 1.1;
@@ -111,7 +126,7 @@
 
 .subtitle {
   margin: 0;
-  color: #a6a9b2;
+  color: var(--scene-muted);
   font-size: clamp(0.85rem, 1.9vw, 1.1rem);
   font-weight: 400 !important;
   line-height: 1.4;
@@ -132,11 +147,11 @@
   padding-block: 0.9rem !important;
   padding-inline: 1.15rem !important;
   border: 1.5px solid var(--nova-orange) !important;
-  color: #fff !important;
+  color: var(--scene-ink) !important;
   font-family: var(--font-space-grotesk) !important;
   font-size: 0.9rem !important;
   font-weight: 600 !important;
-  background-color: rgb(8 9 12 / 62%) !important;
+  background-color: var(--scene-button-bg) !important;
 }
 
 /* .button:hover {
