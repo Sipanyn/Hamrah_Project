@@ -12,8 +12,8 @@
 .notFound {
   /* Light theme is the default; dark theme swaps these tokens back to the
      original deep-space artwork and white copy. */
-  --scene-image: url("./images/not-found/nova-404-space-light.webp");
-  --scene-image-wide: url("./images/not-found/nova-404-space-wide-light.webp");
+  --scene-image: url("/images/not-found/nova-404-space-light.webp");
+  --scene-image-wide: url("/images/not-found/nova-404-space-wide-light.webp");
   --scene-bg: #f5f5f2;
   --scene-ink: #08090c;
   --scene-muted: #4b5563;
