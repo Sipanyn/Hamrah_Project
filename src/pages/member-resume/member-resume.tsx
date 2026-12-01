@@ -1,29 +1,38 @@
 import { useParams, Link } from "react-router";
+import Avatar from "../../components/avatar/avatar";
+import aliAvatar from "../../assets/team/ali-ahmadi.png";
+import saraAvatar from "../../assets/team/sara-hosseini.png";
+import rezaAvatar from "../../assets/team/reza-karimi.png";
+import shayanAvatar from "../../assets/team/shayan-mohammadi.png";
 // import styles from './member-resume.module.css';
 
 const MemberResume = (): React.ReactElement => {
   const { slug } = useParams();
 
-  const members: Record<string, { name: string; role: string; bio: string }> = {
+  const members: Record<string, { name: string; role: string; bio: string; avatar: string }> = {
     "ali-ahmadi": {
       name: "Ali Ahmadi",
       role: "UI/UX Designer",
       bio: "Passionate about creating intuitive user experiences with a focus on accessibility and visual hierarchy.",
+      avatar: aliAvatar,
     },
     "sara-hosseini": {
       name: "Sara Hosseini",
       role: "Frontend Developer",
       bio: "Specializes in React and TypeScript, building scalable web applications with clean code.",
+      avatar: saraAvatar,
     },
     "reza-karimi": {
       name: "Reza Karimi",
       role: "Product Manager",
       bio: "Bridges the gap between design, engineering, and business to deliver great products.",
+      avatar: rezaAvatar,
     },
     "shayan-mohammadi": {
       name: "Shayan Mohammadi",
       role: "Backend Developer",
       bio: "Builds reliable backend services and scalable systems for the team’s projects.",
+      avatar: shayanAvatar,
     },
   };
 
@@ -52,18 +61,7 @@ const MemberResume = (): React.ReactElement => {
         }}
       >
         <div style={{ flex: 1 }}>
-          <h1 style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}>
-            {member.name}
-          </h1>
-          <p
-            style={{
-              color: "var(--nova-orange)",
-              fontWeight: "600",
-              marginBottom: "1rem",
-            }}
-          >
-            {member.role}
-          </p>
+          <Avatar image={member.avatar} name={member.name} role={member.role} />
           <p style={{ color: "var(--text-secondary)", lineHeight: "1.6" }}>{member.bio}</p>
         </div>
       </div>
