@@ -6,7 +6,7 @@ import styles from "./project-card.module.css";
 type ProjectCardProps = {
   mission: string;
   title: string;
-  owner: string;
+  owner?: string;
   to: string;
   image?: string;
   imageFit?: "cover" | "contain";
@@ -22,10 +22,12 @@ export default function ProjectCard({
   imageFit = "cover",
   className = "",
 }: ProjectCardProps): React.ReactElement {
+  const accessibleName = [mission, title, owner].filter(Boolean).join(": ");
+
   return (
     <Link
       to={to}
-      aria-label={`${mission}: ${title}, ${owner}`}
+      aria-label={accessibleName}
       className={`${styles.link} ${className}`}
     >
       <GlassSurface
@@ -74,9 +76,7 @@ export default function ProjectCard({
           <h2 className={styles.title}>
             {title}
           </h2>
-          <p className={styles.owner}>
-            {owner}
-          </p>
+          {owner && <p className={styles.owner}>{owner}</p>}
         </div>
       </GlassSurface>
     </Link>

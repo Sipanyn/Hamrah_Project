@@ -22,11 +22,11 @@ export default function ExperienceTimeline({
         {entries.map((entry, index) => (
           <li className={styles.entry} key={`${entry.company}-${entry.period}-${index}`}>
             <span className={styles.marker} aria-hidden="true" />
-            <p className={styles.period}>{entry.period}</p>
             <div className={styles.details}>
               <h3 className={styles.company}>{entry.company}</h3>
               <p className={styles.role}>{entry.role}</p>
             </div>
+            <p className={styles.period}>{entry.period}</p>
           </li>
         ))}
       </ol>
