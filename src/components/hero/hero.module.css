@@ -5,6 +5,9 @@
 
 .hero {
   --hero-image: url("/images/hero/hero-light.webp");
+  /* Mobile gets its own artwork and ratio; desktop keeps --hero-image. */
+  --hero-mobile-image: var(--hero-image);
+  --hero-mobile-ratio: 1672 / 941;
   --hero-pill-tint: color-mix(in srgb, var(--cosmic-blue) 22%, transparent);
   --hero-veil: linear-gradient(
     to bottom,
@@ -20,7 +23,8 @@
   width: 100%;
   /* Cancel SiteLayout's 80px spacer so the art runs behind the fixed header. */
   margin-top: -5rem;
-  min-height: clamp(26rem, 38vw, 36rem);
+  /* Fill the viewport on desktop; mobile switches back to its artwork stage. */
+  min-height: 100vh;
   overflow: hidden;
   background-color: var(--bg);
   background-image: var(--hero-image);
@@ -56,6 +60,13 @@
     transparent 55%,
     rgb(8 9 12 / 34%) 100%
   );
+}
+
+/* English dark uses the dedicated portrait artwork on phones only. */
+:global(html[lang="en"][data-theme="dark"]) .hero,
+:global(html[lang="en"].dark) .hero {
+  --hero-mobile-image: url("/images/hero/hero-dark-mobile.png");
+  --hero-mobile-ratio: 941 / 1672;
 }
 
 /* Softens only the lower edge so the scroll cue stays readable; the baked-in
@@ -98,9 +109,6 @@
 }
 
 .hero .missionButton {
-  font-family: var(--font-space-grotesk) !important;
-  font-size: 0.8125rem !important;
-  letter-spacing: 0.02em;
   /* English and Persian labels must stay on a single line at every width. */
   white-space: nowrap;
 }
@@ -134,8 +142,8 @@
     position: relative;
     display: block;
     width: 100%;
-    aspect-ratio: 1672 / 941;
-    background-image: var(--hero-image);
+    aspect-ratio: var(--hero-mobile-ratio);
+    background-image: var(--hero-mobile-image);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;

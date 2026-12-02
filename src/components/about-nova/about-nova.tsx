@@ -1,6 +1,7 @@
 import GlassButton from "../button/glass-button";
 import { usePreferences } from "../../preferences/preferences-context";
 import styles from "./about-nova.module.css";
+import { ArrowIcon } from "../project-gallery/arrow-icon";
 
 const copy = {
   en: {
@@ -28,12 +29,19 @@ const AboutNova = (): React.ReactElement => {
   const t = copy[locale];
 
   return (
-    <section id="about" dir={direction} aria-labelledby="about-heading" className={styles.about}>
+    <section
+      id="about"
+      dir={direction}
+      aria-labelledby="about-heading"
+      className={styles.about}
+    >
       <div aria-hidden="true" className={styles.veil} />
 
       <div className={styles.inner}>
         <div className={styles.content}>
-          <p className={`${styles.eyebrow} ${locale === "en" ? "latin-metadata" : ""}`}>
+          <p
+            className={`${styles.eyebrow} ${locale === "en" ? "latin-metadata" : ""}`}
+          >
             <span className={styles.index}>{t.index}</span>
             <span className={styles.dash} aria-hidden="true">
               —
@@ -47,11 +55,13 @@ const AboutNova = (): React.ReactElement => {
           </h2>
           <p className={styles.description}>{t.description}</p>
           <div className={styles.actions}>
-            <GlassButton to="/team" size="md" className={`${styles.cta} no-underline`}>
+            <GlassButton
+              to="/team"
+              size="md"
+              className={`${styles.cta} no-underline`}
+            >
               {t.cta}
-              <span aria-hidden="true" className="ms-3">
-                {direction === "rtl" ? "←" : "→"}
-              </span>
+              <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
             </GlassButton>
           </div>
         </div>
