@@ -32,6 +32,14 @@
   transition: filter 300ms ease;
 }
 
+.visual::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(3 5 10 / 25%), transparent 58%);
+  content: "";
+  pointer-events: none;
+}
+
 .visualWithImage {
   background: transparent;
 }
@@ -50,6 +58,7 @@
 
 .imageContain {
   object-fit: contain;
+  background: transparent;
 }
 
 .content {
