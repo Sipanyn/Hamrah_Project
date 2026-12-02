@@ -33,7 +33,7 @@ export default function ProjectSlider({
         label={previousLabel}
         pointing={direction === "rtl" ? "right" : "left"}
         onClick={handlePrevious}
-         className={styles.arrow}
+        className={styles.arrow}
       />
 
       <div className={styles.slider}>
