@@ -1,19 +1,18 @@
 import GlassButton from "../button/glass-button";
 import { usePreferences } from "../../preferences/preferences-context";
 import styles from "./contact.module.css";
+import { ArrowIcon } from "../project-gallery/arrow-icon";
 
 const copy = {
   en: {
     heading: "Have an idea?",
     subheading: "Let's make it shine",
     contact: "Get in Touch",
-    arrow: "→",
   },
   fa: {
     heading: "ایده‌ای داری؟",
     subheading: "بیا با هم بهش نور بدیم",
     contact: "با ما در تماس باش",
-    arrow: "←",
   },
 };
 
@@ -43,10 +42,7 @@ const Contact = (): React.ReactElement => {
         <div className={styles.actions}>
           <GlassButton to="/#contact" size="md" className="no-underline">
             {t.contact}
-            <span className="ms-3" aria-hidden="true">
-              {" "}
-              {t.arrow}
-            </span>
+            <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
           </GlassButton>
         </div>
       </div>
