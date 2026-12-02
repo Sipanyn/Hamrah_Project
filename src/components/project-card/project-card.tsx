@@ -1,3 +1,4 @@
+
 import { Link } from "react-router";
 import GlassSurface from "../surface/glass-surface";
 import styles from "./project-card.module.css";
@@ -5,7 +6,7 @@ import styles from "./project-card.module.css";
 type ProjectCardProps = {
   mission: string;
   title: string;
-  owner: string;
+  owner?: string;
   to: string;
   image?: string;
   imageFit?: "cover" | "contain";
@@ -20,15 +21,34 @@ export default function ProjectCard({
   image,
   imageFit = "cover",
   className = "",
-}: ProjectCardProps) {
+}: ProjectCardProps): React.ReactElement {
+  const accessibleName = [mission, title, owner].filter(Boolean).join(": ");
+
   return (
     <Link
       to={to}
-      aria-label={`${mission}: ${title}, ${owner}`}
-      className={`group rounded-card no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-nova-orange focus-visible:outline-offset-4 ${className}`}
+      aria-label={accessibleName}
+      className={`${styles.link} ${className}`}
     >
-      {/* <GlassSurface interactive className={`${styles.card} rounded-card`}> */}
       <GlassSurface interactive className={`${styles.card} rounded-card`}>
+        <div
+          className={`${styles.visual} ${
+            image ? styles.visualWithImage : ""
+          }`}
+          aria-hidden="true"
+        >
+          {image && (
+            <img
+              className={`${styles.image} ${
+                imageFit === "contain" ? styles.imageContain : ""
+              }`}
+              src={image}
+              alt=""
+              loading="lazy"
+            />
+          )}
+        </div>
+
         <div className={styles.content}>
           <svg
             className={styles.icon}
@@ -46,21 +66,10 @@ export default function ProjectCard({
             <circle cx="10" cy="21" r="1" />
             <circle cx="19" cy="21" r="1" />
           </svg>
+
           <p className={styles.mission}>{mission}</p>
           <h2 className={styles.title}>{title}</h2>
-          <p className={styles.owner}>{owner}</p>
-        </div>
-        <div
-          className={`${styles.visual} ${image ? styles.visualWithImage : ""}`}
-          aria-hidden="true"
-        >
-          {image && (
-            <img
-              className={`${styles.image} ${imageFit === "contain" ? styles.imageContain : ""}`}
-              src={image}
-              alt=""
-            />
-          )}
+          {owner && <p className={styles.owner}>{owner}</p>}
         </div>
       </GlassSurface>
     </Link>

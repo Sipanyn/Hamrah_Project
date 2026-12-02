@@ -26,6 +26,50 @@
   z-index: 1;
 }
 
+/* Optional denser variant used by the crew row. The base values match the
+   default card; the phone query is what actually makes it compact. */
+.compactDetails {
+  padding: 1rem;
+}
+
+.compactName {
+  font-size: 0.875rem;
+}
+
+.compactArrow {
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .compactDetails {
+    gap: 0.5rem;
+    padding: 0.7rem;
+  }
+
+  .compactName {
+    font-size: 0.8125rem;
+  }
+
+  .compactArrow {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .compactDetails {
+    padding: 0.6rem;
+  }
+
+  .compactName {
+    font-size: 0.75rem;
+  }
+
+  /* At 320px the arrow costs more space than it adds, so names get the row. */
+  .compactArrow {
+    display: none;
+  }
+}
+
 :global(:root[data-theme="dark"]) .portrait::before,
 :global(:root.dark) .portrait::before {
   background: radial-gradient(

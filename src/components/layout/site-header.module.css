@@ -13,9 +13,11 @@
 :global(:root[data-theme="light"]) .novaNavbar:not([data-scrolled="true"]),
 :global(:root[data-theme="dark"]) .novaNavbar:not([data-scrolled="true"]),
 :global(:root.dark) .novaNavbar:not([data-scrolled="true"]) {
-  background-color: color-mix(in srgb, var(--surface) 78%, transparent);
-  -webkit-backdrop-filter: blur(12px) saturate(155%);
-  backdrop-filter: blur(12px) saturate(155%);
+  /* Light enough at the top of the page to let the hero artwork (and the
+     astronauts behind the bar) show through. The scrolled state stays frosted. */
+  background-color: color-mix(in srgb, var(--surface) 42%, transparent);
+  -webkit-backdrop-filter: blur(4px) saturate(135%);
+  backdrop-filter: blur(4px) saturate(135%);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent);
 }
 

@@ -85,6 +85,9 @@
 
 html {
   min-width: 320px;
+  overflow-x: clip;
+  scrollbar-color: var(--text-muted) var(--bg);
+  scrollbar-width: thin;
   scroll-behavior: smooth;
 }
 
@@ -92,8 +95,10 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
+  scrollbar-width: thin;
 }
 
 @layer base {
@@ -162,6 +167,27 @@ a {
 
 button {
   font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border: 0;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg);
+  border-radius: 9999px;
+  background: var(--text-muted);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
 }
 
 ::selection {

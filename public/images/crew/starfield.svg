@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" fill="none">
+  <g fill="#2F80ED">
+    <circle cx="24" cy="38" r="2" opacity=".95"/>
+    <circle cx="77" cy="116" r="1.6" opacity=".88"/>
+    <circle cx="121" cy="27" r="1.8" opacity=".96"/>
+    <circle cx="203" cy="74" r="1.6" opacity=".88"/>
+    <circle cx="315" cy="42" r="2.1" opacity=".98"/>
+    <circle cx="282" cy="147" r="1.7" opacity=".86"/>
+    <circle cx="46" cy="244" r="1.6" opacity=".92"/>
+    <circle cx="151" cy="201" r="2" opacity=".94"/>
+    <circle cx="228" cy="304" r="1.7" opacity=".86"/>
+    <circle cx="339" cy="251" r="1.9" opacity=".92"/>
+  </g>
+  <g fill="#2F80ED">
+    <path d="M183 20c2.4 10.6 3.4 11.6 14 14-10.6 2.4-11.6 3.4-14 14-2.4-10.6-3.4-11.6-14-14 10.6-2.4 11.6-3.4 14-14Z" opacity=".92"/>
+    <path d="M294 268c1.9 8.1 2.7 8.9 10.8 10.8-8.1 1.9-8.9 2.7-10.8 10.8-1.9-8.1-2.7-8.9-10.8-10.8 8.1-1.9 8.9-2.7 10.8-10.8Z" opacity=".88"/>
+    <path d="M63 164c1.7 7.5 2.5 8.3 10 10-7.5 1.7-8.3 2.5-10 10-1.7-7.5-2.5-8.3-10-10 7.5-1.7 8.3-2.5 10-10Z" opacity=".84"/>
+  </g>
+  <g stroke="#2F80ED" stroke-linecap="round">
+    <path d="M258 204v14M251 211h14" stroke-width="1.2" opacity=".92"/>
+    <path d="M91 292v10M86 297h10" stroke-width="1" opacity=".86"/>
+    <path d="M323 101v8M319 105h8" stroke-width=".9" opacity=".86"/>
+    <path d="M177 137v6M174 140h6" stroke-width=".8" opacity=".78"/>
+  </g>
+</svg>
