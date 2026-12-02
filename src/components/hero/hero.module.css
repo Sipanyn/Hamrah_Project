@@ -5,6 +5,7 @@
 
 .hero {
   --hero-image: url("/images/hero/hero-light.webp");
+  --hero-pill-tint: color-mix(in srgb, var(--cosmic-blue) 22%, transparent);
   --hero-veil: linear-gradient(
     to bottom,
     transparent 55%,
@@ -37,6 +38,7 @@
 :global(:root[data-theme="dark"]) .hero,
 :global(:root.dark) .hero {
   --hero-image: url("/images/hero/hero.webp");
+  --hero-pill-tint: color-mix(in srgb, var(--bg) 55%, transparent);
   --hero-veil: linear-gradient(
     to bottom,
     transparent 55%,
@@ -48,6 +50,7 @@
 :global(html[lang="fa"][data-theme="dark"]) .hero,
 :global(html[lang="fa"].dark) .hero {
   --hero-image: url("/images/hero/hero-dark-persian.webp");
+  --hero-pill-tint: color-mix(in srgb, var(--bg) 55%, transparent);
   --hero-veil: linear-gradient(
     to bottom,
     transparent 55%,
@@ -149,7 +152,7 @@
       linear-gradient(
         to bottom,
         transparent 55%,
-        color-mix(in srgb, var(--cosmic-blue) 22%, transparent) 70%,
+        var(--hero-pill-tint) 70%,
         transparent 100%
       ),
       var(--hero-veil);
