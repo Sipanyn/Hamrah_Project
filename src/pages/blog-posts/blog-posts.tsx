@@ -1,5 +1,7 @@
-import { Link } from "react-router";
-// import styles from './blog-posts.module.css';
+import type { FormEvent } from "react";
+import { Link, useSearchParams } from "react-router";
+import SearchButton from "../../components/button/search-button";
+import styles from "./blog-posts.module.css";
 
 const posts = [
   {
@@ -26,38 +28,61 @@ const posts = [
 ];
 
 const BlogPosts = (): React.ReactElement => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("search") ?? "";
+  const filteredPosts = posts.filter((post) =>
+    `${post.title} ${post.excerpt}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()),
+  );
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const query = String(formData.get("search") ?? "").trim();
+    setSearchParams((currentParams) => {
+      const nextParams = new URLSearchParams(currentParams);
+      if (query) nextParams.set("search", query);
+      else nextParams.delete("search");
+      return nextParams;
+    });
+  };
+
   return (
-    <div style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}>
-      <h1 style={{ fontSize: "2rem", marginBottom: "1.5rem" }}>Blog Posts</h1>
-      <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-        {posts.map((post) => (
-          <div
-            key={post.slug}
-            style={{ borderBottom: "1px solid var(--border)", paddingBottom: "1rem" }}
-          >
-            <h2 style={{ margin: "0 0 0.5rem 0" }}>{post.title}</h2>
-            <p style={{ color: "var(--text-secondary)", margin: "0 0 0.5rem 0" }}>
+    <main className={styles.page}>
+      <h1 className={styles.heading}>Blog Posts</h1>
+      <form className={styles.searchForm} role="search" onSubmit={handleSearch}>
+        <label className={styles.visuallyHidden} htmlFor="blog-search">Search blog posts</label>
+        <input
+          className={styles.searchInput}
+          id="blog-search"
+          name="search"
+          type="search"
+          placeholder="Search posts..."
+          defaultValue={search}
+        />
+        <SearchButton label="Search posts" />
+      </form>
+
+      <div className={styles.postList}>
+        {filteredPosts.map((post) => (
+          <article className={styles.post} key={post.slug}>
+            <h2 className={styles.postTitle}>{post.title}</h2>
+            <p className={styles.excerpt}>
               {post.excerpt}
             </p>
-            <p style={{ color: "var(--text-muted)", fontSize: "0.85rem", margin: 0 }}>
+            <p className={styles.date}>
               {post.date}
             </p>
-            <Link
-              to={`/blog/${post.slug}`}
-              style={{
-                display: "inline-block",
-                marginTop: "0.75rem",
-                color: "var(--nova-orange)",
-                textDecoration: "none",
-                fontWeight: "600",
-              }}
-            >
+            <Link to={`/blog/${post.slug}`} className={styles.readMore}>
               Read more →
             </Link>
-          </div>
+          </article>
         ))}
       </div>
-    </div>
+
+      {filteredPosts.length === 0 && (
+        <p className={styles.emptyState} role="status">No posts found.</p>
+      )}
+    </main>
   );
 };
 
