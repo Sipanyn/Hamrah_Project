@@ -68,6 +68,24 @@
   --hero-mobile-image: url("/images/hero/hero-dark-mobile.png");
   --hero-mobile-ratio: 941 / 1672;
 }
+/* English dark uses the dedicated portrait artwork on phones only. */
+:global(html[lang="en"][data-theme="light"]) .hero,
+:global(html[lang="en"].dark) .hero {
+  --hero-mobile-image: url("/images/hero/hero-light-mobile.png");
+  --hero-mobile-ratio: 941 / 1672;
+}
+/* farsi dark uses the dedicated portrait artwork on phones only. */
+:global(html[lang="fa"][data-theme="dark"]) .hero,
+:global(html[lang="fa"].dark) .hero {
+  --hero-mobile-image: url("/images/hero/hero-dark-perisan-mobile.png");
+  --hero-mobile-ratio: 941 / 1672;
+}
+/* farsi dark uses the dedicated portrait artwork on phones only. */
+:global(html[lang="fa"][data-theme="light"]) .hero,
+:global(html[lang="fa"].dark) .hero {
+  --hero-mobile-image: url("/images/hero/hero-light-perisan-mobile.png");
+  --hero-mobile-ratio: 941 / 1672;
+}
 
 /* Softens only the lower edge so the scroll cue stays readable; the baked-in
    wordmark and tagline remain crisp. */
