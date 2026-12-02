@@ -1,0 +1,50 @@
+- generic [ref=f16e3]:
+  - banner [ref=f16e4]:
+    - generic [ref=f16e5]:
+      - link "NOVA home" [ref=f16e6] [cursor=pointer]:
+        - /url: /
+        - img "NOVA" [ref=f16e7]
+      - generic [ref=f16e8]:
+        - generic "Language selection" [ref=f16e9]:
+          - button "Switch to English" [pressed] [ref=f16e10]: EN
+          - generic [aria-hidden] [ref=f16e11]: /
+          - button "Switch to Persian" [ref=f16e12]: FA
+        - group "Color theme" [ref=f16e14]:
+          - button "Switch to light mode" [pressed] [ref=f16e15] [cursor=pointer]
+          - button "Switch to dark mode" [ref=f16e19] [cursor=pointer]
+        - button "Toggle navigation" [ref=f16e22]
+  - main [ref=f16e26]:
+    - region "NOVA — Four minds. One universe." [ref=f16e27]:
+      - heading "NOVA — Four minds. One universe." [level=1] [ref=f16e28]
+      - generic [ref=f16e29]:
+        - link [ref=f16e31] [cursor=pointer]:
+          - /url: /#about
+          - generic [ref=f16e32]:
+            - text: Explore Our Mission
+            - generic [aria-hidden] [ref=f16e33]: →
+        - link "SCROLL DOWN" [ref=f16e35] [cursor=pointer]:
+          - /url: "#contact"
+  - contentinfo [ref=f16e40]:
+    - region "Have an idea?" [ref=f16e41]:
+      - generic [ref=f16e42]:
+        - heading "Have an idea?" [level=2] [ref=f16e43]
+        - paragraph [ref=f16e44]: Let's make it shine
+        - link [ref=f16e46] [cursor=pointer]:
+          - /url: /#contact
+          - generic [ref=f16e47]:
+            - text: Get in Touch
+            - generic [aria-hidden] [ref=f16e48]: →
+    - contentinfo [ref=f16e49]:
+      - generic [ref=f16e50]:
+        - link "NOVA home" [ref=f16e51] [cursor=pointer]:
+          - /url: /
+          - img "NOVA" [ref=f16e52]
+        - generic "Social links" [ref=f16e53]:
+          - link "GitHub" [ref=f16e54] [cursor=pointer]:
+            - /url: https://github.com
+          - link "X" [ref=f16e57] [cursor=pointer]:
+            - /url: https://x.com
+          - link "LinkedIn" [ref=f16e60] [cursor=pointer]:
+            - /url: https://linkedin.com
+          - link "YouTube" [ref=f16e63] [cursor=pointer]:
+            - /url: https://youtube.com
