@@ -1,3 +1,4 @@
+
 import { Link } from "react-router";
 import GlassSurface from "../surface/glass-surface";
 import styles from "./project-card.module.css";
@@ -29,10 +30,7 @@ export default function ProjectCard({
       aria-label={accessibleName}
       className={`${styles.link} ${className}`}
     >
-      <GlassSurface
-        interactive
-        className={`${styles.card} rounded-card`}
-      >
+      <GlassSurface interactive className={`${styles.card} rounded-card`}>
         <div
           className={`${styles.visual} ${
             image ? styles.visualWithImage : ""
@@ -69,12 +67,8 @@ export default function ProjectCard({
             <circle cx="19" cy="21" r="1" />
           </svg>
 
-          <p className={styles.mission}>
-            {mission}
-          </p>
-          <h2 className={styles.title}>
-            {title}
-          </h2>
+          <p className={styles.mission}>{mission}</p>
+          <h2 className={styles.title}>{title}</h2>
           {owner && <p className={styles.owner}>{owner}</p>}
         </div>
       </GlassSurface>
