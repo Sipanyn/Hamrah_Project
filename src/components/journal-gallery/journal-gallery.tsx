@@ -1,5 +1,5 @@
 import GlassButton from "../button/glass-button";
-import BlogCard from "../blog/blog-card"; // اگر blog-card در پوشه‌ی دیگری است، فقط این مسیر را عوض کن
+import BlogCard from "../blog/blog-card"; 
 import { ArrowIcon } from "../project-gallery/arrow-icon";
 import { usePreferences } from "../../preferences/preferences-context";
 import { getLatestPosts } from "../../data/posts";

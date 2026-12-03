@@ -1,34 +1,60 @@
 .page {
-  width: min(100% - 2rem, 50rem);
+  width: min(100% - 2.5rem, 88rem);
   margin-inline: auto;
-  padding-block: 2rem 4rem;
+  padding-block: 1.5rem 4rem;
   color: var(--text);
 }
 
-.heading {
-  margin: 0 0 1.25rem;
-  font-size: 2rem;
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-block-end: 2rem;
+}
+
+.intro {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 40rem;
+  margin: 0.75rem 0 0;
+  color: var(--text);
+  font-size: var(--text-page-title);
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
 .searchForm {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  width: 33.333%;
-  min-width: 15rem;
-  margin-block-end: 2rem;
+  width: 100%;
 }
 
 .searchInput {
   flex: 1;
   min-width: 0;
   min-height: 2.75rem;
-  padding: 0.65rem 0.9rem;
+  padding: 0.65rem 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--input);
   color: var(--text);
   font: inherit;
+  font-size: 0.9rem;
+}
+
+.searchInput::placeholder {
+  color: var(--text-muted);
 }
 
 .searchInput:focus-visible {
@@ -36,50 +62,36 @@
   outline-offset: 2px;
 }
 
-.postList {
+.count {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+  font-size: var(--text-meta);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.empty {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-}
-
-.post {
-  padding-block-end: 1rem;
-  border-block-end: 1px solid var(--border);
-}
-
-.postTitle {
-  margin: 0 0 0.5rem;
-}
-
-.excerpt {
-  margin: 0 0 0.5rem;
-  color: var(--text-secondary);
-}
-
-.date {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-.readMore {
-  display: inline-block;
-  margin-block-start: 0.75rem;
-  color: var(--nova-orange);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.readMore:focus-visible {
-  border-radius: 0.2rem;
-  outline: 2px solid var(--nova-orange);
-  outline-offset: 3px;
-}
-
-.emptyState {
-  margin-block-start: 2rem;
-  color: var(--text-secondary);
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 4rem;
   text-align: center;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.emptyText {
+  margin: 0 0 0.5rem;
+  color: var(--text-secondary);
 }
 
 .visuallyHidden {
@@ -88,14 +100,26 @@
   height: 1px;
   padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
   clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-@media (max-width: 640px) {
+/* Tablet and up: title on one side, search on the other; cards go 2-up. */
+@media (min-width: 768px) {
+  .header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-block-end: 2.5rem;
+  }
+
   .searchForm {
-    width: 100%;
-    min-width: 0;
+    width: 22rem;
+    flex-shrink: 0;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }

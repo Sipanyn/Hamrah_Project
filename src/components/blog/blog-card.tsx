@@ -41,6 +41,11 @@ export default function BlogCard({
           >
             {post.title[locale]}
           </Heading>
+          {!compact && (
+            <p className="line-clamp-2 text-sm text-text-secondary">
+               {post.excerpt[locale]}
+            </p>
+)}
 
           <div className="mt-auto flex items-center gap-3 pt-3">
             <img
