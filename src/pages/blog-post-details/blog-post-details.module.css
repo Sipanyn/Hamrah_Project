@@ -1,1 +1,199 @@
- 
+.page {
+  color: var(--text);
+}
+
+/* ---------- کاور تمام‌عرض ---------- */
+
+.hero {
+  position: relative;
+  width: 100%;
+  /* ارتفاع کاور: روی موبایل کوتاه‌تر، روی دسکتاپ بلندتر */
+  height: clamp(15rem, 42vw, 30rem);
+  overflow: hidden;
+}
+
+.heroCover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* پایین کاور را در رنگ پس‌زمینه محو می‌کند تا عنوان خوانا بماند */
+.heroFade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 55%;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
+
+.backLink {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: clamp(1.25rem, 4vw, 3rem);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.backLink:hover {
+  color: var(--nova-orange);
+}
+
+.backLink:focus-visible {
+  outline: 2px solid var(--nova-orange);
+  outline-offset: 3px;
+}
+
+.backArrow {
+  display: inline-block;
+  color: var(--nova-orange);
+}
+
+/* در فارسی فلش به راست اشاره می‌کند */
+:global(html[dir="rtl"]) .backArrow {
+  transform: scaleX(-1);
+}
+
+/* ---------- محتوا ---------- */
+
+.container {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-block-end: 4rem;
+}
+
+.header {
+  /* کمی روی ناحیه‌ی محوشده‌ی کاور می‌نشیند */
+  position: relative;
+  z-index: 1;
+  margin-block-start: -2.5rem;
+  margin-block-end: 2rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.title {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  font-size: var(--text-page-title);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* ---------- دو ستون ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.body {
+  color: var(--text-secondary);
+  font-size: var(--text-body-fluid);
+  line-height: 1.85;
+}
+
+.body p {
+  margin: 0 0 1rem;
+}
+
+.intro {
+  color: var(--text);
+  font-size: 1.1em;
+}
+
+.sectionHeading {
+  margin: 2rem 0 0.75rem;
+  color: var(--text);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.25;
+}
+
+/* ---------- Related Posts ---------- */
+
+.related {
+  min-width: 0;
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.relatedTitle {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+}
+
+.relatedList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relatedItem {
+  padding-block: 1.1rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.relatedItem:first-child {
+  padding-block-start: 0;
+}
+
+.relatedItem:last-child {
+  border-block-end: 0;
+}
+
+
+
+/* ---------- دسکتاپ: متن چپ، Related راست با خط جداکننده ---------- */
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: 3rem;
+  }
+
+  .related {
+    padding-block-start: 0;
+    padding-inline-start: 2rem;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--border);
+    align-self: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+}

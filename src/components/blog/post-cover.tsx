@@ -3,7 +3,7 @@ import styles from "./post-cover.module.css";
 
 type PostCoverProps = {
   src: string;
-  className?: string;
+  className?: string | undefined;
 };
 
 /** Decorative cover. Falls back to a space-colored gradient if the image fails. */
