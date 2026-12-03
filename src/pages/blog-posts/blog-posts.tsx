@@ -1,88 +1,127 @@
 import type { FormEvent } from "react";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import BlogCard from "../../components/blog/blog-card";
+import GlassButton from "../../components/button/glass-button";
 import SearchButton from "../../components/button/search-button";
+import { usePreferences, type Locale } from "../../preferences/preferences-context";
+import { authors, getLatestPosts, tagLabels, type Post } from "../../data/posts";
 import styles from "./blog-posts.module.css";
 
-const posts = [
-  {
-    slug: "hello-world",
-    title: "Hello World",
-    excerpt:
-      "Welcome to our blog. This is our first post about design and creativity.",
-    date: "Nov 20, 2026",
+const copy = {
+  en: {
+    eyebrow: "SPACE JOURNAL",
+    title: "Ideas. Insights. Fresh perspectives.",
+    placeholder: "Search posts...",
+    searchLabel: "Search posts",
+    count: (n: number) => `${n} ${n === 1 ? "post" : "posts"}`,
+    emptyTitle: "No posts found.",
+    emptyText: "Try a different word, or clear the search.",
+    clear: "Clear search",
   },
-  {
-    slug: "react-router-guide",
-    title: "React Router v7 Guide",
-    excerpt:
-      "A practical guide to setting up routing in React with the LTS version of React Router.",
-    date: "Nov 18, 2026",
+  fa: {
+    eyebrow: "ژورنال فضایی",
+    title: "ایده‌ها. بینش‌ها. دیدگاه‌های تازه.",
+    placeholder: "جستجو در یادداشت‌ها...",
+    searchLabel: "جستجو در یادداشت‌ها",
+    count: (n: number) => `${n.toLocaleString("fa-IR")} یادداشت`,
+    emptyTitle: "یادداشتی پیدا نشد.",
+    emptyText: "کلمه‌ی دیگری امتحان کن یا جستجو را پاک کن.",
+    clear: "پاک کردن جستجو",
   },
-  {
-    slug: "rtl-layout-tips",
-    title: "RTL Layout Tips",
-    excerpt:
-      "Best practices for building right-to-left interfaces for Persian and Arabic languages.",
-    date: "Nov 15, 2026",
-  },
-];
+};
+
+// حروف عربی (ي و ك) را فارسی می‌کند تا کیبوردهای مختلف نتیجه‌ی یکسان بدهند
+function normalize(text: string): string {
+  return text.trim().toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک");
+}
+
+function matches(post: Post, query: string, locale: Locale): boolean {
+  const haystack = normalize(
+    [
+      post.title[locale],
+      post.excerpt[locale],
+      tagLabels[post.tag][locale],
+      authors[post.authorSlug].name[locale],
+    ].join(" "),
+  );
+  return haystack.includes(query);
+}
 
 const BlogPosts = (): React.ReactElement => {
+  const { locale } = usePreferences();
+  const t = copy[locale];
+
   const [searchParams, setSearchParams] = useSearchParams();
   const search = searchParams.get("search") ?? "";
-  const filteredPosts = posts.filter((post) =>
-    `${post.title} ${post.excerpt}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()),
-  );
+  const query = normalize(search);
+
+  const allPosts = getLatestPosts();
+  const visiblePosts = query
+    ? allPosts.filter((post) => matches(post, query, locale))
+    : allPosts;
+
+  const updateSearch = (value: string) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value) next.set("search", value);
+      else next.delete("search");
+      return next;
+    });
+  };
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const query = String(formData.get("search") ?? "").trim();
-    setSearchParams((currentParams) => {
-      const nextParams = new URLSearchParams(currentParams);
-      if (query) nextParams.set("search", query);
-      else nextParams.delete("search");
-      return nextParams;
-    });
+    updateSearch(String(formData.get("search") ?? "").trim());
   };
 
   return (
-    <main className={styles.page}>
-      <h1 className={styles.heading}>Blog Posts</h1>
-      <form className={styles.searchForm} role="search" onSubmit={handleSearch}>
-        <label className={styles.visuallyHidden} htmlFor="blog-search">Search blog posts</label>
-        <input
-          className={styles.searchInput}
-          id="blog-search"
-          name="search"
-          type="search"
-          placeholder="Search posts..."
-          defaultValue={search}
-        />
-        <SearchButton label="Search posts" />
-      </form>
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <div className={styles.intro}>
+          <p className={`${styles.eyebrow} ${locale === "en" ? "latin-metadata" : ""}`}>
+            {t.eyebrow}
+          </p>
+          <h1 className={styles.title}>{t.title}</h1>
+        </div>
 
-      <div className={styles.postList}>
-        {filteredPosts.map((post) => (
-          <article className={styles.post} key={post.slug}>
-            <h2 className={styles.postTitle}>{post.title}</h2>
-            <p className={styles.excerpt}>
-              {post.excerpt}
-            </p>
-            <p className={styles.date}>
-              {post.date}
-            </p>
-            <Link to={`/blog/${post.slug}`} className={styles.readMore}>
-              Read more →
-            </Link>
-          </article>
-        ))}
-      </div>
+        <form className={styles.searchForm} role="search" onSubmit={handleSearch}>
+          <label className={styles.visuallyHidden} htmlFor="blog-search">
+            {t.searchLabel}
+          </label>
+          <input
+            key={search}
+            className={styles.searchInput}
+            id="blog-search"
+            name="search"
+            type="search"
+            placeholder={t.placeholder}
+            defaultValue={search}
+          />
+          <SearchButton label={t.searchLabel} />
+        </form>
+      </header>
 
-      {filteredPosts.length === 0 && (
-        <p className={styles.emptyState} role="status">No posts found.</p>
+      <p className={styles.count} role="status">
+        {t.count(visiblePosts.length)}
+      </p>
+
+      {visiblePosts.length > 0 ? (
+        <div className={styles.grid}>
+          {visiblePosts.map((post) => (
+            <BlogCard key={post.slug} post={post} />
+          ))}
+        </div>
+      ) : (
+        <div className={styles.empty}>
+          <h2 className={styles.emptyTitle}>{t.emptyTitle}</h2>
+          <p className={styles.emptyText}>{t.emptyText}</p>
+          <GlassButton type="button" size="md" onClick={() => updateSearch("")}>
+            {t.clear}
+          </GlassButton>
+        </div>
       )}
-    </main>
+    </div>
   );
 };
 
