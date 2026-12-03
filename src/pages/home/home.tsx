@@ -3,6 +3,7 @@ import Crew from "../../components/crew/crew";
 import Hero from "../../components/hero/hero";
 import ProjectGallery from "../../components/project-gallery/project-gallery";
 // import styles from './home.module.css';
+import JournalGallery from "../../components/journal-gallery/journal-gallery";
 
 const Home = (): React.ReactElement => {
   return (
@@ -13,6 +14,7 @@ const Home = (): React.ReactElement => {
         <ProjectGallery />
       </div>
       <AboutNova />
+      <JournalGallery /> 
     </>
   );
 };
