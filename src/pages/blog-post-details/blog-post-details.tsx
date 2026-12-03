@@ -1,68 +1,118 @@
-import { useParams, Link } from "react-router";
-// import styles from './blog-post-details.module.css';
+import { Link, useParams } from "react-router";
+import Avatar from "../../components/avatar/avatar";
+import PostCover from "../../components/blog/post-cover";
+import RelatedPostItem from "../../components/blog/related-post-item";
+import TagPill from "../../components/blog/tag-pill";
+import { usePreferences } from "../../preferences/preferences-context";
+import {
+  authors,
+  formatDate,
+  getPost,
+  getReadingMinutes,
+  getRelatedPosts,
+} from "../../data/posts";
+import styles from "./blog-post-details.module.css";
+import NotFound from "../not-found/not-found";
+
+const copy = {
+  en: {
+    back: "Back to Journal",
+    minutes: (n: number) => `${n} min read`,
+    related: "Related Posts"
+    },
+  fa: {
+    back: "بازگشت به ژورنال",
+    minutes: (n: number) => `${n.toLocaleString("fa-IR")} دقیقه مطالعه`,
+    related: "یادداشت‌های مرتبط",
+    notFoundTitle: "یادداشت پیدا نشد",
+    notFoundText: "این یادداشت وجود ندارد یا جابه‌جا شده است.",
+  },
+};
 
 const BlogPostDetails = (): React.ReactElement => {
   const { slug } = useParams();
+  const { locale } = usePreferences();
+  const t = copy[locale];
+  const post = getPost(slug);
 
-  const posts: Record<
-    string,
-    { title: string; date: string; content: string }
-  > = {
-    "hello-world": {
-      title: "Hello World",
-      date: "Nov 20, 2026",
-      content:
-        "Welcome to our blog! This is our first post where we share thoughts on design, development, and creativity.",
-    },
-    "react-router-guide": {
-      title: "React Router v7 Guide",
-      date: "Nov 18, 2026",
-      content:
-        "React Router v7 is the LTS release... In this guide we cover how to set up routes, dynamic params, and navigation.",
-    },
-    "rtl-layout-tips": {
-      title: "RTL Layout Tips",
-      date: "Nov 15, 2026",
-      content:
-        "Building right-to-left interfaces requires attention to direction, text alignment, and mirrored layouts.",
-    },
-  };
+if (!post) {
+  return <NotFound />;
+}
 
-  const post = posts[slug ?? ""];
-
-  if (!post) {
-    return (
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <h1>Post not found</h1>
-        <Link to="/blog">Back to Blog</Link>
-      </div>
-    );
-  }
+  const author = authors[post.authorSlug];
+  const related = getRelatedPosts(post.slug, 3);
 
   return (
-    <div style={{ padding: "2rem", maxWidth: "700px", margin: "0 auto" }}>
-      <Link to="/blog" style={{ color: "var(--nova-orange)", textDecoration: "none" }}>
-        &larr; Back to Blog
-      </Link>
-      <h1 style={{ fontSize: "2.5rem", margin: "1.5rem 0 0.5rem" }}>
-        {post.title}
-      </h1>
-      <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", marginBottom: "2rem" }}>
-        {post.date}
-      </p>
-      <div style={{ color: "var(--text-secondary)", lineHeight: "1.8", fontSize: "1.1rem" }}>
-        <p>{post.content}</p>
-        <p>
-          This is a detailed article page. You can add rich content, images, and
-          more here.
-        </p>
+    <article className={styles.page}>
+      {/* کاور تمام‌عرض؛ پایینش در رنگ پس‌زمینه محو می‌شود */}
+      <div className={styles.hero}>
+        <PostCover src={post.cover} className={styles.heroCover} />
+        <div aria-hidden="true" className={styles.heroFade} />
+
+        <Link to="/blog" className={styles.backLink}>
+          <span className={styles.backArrow} aria-hidden="true">
+            ←
+          </span>
+          {t.back}
+        </Link>
       </div>
-      {slug && (
-        <p style={{ marginTop: "2rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
-          Slug: {slug}
-        </p>
-      )}
-    </div>
+
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <div className={styles.meta}>
+            <TagPill tag={post.tag} />
+            <span aria-hidden="true">•</span>
+            <time dateTime={post.publishedAt}>
+              {formatDate(post.publishedAt, locale)}
+            </time>
+            <span aria-hidden="true">•</span>
+            <span>{t.minutes(getReadingMinutes(post, locale))}</span>
+          </div>
+          <h1 className={styles.title}>{post.title[locale]}</h1>
+        </header>
+
+        <div className={styles.layout}>
+          <div className={styles.main}>
+            <Avatar
+              image={author.avatar}
+              name={author.name[locale]}
+              role={author.role[locale]}
+            />
+
+            <div className={styles.body}>
+              {post.intro[locale].map((paragraph) => (
+                <p key={paragraph} className={styles.intro}>
+                  {paragraph}
+                </p>
+              ))}
+              {post.sections[locale].map((section) => (
+                <section key={section.heading}>
+                  <h2 className={styles.sectionHeading}>{section.heading}</h2>
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </section>
+              ))}
+            </div>
+          </div>
+
+          {related.length > 0 && (
+            <aside className={styles.related} aria-labelledby="related-title">
+              <h2 id="related-title" className={styles.relatedTitle}>
+                {t.related}
+              </h2>
+              <ul className={styles.relatedList}>
+                {related.map((item) => (
+                  <li key={item.slug} className={styles.relatedItem}>
+                    <RelatedPostItem post={item} />
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+        </div>
+      </div>
+    </article>
   );
 };
 
