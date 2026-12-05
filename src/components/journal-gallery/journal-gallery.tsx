@@ -3,6 +3,7 @@ import BlogCard from "../blog/blog-card";
 import { ArrowIcon } from "../project-gallery/arrow-icon";
 import { usePreferences } from "../../preferences/preferences-context";
 import { getLatestPosts } from "../../data/posts";
+import { useBlogData } from "../../data/blog-context";
 import styles from "./journal-gallery.module.css";
 
 const copy = {
@@ -26,8 +27,9 @@ const copy = {
 
 const JournalGallery = (): React.ReactElement => {
   const { locale, direction } = usePreferences();
+  const { posts: allPosts, status } = useBlogData();
   const t = copy[locale];
-  const posts = getLatestPosts(3);
+  const posts = status === "ready" ? getLatestPosts(allPosts, 3) : [];
 
   return (
     <section

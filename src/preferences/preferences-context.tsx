@@ -7,8 +7,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { Locale } from "../data/blog-types";
 
-export type Locale = "en" | "fa";
+export type { Locale } from "../data/blog-types";
 export type Theme = "dark" | "light";
 
 type PreferencesContextValue = {
