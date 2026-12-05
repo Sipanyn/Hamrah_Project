@@ -196,7 +196,7 @@
   }
 
   .scroll {
-    bottom: 0;
+    bottom: 6px;
     transform: translateX(-50%) scale(0.55);
     transform-origin: center bottom;
   }
