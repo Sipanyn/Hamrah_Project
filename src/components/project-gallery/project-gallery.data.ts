@@ -1,4 +1,3 @@
-
 type Project = {
   mission: string;
   title: string;
@@ -8,6 +7,7 @@ type Project = {
 };
 
 type LocaleLabels = {
+  eyebrowIndex: string;
   eyebrow: string;
   title: string;
   subtitle: string;
@@ -20,7 +20,8 @@ type LocaleLabels = {
 
 export const labels: Record<"en" | "fa", LocaleLabels> = {
   en: {
-    eyebrow: "02 — OUR MISSION",
+    eyebrowIndex: "02",
+    eyebrow: "OUR MISSION",
     title: "Four projects.",
     subtitle: "Infinite Possibilities.",
     description: "From ideas to impact — explore our creations.",
@@ -35,7 +36,8 @@ export const labels: Record<"en" | "fa", LocaleLabels> = {
     ],
   },
   fa: {
-    eyebrow: "۰۲ — مأموریت ما",
+    eyebrowIndex: "۰۲",
+    eyebrow: "مأموریت ما",
     title: "چهار پروژه.",
     subtitle: "بی‌نهایت امکان.",
     description: "از ایده تا تأثیر؛ پروژه‌های ما را کشف کنید.",

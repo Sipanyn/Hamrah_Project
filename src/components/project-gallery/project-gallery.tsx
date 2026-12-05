@@ -12,18 +12,25 @@ export default function ProjectGallery(): React.ReactElement {
   return (
     <section className={styles.gallery} dir={direction}>
       <div className={styles.intro}>
-        <span className={styles.eyebrow}>{t.eyebrow}</span>
+        <span className={styles.eyebrow}>
+          <span className={styles.eyebrowIndex}>{t.eyebrowIndex}</span> —{" "}
+          {t.eyebrow}
+        </span>
         <h2 className={styles.heading}>
           {t.title}
           <br />
           {t.subtitle}
         </h2>
         <p className={styles.description}>{t.description}</p>
-
-        <GlassButton to="/projects" size="md">
-          {t.viewAll}
-          <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
-        </GlassButton>
+        <div className={styles.actions}>
+          <GlassButton
+            to="/projects"
+            size="md"
+          >
+            {t.viewAll}
+            <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
+          </GlassButton>
+        </div>
       </div>
 
       <ProjectSlider
