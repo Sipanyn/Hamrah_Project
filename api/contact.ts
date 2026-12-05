@@ -67,14 +67,26 @@ export default {
         body: JSON.stringify({ query, variables: { data } }),
       });
 
-      const result = (await response.json()) as {
+      const responseText = await response.text();
+      let result: {
         data?: { createContactMessage?: { id?: string } };
         errors?: Array<{ message?: string; extensions?: { code?: string } }>;
       };
 
+      try {
+        result = JSON.parse(responseText) as typeof result;
+      } catch {
+        console.error("Hygraph returned a non-JSON response.", {
+          status: response.status,
+          response: responseText.slice(0, 2000),
+        });
+        return json({ error: "Message could not be sent." }, 502);
+      }
+
       if (!response.ok || result.errors?.length || !result.data?.createContactMessage?.id) {
         console.error("Hygraph contact mutation failed.", {
           status: response.status,
+          response: responseText.slice(0, 2000),
           errors: result.errors?.map(({ message, extensions }) => ({
             message,
             code: extensions?.code,
