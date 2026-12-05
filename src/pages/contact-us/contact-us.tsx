@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { usePreferences } from "../../preferences/preferences-context";
 import GlassButton from "../../components/button/glass-button";
 import TextInput from "../../components/input/text-input";
@@ -56,6 +56,13 @@ export default function ContactUs(): React.ReactElement {
   const t = copy[locale];
   const [submitState, setSubmitState] = useState<"idle" | "sending" | "success" | "error">("idle");
 
+  useEffect(() => {
+    if (submitState !== "success" && submitState !== "error") return;
+
+    const timeout = window.setTimeout(() => setSubmitState("idle"), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [submitState]);
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -80,6 +87,7 @@ export default function ContactUs(): React.ReactElement {
   };
 
   return (
+    <>
     <section className={styles.page} dir={direction} aria-labelledby="contact-title">
       <div className={styles.background} aria-hidden="true" />
       <div className={styles.content}>
@@ -140,17 +148,22 @@ export default function ContactUs(): React.ReactElement {
             <div className={styles.actions}>
               <GlassButton type="submit" size="lg" className={styles.submit ?? ""} disabled={submitState === "sending"}>
                 {submitState === "sending" ? t.sending : t.send}
-                <span aria-hidden="true" className={styles.arrow}>→</span>
               </GlassButton>
             </div>
-            {(submitState === "success" || submitState === "error") && (
-              <p className={styles.status} role="status" aria-live="polite">
-                {submitState === "success" ? t.success : t.error}
-              </p>
-            )}
           </form>
         </div>
       </div>
     </section>
+    {(submitState === "success" || submitState === "error") && (
+      <div
+        className={`${styles.toast} ${submitState === "success" ? styles.toastSuccess : styles.toastError}`}
+        role={submitState === "error" ? "alert" : "status"}
+        aria-live={submitState === "error" ? "assertive" : "polite"}
+        dir={direction}
+      >
+        {submitState === "success" ? t.success : t.error}
+      </div>
+    )}
+    </>
   );
 }

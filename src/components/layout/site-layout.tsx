@@ -6,11 +6,12 @@ import CompactFooter from "./compact-footer";
 export default function SiteLayout() {
   const { pathname } = useLocation();
   const isLanding = pathname === "/";
+  const isContact = pathname === "/contact";
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg)]">
       <SiteHeader />
-      <div aria-hidden="true" className="h-20 shrink-0" />
-      <main className="flex-1">
+      {!isContact && <div aria-hidden="true" className="h-20 shrink-0" />}
+      <main className={isContact ? "flex flex-1 flex-col" : "flex-1"}>
         <Outlet />
       </main>
       {isLanding ? (

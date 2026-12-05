@@ -7,10 +7,10 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: calc(100svh - 10rem);
+  flex: 1 0 auto;
   overflow: hidden;
   place-items: center;
-  padding: clamp(2.5rem, 6vw, 5rem) 1rem clamp(5rem, 9vw, 7rem);
+  padding: calc(clamp(2.5rem, 6vw, 5rem) + 5rem) 1rem clamp(5rem, 9vw, 7rem);
   color: var(--contact-ink);
   text-align: center;
 }
@@ -27,7 +27,7 @@
     url("/images/have-idea/Cinematic Earth Horizon in Space.webp");
   background-position: center, center, center, center bottom;
   background-repeat: no-repeat;
-  background-size: cover, cover, cover, cover;
+  background-size: cover, cover, cover, auto 125%;
   pointer-events: none;
 }
 
@@ -122,10 +122,55 @@
   line-height: 0.8;
 }
 
-.status {
-  margin: 1rem 0 0;
-  color: var(--contact-muted);
-  font-size: var(--text-meta);
+.toast {
+  position: fixed;
+  z-index: 100;
+  inset-inline-end: 1.5rem;
+  bottom: 1.5rem;
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: 0.9rem 1.15rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 24%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: start;
+  animation: toast-enter 180ms ease-out both;
+}
+
+.toastError {
+  color: #b42318;
+  border-color: rgb(220 38 38 / 40%);
+  background-color: color-mix(in srgb, #fee2e2 88%, var(--surface));
+}
+
+.toastSuccess {
+  color: #087443;
+  border-color: rgb(22 163 74 / 40%);
+  background-color: color-mix(in srgb, #dcfce7 88%, var(--surface));
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .toast {
+    inset-inline: 1rem;
+    bottom: 1rem;
+    max-width: none;
+  }
 }
 
 :global(:root[data-theme="light"]) .page {
@@ -146,8 +191,7 @@
 
 @media (max-width: 640px) {
   .page {
-    min-height: calc(100svh - 8rem);
-    padding-block: 2rem 4rem;
+    padding-block: 7rem 4rem;
   }
 
   .desktopBreak {
