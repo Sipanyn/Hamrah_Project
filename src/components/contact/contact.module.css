@@ -28,6 +28,7 @@
   overflow: hidden;
   background-color: var(--scene-bg);
   text-align: center;
+  border: none;
 }
 
 :global(:root[data-theme="dark"]) .haveIdea,
