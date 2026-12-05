@@ -9,28 +9,28 @@ import shayanAvatar from "../../assets/team/portraits/shayan-mohammadi.webp";
 const members = [
   {
     id: 1,
-    name: "Ali Ahmadi",
+    name: "Elaheh Ghelichi",
     slug: "ali-ahmadi",
     role: "UI/UX Designer",
     avatar: aliAvatar,
   },
   {
     id: 2,
-    name: "Sara Hosseini",
+    name: "Sipan Younan",
     slug: "sara-hosseini",
     role: "Frontend Developer",
     avatar: saraAvatar,
   },
   {
     id: 3,
-    name: "Reza Karimi",
+    name: "Yasamin Elmi",
     slug: "reza-karimi",
     role: "Product Manager",
     avatar: rezaAvatar,
   },
   {
     id: 4,
-    name: "Shayan Mohammadi",
+    name: "Zahra Golabi",
     slug: "shayan-mohammadi",
     role: "Backend Developer",
     avatar: shayanAvatar,

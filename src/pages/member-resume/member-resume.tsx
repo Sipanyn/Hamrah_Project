@@ -34,7 +34,7 @@ type CrewMember = {
 
 const members: Record<string, CrewMember> = {
   "ali-ahmadi": {
-    name: "Ali Ahmadi",
+    name: "Elaheh Ghelichi",
     role: { en: "UI/UX Designer", fa: "طراح رابط و تجربه کاربری" },
     bio: {
       en: "Passionate about creating intuitive user experiences with a focus on accessibility and visual hierarchy.",
@@ -53,7 +53,7 @@ const members: Record<string, CrewMember> = {
     project: { id: 4, mission: { en: "Mission 004", fa: "مأموریت ۰۰۴" }, title: "Martify" },
   },
   "sara-hosseini": {
-    name: "Sara Hosseini",
+    name: "Sipan Younan",
     role: { en: "Frontend Developer", fa: "توسعه‌دهنده فرانت‌اند" },
     bio: {
       en: "Passionate about building beautiful, performant, and accessible web experiences.",
@@ -77,7 +77,7 @@ const members: Record<string, CrewMember> = {
     project: { id: 1, mission: { en: "Mission 001", fa: "مأموریت ۰۰۱" }, title: "SuperMart" },
   },
   "reza-karimi": {
-    name: "Reza Karimi",
+    name: "Yasamin Elmi",
     role: { en: "Product Manager", fa: "مدیر محصول" },
     bio: {
       en: "Bridges the gap between design, engineering, and business to deliver thoughtful products.",
@@ -96,7 +96,7 @@ const members: Record<string, CrewMember> = {
     project: { id: 2, mission: { en: "Mission 002", fa: "مأموریت ۰۰۲" }, title: "MegaMart" },
   },
   "shayan-mohammadi": {
-    name: "Shayan Mohammadi",
+    name: "Zahra Golabi",
     role: { en: "Backend Developer", fa: "توسعه‌دهنده بک‌اند" },
     bio: {
       en: "Builds reliable backend services and scalable systems for the team’s projects.",

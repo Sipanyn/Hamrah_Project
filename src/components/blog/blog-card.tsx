@@ -3,7 +3,7 @@ import GlassSurface from "../surface/glass-surface";
 import PostCover from "./post-cover";
 import TagPill from "./tag-pill";
 import { usePreferences } from "../../preferences/preferences-context";
-import { authors, formatDate, type Post } from "../../data/posts";
+import { formatDate, type Post } from "../../data/posts";
 
 type BlogCardProps = {
   post: Post;
@@ -18,7 +18,7 @@ export default function BlogCard({
   className = "",
 }: BlogCardProps) {
   const { locale } = usePreferences();
-  const author = authors[post.authorSlug];
+  const author = post.author;
   const compact = variant === "compact";
   const Heading = compact ? "h3" : "h2";
 
@@ -48,11 +48,13 @@ export default function BlogCard({
 )}
 
           <div className="mt-auto flex items-center gap-3 pt-3">
-            <img
-              src={author.avatar}
-              alt={compact ? author.name[locale] : ""}
-              className="size-9 shrink-0 rounded-full border border-border object-cover object-[center_20%]"
-            />
+            {author.avatar && (
+              <img
+                src={author.avatar}
+                alt={compact ? author.name[locale] : ""}
+                className="size-9 shrink-0 rounded-full border border-border object-cover object-[center_20%]"
+              />
+            )}
             <div className="min-w-0 flex-1">
               {!compact && (
                 <>

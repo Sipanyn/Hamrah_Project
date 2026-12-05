@@ -37,25 +37,25 @@ type Member = {
 const members: Record<Locale, Member[]> = {
   en: [
     {
-      name: "Sara Ahmadi",
+      name: "Elaheh Ghelichi",
       role: "Full-Stack Dev",
       image: saraAvatar,
       to: "/team/sara-hosseini",
     },
     {
-      name: "Arman Karimi",
+      name: "Sipan Younan",
       role: "Product Designer",
       image: rezaAvatar,
       to: "/team/reza-karimi",
     },
     {
-      name: "Nima Rahimi",
+      name: "Yasamin Elmi",
       role: "Frontend Dev",
       image: aliAvatar,
       to: "/team/ali-ahmadi",
     },
     {
-      name: "Shayan Mohammadi",
+      name: "Zahra Golabi",
       role: "Backend Dev",
       image: shayanAvatar,
       to: "/team/shayan-mohammadi",
@@ -63,25 +63,25 @@ const members: Record<Locale, Member[]> = {
   ],
   fa: [
     {
-      name: "سارا احمدی",
+      name: "الهه قلیچی",
       role: "توسعهدهنده تمامپشته",
       image: saraAvatar,
       to: "/team/sara-hosseini",
     },
     {
-      name: "آرمان کریمی",
+      name: "سیپان یونان",
       role: "طراح محصول",
       image: rezaAvatar,
       to: "/team/reza-karimi",
     },
     {
-      name: "نیما رحیمی",
+      name: "یاسمین علمی",
       role: "توسعهدهنده فرانتاند",
       image: aliAvatar,
       to: "/team/ali-ahmadi",
     },
     {
-      name: "شایان محمدی",
+      name: "زهرا گلابی",
       role: "توسعهدهنده بکاند",
       image: shayanAvatar,
       to: "/team/shayan-mohammadi",

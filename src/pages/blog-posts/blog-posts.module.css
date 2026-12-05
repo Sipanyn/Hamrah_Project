@@ -1,7 +1,8 @@
 .page {
-  width: min(100% - 2.5rem, 88rem);
+  width: 100%;
+  max-width: 76rem;
   margin-inline: auto;
-  padding-block: 1.5rem 4rem;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 4rem;
   color: var(--text);
 }
 
