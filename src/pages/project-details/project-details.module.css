@@ -1,1 +1,243 @@
- 
+.page {
+    --frame-border: var(--glass-button-border);
+    position: relative;
+    isolation: isolate;
+    width: calc(100% - 1.5rem);
+    max-width: 80rem;
+    margin: 0.5rem auto 2.5rem;
+    padding: 1.25rem 1rem 2rem;
+    border: 1px solid var(--frame-border);
+    border-radius: 1.5rem;
+    color: var(--text);
+    overflow: hidden;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.backLink span {
+    display: inline-block;
+    color: var(--nova-orange);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.backLink:hover {
+    color: var(--nova-orange);
+}
+
+.backLink:focus-visible {
+    border-radius: 0.25rem;
+    outline: 2px solid var(--nova-orange);
+    outline-offset: 4px;
+}
+
+:global(html[dir="rtl"]) .backLink span,
+:global(html[dir="rtl"]) .external {
+    transform: scaleX(-1);
+}
+
+.heroImage {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-block-start: 1.25rem;
+    border-radius: var(--radius-card);
+    object-fit: cover;
+    background: var(--surface-elevated);
+}
+
+.header {
+    margin-block-start: 1.5rem;
+    min-width: 0;
+}
+
+.title {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(1.9rem, 6vw, 3.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.tagline {
+    margin: 0.6rem 0 0;
+    color: var(--text-secondary);
+    font-size: clamp(1.05rem, 2.4vw, 1.75rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block-start: 1.25rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-block-start: 2rem;
+}
+
+.main {
+    display: grid;
+    gap: 1.75rem;
+    min-width: 0;
+}
+
+.side {
+    display: grid;
+    gap: 1.75rem;
+    min-width: 0;
+    padding-block-start: 1.75rem;
+    border-block-start: 1px solid color-mix(in srgb, var(--frame-border) 70%, transparent);
+}
+
+.sectionTitle {
+    margin: 0 0 0.75rem;
+    color: var(--text);
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.text {
+    max-width: 34rem;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.features {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text);
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+}
+
+.check {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--nova-orange);
+}
+
+.avatars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.avatars a {
+    display: block;
+    border-radius: 9999px;
+}
+
+.avatars a:focus-visible {
+    outline: 2px solid var(--nova-orange);
+    outline-offset: 3px;
+}
+
+.avatar {
+    display: block;
+    width: clamp(3rem, 16vw, 4rem);
+    height: clamp(3rem, 16vw, 4rem);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    object-fit: cover;
+    object-position: center top;
+    background: var(--surface-elevated);
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 100%;
+}
+
+.external {
+    display: inline-block;
+    margin-inline-start: 0.5rem;
+}
+
+.notFound {
+    display: grid;
+    min-height: 55vh;
+    align-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.notFound h1 {
+    margin: 0;
+    color: var(--text);
+}
+
+.notFound a {
+    color: var(--nova-orange);
+}
+
+@media (min-width: 640px) {
+    .page {
+        width: calc(100% - 3rem);
+        margin-block-start: 1rem;
+        padding: 2rem 2rem 3rem;
+    }
+    .heroImage {
+        aspect-ratio: 3 / 1;
+        margin-block-start: 1.75rem;
+    }
+}
+
+@media (min-width: 900px) {
+    .page {
+        padding: 2.5rem 3.5rem 3.5rem;
+    }
+    .heroImage {
+        margin-block-start: 2rem;
+    }
+    .header {
+        margin-block-start: 2rem;
+    }
+    .grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+        gap: 2.5rem;
+        align-items: start;
+        margin-block-start: 3rem;
+    }
+    .side {
+        padding-block-start: 0;
+        padding-inline-start: 2.5rem;
+        border-block-start: 0;
+        border-inline-start: 1px solid color-mix(in srgb, var(--frame-border) 70%, transparent);
+    }
+}
