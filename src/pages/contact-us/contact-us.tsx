@@ -16,7 +16,9 @@ const copy = {
     subject: "Subject",
     message: "Your Message...",
     send: "Send Message",
-    status: "The form is ready. Message delivery will be connected soon.",
+    sending: "Sending your message…",
+    success: "Thanks! Your message has been sent.",
+    error: "Your message could not be sent. Please try again.",
   },
   fa: {
     titleStart: "با ما در",
@@ -28,7 +30,9 @@ const copy = {
     subject: "موضوع",
     message: "پیام شما...",
     send: "ارسال پیام",
-    status: "فرم آماده است؛ امکان ارسال پیام به‌زودی اضافه می‌شود.",
+    sending: "در حال ارسال پیام…",
+    success: "ممنون! پیام شما ارسال شد.",
+    error: "ارسال پیام انجام نشد. لطفاً دوباره تلاش کنید.",
   },
 };
 
@@ -50,11 +54,29 @@ function FieldIcon({ kind }: { kind: "name" | "email" | "subject" | "message" })
 export default function ContactUs(): React.ReactElement {
   const { locale, direction } = usePreferences();
   const t = copy[locale];
-  const [submitted, setSubmitted] = useState(false);
+  const [submitState, setSubmitState] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+
+    setSubmitState("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) throw new Error("Contact request failed");
+
+      form.reset();
+      setSubmitState("success");
+    } catch {
+      setSubmitState("error");
+    }
   };
 
   return (
@@ -112,17 +134,20 @@ export default function ContactUs(): React.ReactElement {
                 icon={<FieldIcon kind="message" />}
                 name="message"
                 placeholder={t.message}
-                required
                 rows={4}
               />
             </div>
             <div className={styles.actions}>
-              <GlassButton type="submit" size="lg" className={styles.submit ?? ""}>
-                {t.send}
+              <GlassButton type="submit" size="lg" className={styles.submit ?? ""} disabled={submitState === "sending"}>
+                {submitState === "sending" ? t.sending : t.send}
                 <span aria-hidden="true" className={styles.arrow}>→</span>
               </GlassButton>
             </div>
-            {submitted && <p className={styles.status} role="status">{t.status}</p>}
+            {(submitState === "success" || submitState === "error") && (
+              <p className={styles.status} role="status" aria-live="polite">
+                {submitState === "success" ? t.success : t.error}
+              </p>
+            )}
           </form>
         </div>
       </div>
