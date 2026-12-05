@@ -40,7 +40,7 @@ const Contact = (): React.ReactElement => {
           {t.subheading}
         </p>
         <div className={styles.actions}>
-          <GlassButton to="/#contact" size="md" className="no-underline">
+          <GlassButton to="/contact" size="md" className="no-underline">
             {t.contact}
             <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
           </GlassButton>

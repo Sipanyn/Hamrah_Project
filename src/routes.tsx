@@ -9,6 +9,7 @@ import ProjectDetails from "./pages/project-details/project-details";
 import BlogPosts from "./pages/blog-posts/blog-posts";
 import BlogPostDetails from "./pages/blog-post-details/blog-post-details";
 import NotFound from "./pages/not-found/not-found";
+import ContactUs from "./pages/contact-us/contact-us";
 import SiteLayout from "./components/layout/site-layout";
 
 const router = createBrowserRouter([
@@ -22,6 +23,7 @@ const router = createBrowserRouter([
       { path: "/projects/:id", element: <ProjectDetails /> },
       { path: "/blog", element: <BlogPosts /> },
       { path: "/blog/:slug", element: <BlogPostDetails /> },
+      { path: "/contact", element: <ContactUs /> },
       { path: "*", element: <NotFound /> },
     ],
   },
