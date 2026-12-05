@@ -65,25 +65,25 @@
 /* English dark uses the dedicated portrait artwork on phones only. */
 :global(html[lang="en"][data-theme="dark"]) .hero,
 :global(html[lang="en"].dark) .hero {
-  --hero-mobile-image: url("/images/hero/hero-dark-mobile.png");
+  --hero-mobile-image: url("/images/hero/hero-dark-mobile.webp");
   --hero-mobile-ratio: 941 / 1672;
 }
 /* English dark uses the dedicated portrait artwork on phones only. */
 :global(html[lang="en"][data-theme="light"]) .hero,
 :global(html[lang="en"].dark) .hero {
-  --hero-mobile-image: url("/images/hero/hero-light-mobile.png");
+  --hero-mobile-image: url("/images/hero/hero-light-mobile.webp");
   --hero-mobile-ratio: 941 / 1672;
 }
 /* farsi dark uses the dedicated portrait artwork on phones only. */
 :global(html[lang="fa"][data-theme="dark"]) .hero,
 :global(html[lang="fa"].dark) .hero {
-  --hero-mobile-image: url("/images/hero/hero-dark-perisan-mobile.png");
+  --hero-mobile-image: url("/images/hero/hero-dark-perisan-mobile.webp");
   --hero-mobile-ratio: 941 / 1672;
 }
 /* farsi dark uses the dedicated portrait artwork on phones only. */
 :global(html[lang="fa"][data-theme="light"]) .hero,
 :global(html[lang="fa"].dark) .hero {
-  --hero-mobile-image: url("/images/hero/hero-light-perisan-mobile.png");
+  --hero-mobile-image: url("/images/hero/hero-light-perisan-mobile.webp");
   --hero-mobile-ratio: 941 / 1672;
 }
 
@@ -147,12 +147,13 @@
   }
 }
 
-/* Mobile: a tall container with `cover` crops the sides and hides two of the
-   astronauts. Give the artwork its own 1672:941 stage below the header so the
-   full composition — all four astronauts — is always visible. */
+/* Mobile: use the portrait artwork and let it fill the whole visible viewport.
+   `svh` is the small viewport height — unlike `vh` it ignores the mobile
+   address bar, so the hero and its scroll cue stay inside the visible area. */
 @media (max-width: 640px) {
   .hero {
-    min-height: 0;
+    min-height: 100vh; /* fallback for browsers without svh */
+    min-height: 100svh;
     background-image: none;
   }
 
@@ -160,6 +161,10 @@
     position: relative;
     display: block;
     width: 100%;
+    /* Aspect ratio alone gives a width-driven height that falls short on tall
+       phones; the min-height makes the artwork stage fill the hero instead. */
+    min-height: 100vh; /* fallback for browsers without svh */
+    min-height: 100svh;
     aspect-ratio: var(--hero-mobile-ratio);
     background-image: var(--hero-mobile-image);
     background-position: center center;
@@ -191,7 +196,7 @@
   }
 
   .scroll {
-    bottom: 0;
+    bottom: 6px;
     transform: translateX(-50%) scale(0.55);
     transform-origin: center bottom;
   }
