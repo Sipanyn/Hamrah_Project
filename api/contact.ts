@@ -25,7 +25,8 @@ export default {
     const env = (globalThis as typeof globalThis & {
       process?: { env?: Record<string, string | undefined> };
     }).process?.env;
-    const token = env?.HYGRAPH_CONTACT_TOKEN;
+    const configuredToken = env?.HYGRAPH_CONTACT_TOKEN?.trim();
+    const token = configuredToken?.replace(/^Bearer\s+/i, "");
     const endpoint = env?.HYGRAPH_ENDPOINT ?? fallbackEndpoint;
 
     if (!token) {
