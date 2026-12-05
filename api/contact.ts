@@ -29,6 +29,7 @@ export default {
     const endpoint = env?.HYGRAPH_ENDPOINT ?? fallbackEndpoint;
 
     if (!token) {
+      console.error("Contact API is missing HYGRAPH_CONTACT_TOKEN.");
       return json({ error: "Contact form is not configured." }, 503);
     }
 
@@ -67,15 +68,23 @@ export default {
 
       const result = (await response.json()) as {
         data?: { createContactMessage?: { id?: string } };
-        errors?: unknown[];
+        errors?: Array<{ message?: string; extensions?: { code?: string } }>;
       };
 
       if (!response.ok || result.errors?.length || !result.data?.createContactMessage?.id) {
+        console.error("Hygraph contact mutation failed.", {
+          status: response.status,
+          errors: result.errors?.map(({ message, extensions }) => ({
+            message,
+            code: extensions?.code,
+          })),
+        });
         return json({ error: "Message could not be sent." }, 502);
       }
 
       return json({ message: "Message sent." }, 201);
-    } catch {
+    } catch (error) {
+      console.error("Contact API could not reach Hygraph.", error);
       return json({ error: "Message could not be sent." }, 502);
     }
   },
