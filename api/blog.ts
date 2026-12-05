@@ -159,12 +159,12 @@ export default {
     const env = (globalThis as typeof globalThis & {
       process?: { env?: Record<string, string | undefined> };
     }).process?.env;
-    const configuredToken = env?.HYGRAPH_CONTENT_TOKEN?.trim();
+    const configuredToken = env?.HYGRAPH_POSTS_TOKEN?.trim();
     const token = configuredToken?.replace(/^Bearer\s+/i, "");
     const endpoint = env?.HYGRAPH_ENDPOINT?.trim() || fallbackEndpoint;
 
     if (!token) {
-      console.error("Blog API is missing HYGRAPH_CONTENT_TOKEN.");
+      console.error("Blog API is missing HYGRAPH_POSTS_TOKEN.");
       return json({ error: "Blog content is not configured." }, 503);
     }
 
