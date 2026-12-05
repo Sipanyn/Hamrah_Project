@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router";
+import { NavLink } from "react-router";
 import BrandLogo from "../brand/brand-logo";
 import ThemeSwitch from "../theme-switch/theme-switch";
 import { usePreferences } from "../../preferences/preferences-context";
@@ -69,13 +69,13 @@ export default function Navbar() {
           {link.label}
         </NavLink>
       ))}
-      <Link
-        to="/#contact"
+      <NavLink
+        to="/contact"
+        className={navLinkClass}
         onClick={() => mobile && setMobileOpen(false)}
-        className="whitespace-nowrap py-2 text-[12px] text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--text)]"
       >
         {t.contact}
-      </Link>
+      </NavLink>
     </>
   );
 
