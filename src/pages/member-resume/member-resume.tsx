@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 import GlassButton from "@/components/button/glass-button";
 import ExperienceTimeline from "@/components/experience-timeline/experience-timeline";
 import ProjectCard from "@/components/project-card/project-card";
 import SkillPill from "@/components/skill-pill/skill-pill";
 import { usePreferences } from "@/preferences/preferences-context";
+import { downloadCvPdf } from "@/lib/download-cv";
 import aliPortrait from "@/assets/team/portraits/ali-ahmadi.webp";
 import saraPortrait from "@/assets/team/portraits/sara-hosseini.webp";
 import rezaPortrait from "@/assets/team/portraits/reza-karimi.webp";
@@ -19,7 +21,6 @@ type CrewMember = {
   role: LocalizedText;
   bio: LocalizedText;
   portrait: string;
-  cv: string | null;
   skills: string[];
   experience: Array<{
     period: LocalizedText;
@@ -42,7 +43,6 @@ const members: Record<string, CrewMember> = {
       fa: "علاقه‌مند به طراحی تجربه‌های کاربری ساده و قابل‌دسترس با تمرکز بر سلسله‌مراتب بصری.",
     },
     portrait: aliPortrait,
-    cv: null,
     skills: ["Figma", "UI/UX", "Prototyping", "Design Systems"],
     experience: [
       {
@@ -65,7 +65,6 @@ const members: Record<string, CrewMember> = {
       fa: "علاقه‌مند به ساخت تجربه‌های وب زیبا، سریع و قابل‌دسترس.",
     },
     portrait: saraPortrait,
-    cv: "/documents/sara-hosseini-cv.pdf",
     skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "UI/UX"],
     experience: [
       {
@@ -93,7 +92,6 @@ const members: Record<string, CrewMember> = {
       fa: "پیونددهنده‌ی طراحی، مهندسی و کسب‌وکار برای ساخت محصولاتی هدفمند.",
     },
     portrait: rezaPortrait,
-    cv: null,
     skills: ["Product Strategy", "Agile", "Research", "Analytics"],
     experience: [
       {
@@ -116,7 +114,6 @@ const members: Record<string, CrewMember> = {
       fa: "سرویس‌های بک‌اند قابل‌اعتماد و سامانه‌های مقیاس‌پذیر برای پروژه‌های تیم می‌سازد.",
     },
     portrait: shayanPortrait,
-    cv: null,
     skills: ["Node.js", "TypeScript", "APIs", "Databases"],
     experience: [
       {
@@ -141,7 +138,8 @@ const pageCopy = {
     projects: "Projects",
     back: "Back to the crew",
     resume: "Download CV",
-    resumeComingSoon: "CV coming soon",
+    generating: "Generating PDF…",
+    resumeError: "Couldn't generate the PDF. Please try again.",
     notFound: "Crew member not found",
   },
   fa: {
@@ -151,7 +149,8 @@ const pageCopy = {
     projects: "پروژه‌ها",
     back: "بازگشت به اعضای تیم",
     resume: "دانلود رزومه",
-    resumeComingSoon: "رزومه به‌زودی",
+    generating: "در حال ساخت PDF…",
+    resumeError: "ساخت رزومه ناموفق بود. لطفاً دوباره تلاش کنید.",
     notFound: "عضو تیم پیدا نشد",
   },
 };
@@ -161,14 +160,33 @@ export default function MemberResume(): React.ReactElement {
   const { locale } = usePreferences();
   const member = members[slug ?? ""];
   const copy = pageCopy[locale];
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
   if (!member) {
     return <NotFound />;
   }
 
+  const handleDownload = async () => {
+    if (isGenerating) return;
+
+    setIsGenerating(true);
+    setHasError(false);
+    try {
+      await downloadCvPdf({
+        filename: `${member.name.toLowerCase().replace(/\s+/g, "-")}-cv.pdf`,
+      });
+    } catch (error) {
+      console.error("Failed to generate CV PDF", error);
+      setHasError(true);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
   return (
-    <article className={styles.page}>
-      <Link to="/team" className={styles.backLink}>
+    <article className={styles.page} data-cv-root>
+      <Link to="/team" className={styles.backLink} data-cv-hide>
         <span aria-hidden="true">↖</span>
         {copy.back}
       </Link>
@@ -181,24 +199,23 @@ export default function MemberResume(): React.ReactElement {
           </h1>
           <p className={styles.role}>{member.role[locale]}</p>
           <p className={styles.bio}>{member.bio[locale]}</p>
-          {member.cv ? (
-            <a
-              className="glass-button inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm leading-none text-[var(--text)]"
-              href={member.cv}
-              target="_blank"
-              rel="noreferrer"
+          <div data-cv-hide>
+            <GlassButton
+              type="button"
+              size="md"
+              onClick={handleDownload}
+              disabled={isGenerating}
+              aria-busy={isGenerating}
             >
-              <span className="glass-button__content">
-                {copy.resume}
-                <span aria-hidden="true">↓</span>
-              </span>
-            </a>
-          ) : (
-            <GlassButton type="button" size="md" disabled>
-              {copy.resumeComingSoon}
+              {isGenerating ? copy.generating : copy.resume}
               <span aria-hidden="true">↓</span>
             </GlassButton>
-          )}
+            {hasError && (
+              <p className={styles.pdfError} role="alert">
+                {copy.resumeError}
+              </p>
+            )}
+          </div>
         </div>
         <div className={styles.portraitWrap}>
           <img

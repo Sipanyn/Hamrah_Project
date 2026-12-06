@@ -78,6 +78,12 @@
   line-height: 1.35;
 }
 
+.pdfError {
+  margin: 0.75rem 0 0;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
 .bio {
   max-width: 37rem;
   margin: 2.2rem 0 1.75rem;
