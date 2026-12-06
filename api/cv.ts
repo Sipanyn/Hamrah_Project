@@ -4,6 +4,18 @@ import puppeteer from "puppeteer-core";
 
 export const config = { maxDuration: 60 };
 
+const PROD_HOST = "hamrah-project.vercel.app";
+
+const onVercel = Boolean(process.env.VERCEL) && !process.env.VERCEL_DEV;
+
+// The origin is chosen by the server, never by the caller. Request headers
+// (Host / X-Forwarded-Host) are not used anywhere, which closes the SSRF.
+const ORIGIN = onVercel
+  ? `https://${PROD_HOST}`
+  : `http://localhost:${process.env.DEV_PORT ?? "3000"}`;
+
+const ALLOWED_HOSTS = new Set([new URL(ORIGIN).host]);
+
 const SAFE_PATH = /^\/[A-Za-z0-9\-_./]*(\?[A-Za-z0-9\-_=&%.]*)?$/;
 
 // Runs inside the page: keeps only the resume, hides everything else, and
@@ -65,20 +77,37 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     filename?: string;
   };
 
-  if (!path || !SAFE_PATH.test(path)) {
+  if (
+    typeof path !== "string" ||
+    !SAFE_PATH.test(path) ||
+    path.includes("..") ||
+    path.startsWith("//")
+  ) {
     res.status(400).json({ error: "Invalid path" });
     return;
   }
+
+  // Parse instead of concatenating, then confirm the origin did not change.
+  const target = new URL(path, ORIGIN);
+  if (target.origin !== ORIGIN) {
+    res.status(400).json({ error: "Invalid URL" });
+    return;
+  }
+  const url = target.toString();
+
   const viewportWidth = Math.min(
     Math.max(Math.round(Number(width) || 1280), 320),
     2400,
   );
 
-  const host = (req.headers["x-forwarded-host"] ?? req.headers.host) as string;
-  const protocol = /^localhost|^127\./.test(host) ? "http" : "https";
-  const url = `${protocol}://${host}${path}`;
+  // Only string values are copied into the page's storage.
+  const storageEntries: Record<string, string> = {};
+  if (localStorage && typeof localStorage === "object") {
+    for (const [key, value] of Object.entries(localStorage)) {
+      if (typeof value === "string") storageEntries[key] = value;
+    }
+  }
 
-  const onVercel = Boolean(process.env.VERCEL) && !process.env.VERCEL_DEV;
   const browser = await puppeteer.launch({
     args: onVercel ? chromium.args : [],
     executablePath: onVercel
@@ -98,12 +127,32 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const browserErrors: string[] = [];
     page.on("pageerror", (err) => browserErrors.push(String(err)));
-    page.on("requestfailed", (req) =>
-      browserErrors.push(`request failed: ${req.url()}`),
+    page.on("requestfailed", (r) =>
+      browserErrors.push(`request failed: ${r.url()}`),
     );
-    page.on("response", (res) => {
-      if (res.status() >= 400)
-        browserErrors.push(`${res.status()} ${res.url()}`);
+    page.on("response", (r) => {
+      if (r.status() >= 400) browserErrors.push(`${r.status()} ${r.url()}`);
+    });
+
+    // Confine the browser to our own origin (fonts and images come from
+    // /public, so they are same-origin). Anything else, including redirects to
+    // internal addresses, is aborted.
+    await page.setRequestInterception(true);
+    page.on("request", (r) => {
+      const u = r.url();
+      if (u.startsWith("data:") || u.startsWith("blob:")) {
+        r.continue();
+        return;
+      }
+      try {
+        if (ALLOWED_HOSTS.has(new URL(u).host)) {
+          r.continue();
+          return;
+        }
+      } catch {
+        // Unparseable URL: fall through and block it.
+      }
+      r.abort();
     });
 
     // Copy the visitor's preferences (language, theme...) before the app boots.
@@ -115,7 +164,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       } catch {
         // Storage unavailable: fall back to app defaults.
       }
-    }, localStorage ?? {});
+    }, storageEntries);
 
     const response = await page.goto(url, {
       waitUntil: "networkidle0",
@@ -168,11 +217,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader("Cache-Control", "no-store");
     res.status(200).send(Buffer.from(pdf));
   } catch (error) {
+    // Details stay in server logs; the caller gets a generic message so
+    // internal URLs and page contents are not leaked.
     console.error("CV PDF generation failed", error);
-    res.status(500).json({
-      error: "PDF generation failed",
-      detail: error instanceof Error ? error.message : String(error),
-    });
+    res.status(500).json({ error: "PDF generation failed" });
   } finally {
     await browser.close();
   }
