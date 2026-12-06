@@ -96,6 +96,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
     await page.emulateMediaType("screen");
 
+    const browserErrors: string[] = [];
+    page.on("pageerror", (err) => browserErrors.push(String(err)));
+    page.on("requestfailed", (req) =>
+      browserErrors.push(`request failed: ${req.url()}`),
+    );
+    page.on("response", (res) => {
+      if (res.status() >= 400)
+        browserErrors.push(`${res.status()} ${res.url()}`);
+    });
+
     // Copy the visitor's preferences (language, theme...) before the app boots.
     await page.evaluateOnNewDocument((entries: Record<string, string>) => {
       try {
@@ -107,8 +117,32 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
     }, localStorage ?? {});
 
-    await page.goto(url, { waitUntil: "networkidle0", timeout: 30000 });
-    await page.waitForSelector("[data-cv-root]", { timeout: 15000 });
+    const response = await page.goto(url, {
+      waitUntil: "networkidle0",
+      timeout: 30000,
+    });
+    if (!response || response.status() >= 400) {
+      // 401/403 here usually means Vercel Deployment Protection is blocking the page.
+      throw new Error(
+        `Page ${url} responded with status ${response?.status() ?? "none"}`,
+      );
+    }
+    try {
+      await page.waitForSelector("[data-cv-root]", { timeout: 15000 });
+    } catch {
+      const snapshot = (await page.evaluate(
+        `JSON.stringify({
+          url: location.href,
+          title: document.title,
+          hasArticle: Boolean(document.querySelector("article")),
+          rootChildren: document.getElementById("root") ? document.getElementById("root").children.length : -1,
+          text: document.body.innerText.slice(0, 300),
+        })`,
+      )) as string;
+      throw new Error(
+        `Resume element [data-cv-root] not found. Page: ${snapshot}. Browser errors: ${browserErrors.slice(0, 5).join(" | ") || "none"}`,
+      );
+    }
     await page.evaluate("document.fonts.ready");
     await page.evaluate(
       `Promise.all(Array.from(document.images).map((img) => img.decode().catch(() => {})))`,
@@ -135,7 +169,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.status(200).send(Buffer.from(pdf));
   } catch (error) {
     console.error("CV PDF generation failed", error);
-    res.status(500).json({ error: "PDF generation failed" });
+    res.status(500).json({
+      error: "PDF generation failed",
+      detail: error instanceof Error ? error.message : String(error),
+    });
   } finally {
     await browser.close();
   }
