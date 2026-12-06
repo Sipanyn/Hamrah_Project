@@ -206,6 +206,7 @@ export default function MemberResume(): React.ReactElement {
               onClick={handleDownload}
               disabled={isGenerating}
               aria-busy={isGenerating}
+              className="cursor-pointer"
             >
               {isGenerating ? copy.generating : copy.resume}
             </GlassButton>
