@@ -18,8 +18,8 @@ const copy = {
   en: {
     back: "Back to Journal",
     minutes: (n: number) => `${n} min read`,
-    related: "Related Posts"
-    },
+    related: "Related Posts",
+  },
   fa: {
     back: "بازگشت به ژورنال",
     minutes: (n: number) => `${n.toLocaleString("fa-IR")} دقیقه مطالعه`,
@@ -35,9 +35,9 @@ const BlogPostDetails = (): React.ReactElement => {
   const t = copy[locale];
   const post = getPost(slug);
 
-if (!post) {
-  return <NotFound />;
-}
+  if (!post) {
+    return <NotFound />;
+  }
 
   const author = authors[post.authorSlug];
   const related = getRelatedPosts(post.slug, 3);
@@ -50,9 +50,6 @@ if (!post) {
         <div aria-hidden="true" className={styles.heroFade} />
 
         <Link to="/blog" className={styles.backLink}>
-          <span className={styles.backArrow} aria-hidden="true">
-            ←
-          </span>
           {t.back}
         </Link>
       </div>

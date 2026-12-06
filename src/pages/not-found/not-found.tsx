@@ -8,14 +8,12 @@ const labels = {
     title: "Lost in space?",
     subtitle: "Looks like this page has drifted away....",
     button: "Go Back Home",
-    arrow: "→",
   },
   fa: {
     code: "۴۰۴",
     title: "گم شدی تو فضا؟",
     subtitle: "به نظر می‌رسه این صفحه از مسیر اصلی خودش خارج شده...",
     button: "بازگشت به خانه",
-    arrow: "←",
   },
 };
 
@@ -41,10 +39,7 @@ const NotFound = (): React.ReactElement => {
           size="lg"
           className={`${styles.button}${persian} no-underline`}
         >
-          {t.button}{" "}
-          <span className="ms-3" aria-hidden="true">
-            {t.arrow}
-          </span>
+          {t.button} <span className="ms-3" aria-hidden="true"></span>
         </GlassButton>
       </div>
     </section>
