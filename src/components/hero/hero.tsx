@@ -2,7 +2,6 @@ import GlassButton from "@/components/button/glass-button";
 import ScrollDownIndicator from "@/components/scroll-indicator/scroll-down-indicator";
 import { usePreferences } from "@/preferences/preferences-context";
 import styles from "./hero.module.css";
-import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
 
 const labels = {
   en: {
@@ -43,7 +42,6 @@ export default function Hero({ missionTo = "/#about" }: HeroProps) {
             className={`${styles.missionButton}`}
           >
             {t.mission}
-            <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
           </GlassButton>
         </div>
 
