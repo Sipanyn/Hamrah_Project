@@ -36,6 +36,10 @@ function localized(en: string | null | undefined, fa: string | null | undefined)
   return { en: en?.trim() || fa?.trim() || "", fa: fa?.trim() || en?.trim() || "" };
 }
 
+function memberSlug(value: string): string {
+  return value.trim().replace(/^\/?team\//i, "").replace(/^\//, "");
+}
+
 function splitSkills(value: string | null | undefined): string[] {
   return value?.split(/\r?\n/).map((skill) => skill.trim()).filter(Boolean) ?? [];
 }
@@ -69,7 +73,7 @@ function mergeExperiences(
 
 function normalizeAuthor(en: HygraphAuthor | undefined, fa: HygraphAuthor | undefined): TeamMember | null {
   const source = en ?? fa;
-  const slug = source?.slug?.trim();
+  const slug = source?.slug ? memberSlug(source.slug) : "";
   if (!slug) return null;
 
   return {

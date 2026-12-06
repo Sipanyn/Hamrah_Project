@@ -30,6 +30,9 @@ function localized(en?: string | null, fa?: string | null): Localized<string> {
 function lines(text?: string | null): string[] {
   return text?.split(/\r?\n/).map((part) => part.trim()).filter(Boolean) ?? [];
 }
+function memberSlug(value?: string | null): string {
+  return value?.trim().replace(/^\/?team\//i, "").replace(/^\//, "") ?? "";
+}
 function localizedLines(en?: string | null, fa?: string | null): Localized<string[]> {
   const english = lines(en);
   const persian = lines(fa);
@@ -39,7 +42,7 @@ function normalize(en: HygraphProject | undefined, fa: HygraphProject | undefine
   const slug = en?.slug?.trim() || fa?.slug?.trim();
   if (!slug) return null;
   const authors = (en?.authors?.length ? en.authors : fa?.authors ?? [])
-    .map((author) => author.slug?.trim()).filter((value): value is string => Boolean(value));
+    .map((author) => memberSlug(author.slug)).filter(Boolean);
   return {
     slug,
     title: localized(en?.title, fa?.title),

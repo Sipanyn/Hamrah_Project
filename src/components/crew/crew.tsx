@@ -13,6 +13,8 @@ const copy = {
     headingSecond: "in the same galaxy.",
     description: "Four minds, different paths, one shared vision.",
     cta: "Meet the Crew",
+    loading: "Loading the crew…",
+    error: "The crew could not be loaded. Please try again later.",
   },
   fa: {
     index: "۰۱",
@@ -21,6 +23,8 @@ const copy = {
     headingSecond: "در کهکشانی واحد.",
     description: "چهار ذهن، مسیرهای متفاوت، یک چشمانداز مشترک.",
     cta: "با تیم آشنا شوید",
+    loading: "در حال بارگذاری اعضای تیم…",
+    error: "بارگذاری اعضای تیم ممکن نشد. لطفاً بعداً دوباره تلاش کنید.",
   },
 } as const;
 
@@ -66,6 +70,8 @@ const Crew = (): React.ReactElement => {
         </div>
 
         <div className={styles.grid}>
+          {status === "loading" && <p className={styles.description} role="status">{t.loading}</p>}
+          {status === "error" && <p className={styles.description} role="alert">{t.error}</p>}
           {status === "ready" && members.map((member) => (
             <MemberCard
               key={member.slug}
