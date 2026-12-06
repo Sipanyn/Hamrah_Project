@@ -1,7 +1,6 @@
 import GlassButton from "@/components/button/glass-button";
 import { usePreferences } from "@/preferences/preferences-context";
 import styles from "./contact.module.css";
-import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
 
 const copy = {
   en: {
@@ -42,7 +41,6 @@ const Contact = (): React.ReactElement => {
         <div className={styles.actions}>
           <GlassButton to="/contact" size="md" className="no-underline">
             {t.contact}
-            <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
           </GlassButton>
         </div>
       </div>

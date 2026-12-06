@@ -62,7 +62,6 @@ export default function MemberResume(): React.ReactElement {
   return (
     <article className={styles.page}>
       <Link to="/team" className={styles.backLink}>
-        <span aria-hidden="true">↖</span>
         {copy.back}
       </Link>
 

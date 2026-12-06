@@ -24,7 +24,7 @@ const copy = {
     error: "The article could not be loaded. Please try again later.",
     notFoundTitle: "Article not found",
     notFoundText: "This article does not exist or may have moved.",
-    },
+  },
   fa: {
     back: "بازگشت به ژورنال",
     minutes: (n: number) => `${n.toLocaleString("fa-IR")} دقیقه مطالعه`,
@@ -89,9 +89,6 @@ const BlogPostDetails = (): React.ReactElement => {
         <div aria-hidden="true" className={styles.heroFade} />
 
         <Link to="/blog" className={styles.backLink}>
-          <span className={styles.backArrow} aria-hidden="true">
-            ←
-          </span>
           {t.back}
         </Link>
       </div>

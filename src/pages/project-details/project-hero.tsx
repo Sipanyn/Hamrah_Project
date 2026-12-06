@@ -21,7 +21,6 @@ export default function ProjectHero({
   return (
     <>
       <Link to="/projects" className={styles.backLink}>
-        <span aria-hidden="true">←</span>
         {backLabel}
       </Link>
 
