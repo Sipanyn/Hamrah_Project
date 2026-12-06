@@ -138,7 +138,7 @@ const pageCopy = {
     projects: "Projects",
     back: "Back to the crew",
     resume: "Download CV",
-    generating: "Generating PDF…",
+    generating: "Generating PDF …",
     resumeError: "Couldn't generate the PDF. Please try again.",
     notFound: "Crew member not found",
   },
@@ -149,7 +149,7 @@ const pageCopy = {
     projects: "پروژه‌ها",
     back: "بازگشت به اعضای تیم",
     resume: "دانلود رزومه",
-    generating: "در حال ساخت PDF…",
+    generating: "در حال ساخت PDF …",
     resumeError: "ساخت رزومه ناموفق بود. لطفاً دوباره تلاش کنید.",
     notFound: "عضو تیم پیدا نشد",
   },
@@ -208,7 +208,6 @@ export default function MemberResume(): React.ReactElement {
               aria-busy={isGenerating}
             >
               {isGenerating ? copy.generating : copy.resume}
-              <span aria-hidden="true">↓</span>
             </GlassButton>
             {hasError && (
               <p className={styles.pdfError} role="alert">
