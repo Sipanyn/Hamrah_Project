@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { usePreferences } from "../../preferences/preferences-context";
-import { authors, type AuthorSlug } from "../../data/posts";
+import { usePreferences } from "@/preferences/preferences-context";
+import { authors, type AuthorSlug } from "@/data/posts";
 import styles from "./project-details.module.css";
 
 type ContributorListProps = {

@@ -1,8 +1,8 @@
-import { usePreferences } from "../../preferences/preferences-context";
+import { usePreferences } from "@/preferences/preferences-context";
 import { labels } from "./project-gallery.data";
 import { ArrowIcon } from "./arrow-icon";
 import ProjectSlider from "./project-slider/project-slider";
-import GlassButton from "../button/glass-button";
+import GlassButton from "@/components/button/glass-button";
 import styles from "./project-gallery.module.css";
 
 export default function ProjectGallery(): React.ReactElement {

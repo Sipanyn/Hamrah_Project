@@ -1,5 +1,5 @@
-import GlassButton from "../../components/button/glass-button";
-import { usePreferences } from "../../preferences/preferences-context";
+import GlassButton from "@/components/button/glass-button";
+import { usePreferences } from "@/preferences/preferences-context";
 import styles from "./not-found.module.css";
 
 const labels = {

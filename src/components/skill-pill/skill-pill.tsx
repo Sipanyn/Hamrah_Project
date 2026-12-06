@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from "react";
-import "../surface/glass-surface.css";
+import "@/components/surface/glass-surface.css";
 
 type SkillPillProps = HTMLAttributes<HTMLSpanElement> & {
   label: string;

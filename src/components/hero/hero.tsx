@@ -1,8 +1,8 @@
-import GlassButton from "../button/glass-button";
-import ScrollDownIndicator from "../scroll-indicator/scroll-down-indicator";
-import { usePreferences } from "../../preferences/preferences-context";
+import GlassButton from "@/components/button/glass-button";
+import ScrollDownIndicator from "@/components/scroll-indicator/scroll-down-indicator";
+import { usePreferences } from "@/preferences/preferences-context";
 import styles from "./hero.module.css";
-import { ArrowIcon } from "../project-gallery/arrow-icon";
+import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
 
 const labels = {
   en: {

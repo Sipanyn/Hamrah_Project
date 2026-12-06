@@ -5,7 +5,7 @@ import type { Swiper as SwiperInstance } from "swiper";
 import { Autoplay, Pagination } from "swiper/modules";
 import type { ProjectSliderProps } from "./project-slider.types";
 import { projectSliderConfig } from "./project-slider.config";
-import ProjectCard from "../../project-card/project-card";
+import ProjectCard from "@/components/project-card/project-card";
 import SliderArrowButton from "./slider-arrow-button";
 import styles from "./project-slider.module.css";
 import "swiper/css";

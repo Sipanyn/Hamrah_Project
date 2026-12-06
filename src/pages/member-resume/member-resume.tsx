@@ -1,13 +1,13 @@
 import { Link, useParams } from "react-router";
-import GlassButton from "../../components/button/glass-button";
-import ExperienceTimeline from "../../components/experience-timeline/experience-timeline";
-import ProjectCard from "../../components/project-card/project-card";
-import SkillPill from "../../components/skill-pill/skill-pill";
-import { usePreferences } from "../../preferences/preferences-context";
-import aliPortrait from "../../assets/team/portraits/ali-ahmadi.webp";
-import saraPortrait from "../../assets/team/portraits/sara-hosseini.webp";
-import rezaPortrait from "../../assets/team/portraits/reza-karimi.webp";
-import shayanPortrait from "../../assets/team/portraits/shayan-mohammadi.webp";
+import GlassButton from "@/components/button/glass-button";
+import ExperienceTimeline from "@/components/experience-timeline/experience-timeline";
+import ProjectCard from "@/components/project-card/project-card";
+import SkillPill from "@/components/skill-pill/skill-pill";
+import { usePreferences } from "@/preferences/preferences-context";
+import aliPortrait from "@/assets/team/portraits/ali-ahmadi.webp";
+import saraPortrait from "@/assets/team/portraits/sara-hosseini.webp";
+import rezaPortrait from "@/assets/team/portraits/reza-karimi.webp";
+import shayanPortrait from "@/assets/team/portraits/shayan-mohammadi.webp";
 import projectPreview from "/images/hero/hero.webp";
 import styles from "./member-resume.module.css";
 

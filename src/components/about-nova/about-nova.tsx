@@ -1,7 +1,7 @@
-import GlassButton from "@/components/button/glass-button";
 import { usePreferences } from "@/preferences/preferences-context";
-import styles from "./about-nova.module.css";
 import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
+import GlassButton from "@/components/button/glass-button";
+import styles from "./about-nova.module.css";
 
 const copy = {
   en: {

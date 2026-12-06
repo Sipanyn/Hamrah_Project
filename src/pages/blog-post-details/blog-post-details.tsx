@@ -1,18 +1,18 @@
 import { Link, useParams } from "react-router";
-import Avatar from "../../components/avatar/avatar";
-import PostCover from "../../components/blog/post-cover";
-import RelatedPostItem from "../../components/blog/related-post-item";
-import TagPill from "../../components/blog/tag-pill";
-import { usePreferences } from "../../preferences/preferences-context";
+import Avatar from "@/components/avatar/avatar";
+import PostCover from "@/components/blog/post-cover";
+import RelatedPostItem from "@/components/blog/related-post-item";
+import TagPill from "@/components/blog/tag-pill";
+import { usePreferences } from "@/preferences/preferences-context";
 import {
   authors,
   formatDate,
   getPost,
   getReadingMinutes,
   getRelatedPosts,
-} from "../../data/posts";
+} from "@/data/posts";
 import styles from "./blog-post-details.module.css";
-import NotFound from "../not-found/not-found";
+import NotFound from "@/pages/not-found/not-found";
 
 const copy = {
   en: {

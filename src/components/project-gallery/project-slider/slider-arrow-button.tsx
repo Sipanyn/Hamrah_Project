@@ -1,5 +1,5 @@
 
-import { ArrowIcon } from "../arrow-icon";
+import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
 import type { SliderArrowButtonProps } from "./project-slider.types";
 
 export default function SliderArrowButton({

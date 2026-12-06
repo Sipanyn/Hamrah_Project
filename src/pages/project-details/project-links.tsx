@@ -1,4 +1,4 @@
-import GlassButton from "../../components/button/glass-button";
+import GlassButton from "@/components/button/glass-button";
 import styles from "./project-details.module.css";
 
 type ProjectLinksProps = {
