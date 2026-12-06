@@ -1,5 +1,4 @@
 import { usePreferences } from "@/preferences/preferences-context";
-import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
 import GlassButton from "@/components/button/glass-button";
 import styles from "./about-nova.module.css";
 
@@ -61,7 +60,6 @@ const AboutNova = (): React.ReactElement => {
               className={`${styles.cta} no-underline`}
             >
               {t.cta}
-              <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
             </GlassButton>
           </div>
         </div>

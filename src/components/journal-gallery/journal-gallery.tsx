@@ -1,6 +1,5 @@
 import GlassButton from "@/components/button/glass-button";
 import BlogCard from "@/components/blog/blog-card";
-import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
 import { usePreferences } from "@/preferences/preferences-context";
 import { getLatestPosts } from "@/data/posts";
 import styles from "./journal-gallery.module.css";
@@ -38,7 +37,9 @@ const JournalGallery = (): React.ReactElement => {
     >
       <div className={styles.inner}>
         <div className={styles.intro}>
-          <p className={`${styles.eyebrow} ${locale === "en" ? "latin-metadata" : ""}`}>
+          <p
+            className={`${styles.eyebrow} ${locale === "en" ? "latin-metadata" : ""}`}
+          >
             <span className={styles.index}>{t.index}</span>
             <span className={styles.dash} aria-hidden="true">
               —
@@ -54,7 +55,6 @@ const JournalGallery = (): React.ReactElement => {
           <div className={styles.actions}>
             <GlassButton to="/blog" size="md" className="no-underline">
               {t.cta}
-              <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
             </GlassButton>
           </div>
         </div>

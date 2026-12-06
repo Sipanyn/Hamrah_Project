@@ -185,9 +185,8 @@ export default function MemberResume(): React.ReactElement {
   };
 
   return (
-    <article className={styles.page} data-cv-root>
-      <Link to="/team" className={styles.backLink} data-cv-hide>
-        <span aria-hidden="true">↖</span>
+    <article className={styles.page}>
+      <Link to="/team" className={styles.backLink}>
         {copy.back}
       </Link>
 
