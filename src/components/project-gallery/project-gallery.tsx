@@ -20,7 +20,7 @@ export default function ProjectGallery(): React.ReactElement {
       .filter((name): name is string => Boolean(name))
       .join(", ") || (locale === "fa" ? "تیم نوا" : "Nova Team"),
     to: `/projects/${project.slug}`,
-    image: project.cover || undefined,
+    ...(project.cover ? { image: project.cover } : {}),
   }));
 
   return (
