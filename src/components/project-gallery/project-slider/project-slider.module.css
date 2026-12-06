@@ -15,9 +15,9 @@
     width: 2.5rem;
     height: 2.5rem;
     padding: 0;
-    border: 1px solid var(--border, rgb(255 255 255 / 20%));
+    border: 1px solid var(--border);
     border-radius: 50%;
-    background: var(--surface, #111827);
+    background: var(--surface);
     color: var(--text);
     cursor: pointer;
     transform: translateY(-50%);
@@ -40,7 +40,7 @@
 
 .arrow:hover {
     border-color: var(--text-secondary);
-    background: var(--surface-hover, #202b3d);
+    background: var(--surface-hover);
     transform: translateY(-50%) scale(1.08);
 }
 
@@ -142,8 +142,8 @@
         display: none;
     }
     .slider {
-        -webkit-mask-image: linear-gradient( to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
-        mask-image: linear-gradient( to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
     }
     .swiper :global(.swiper-slide) {
         opacity: 0.45;
@@ -183,4 +183,15 @@
     .arrow {
         transition: none;
     }
+}
+
+:global([data-theme="light"]) .arrow {
+    border-color: rgb(15 23 42 / 15%);
+    background: #ffffff;
+    color: #0f172a;
+}
+
+:global([data-theme="light"]) .arrow:hover {
+    border-color: #475569;
+    background: #f1f5f9;
 }
