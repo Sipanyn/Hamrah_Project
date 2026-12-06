@@ -41,7 +41,7 @@ function memberSlug(value: string): string {
 }
 
 function splitSkills(value: string | null | undefined): string[] {
-  return value?.split(/\r?\n/).map((skill) => skill.trim()).filter(Boolean) ?? [];
+  return value?.split(/(?:\r?\n|,)+/).map((skill) => skill.trim()).filter(Boolean) ?? [];
 }
 
 function localizedSkills(en: string | null | undefined, fa: string | null | undefined): Localized<string[]> {
