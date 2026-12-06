@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import GlassSurface from "../surface/glass-surface";
+import GlassSurface from "@/components/surface/glass-surface";
 import styles from "./member-card.module.css";
 
 type MemberCardProps = {

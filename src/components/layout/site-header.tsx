@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
-import BrandLogo from "../brand/brand-logo";
-import ThemeSwitch from "../theme-switch/theme-switch";
-import { usePreferences } from "../../preferences/preferences-context";
+import BrandLogo from "@/components/brand/brand-logo";
+import ThemeSwitch from "@/components/theme-switch/theme-switch";
+import { usePreferences } from "@/preferences/preferences-context";
 import styles from "./site-header.module.css";
 
 const labels = {

@@ -1,5 +1,6 @@
-import { usePreferences } from "../../preferences/preferences-context";
+import { usePreferences } from "@/preferences/preferences-context";
 import styles from "./scroll-down-indicator.module.css";
+
 
 export default function ScrollDownIndicator() {
   const { locale, direction } = usePreferences();

@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { usePreferences } from "../../preferences/preferences-context";
-import GlassButton from "../../components/button/glass-button";
-import TextInput from "../../components/input/text-input";
-import TextareaInput from "../../components/input/textarea-input";
+import { usePreferences } from "@/preferences/preferences-context";
+import GlassButton from "@/components/button/glass-button";
+import TextInput from "@/components/input/text-input";
+import TextareaInput from "@/components/input/textarea-input";
 import styles from "./contact-us.module.css";
 
 const copy = {

@@ -1,9 +1,9 @@
 import { useSearchParams } from "react-router";
-import MemberCard from "../../components/member-card/member-card";
-import aliAvatar from "../../assets/team/portraits/ali-ahmadi.webp";
-import saraAvatar from "../../assets/team/portraits/sara-hosseini.webp";
-import rezaAvatar from "../../assets/team/portraits/reza-karimi.webp";
-import shayanAvatar from "../../assets/team/portraits/shayan-mohammadi.webp";
+import MemberCard from "@/components/member-card/member-card";
+import aliAvatar from "@/assets/team/portraits/ali-ahmadi.webp";
+import saraAvatar from "@/assets/team/portraits/sara-hosseini.webp";
+import rezaAvatar from "@/assets/team/portraits/reza-karimi.webp";
+import shayanAvatar from "@/assets/team/portraits/shayan-mohammadi.webp";
 // import styles from './team-members.module.css';
 
 const members = [

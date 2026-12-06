@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import GlassSurface from "../surface/glass-surface";
+import GlassSurface from "@/components/surface/glass-surface";
 import PostCover from "./post-cover";
 import TagPill from "./tag-pill";
-import { usePreferences } from "../../preferences/preferences-context";
-import { authors, formatDate, type Post } from "../../data/posts";
+import { usePreferences } from "@/preferences/preferences-context";
+import { authors, formatDate, type Post } from "@/data/posts";
 
 type BlogCardProps = {
   post: Post;

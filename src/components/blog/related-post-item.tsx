@@ -1,7 +1,7 @@
+import { usePreferences } from "@/preferences/preferences-context";
 import { Link } from "react-router";
+import type { Post } from "@/data/posts";
 import PostCover from "./post-cover";
-import { usePreferences } from "../../preferences/preferences-context";
-import type { Post } from "../../data/posts";
 
 type RelatedPostItemProps = {
   post: Post;

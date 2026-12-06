@@ -1,11 +1,11 @@
-import GlassButton from "../button/glass-button";
-import MemberCard from "../member-card/member-card";
-import { ArrowIcon } from "../project-gallery/arrow-icon";
-import { usePreferences, type Locale } from "../../preferences/preferences-context";
-import aliAvatar from "../../assets/team/ali-ahmadi.png";
-import saraAvatar from "../../assets/team/sara-hosseini.png";
-import rezaAvatar from "../../assets/team/reza-karimi.png";
-import shayanAvatar from "../../assets/team/shayan-mohammadi.png";
+import GlassButton from "@/components/button/glass-button";
+import MemberCard from "@/components/member-card/member-card";
+import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
+import { usePreferences, type Locale } from "@/preferences/preferences-context";
+import aliAvatar from "@/assets/team/ali-ahmadi.png";
+import saraAvatar from "@/assets/team/sara-hosseini.png";
+import rezaAvatar from "@/assets/team/reza-karimi.png";
+import shayanAvatar from "@/assets/team/shayan-mohammadi.png";
 import styles from "./crew.module.css";
 
 const copy = {
