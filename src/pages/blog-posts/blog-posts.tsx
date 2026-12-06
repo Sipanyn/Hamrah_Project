@@ -1,11 +1,11 @@
 import type { FormEvent } from "react";
 import { useSearchParams } from "react-router";
-import BlogCard from "../../components/blog/blog-card";
-import GlassButton from "../../components/button/glass-button";
-import SearchButton from "../../components/button/search-button";
-import { usePreferences, type Locale } from "../../preferences/preferences-context";
-import { getLatestPosts, tagLabels, type Post } from "../../data/posts";
-import { useBlogData } from "../../data/blog-context";
+import BlogCard from "@/components/blog/blog-card";
+import GlassButton from "@/components/button/glass-button";
+import SearchButton from "@/components/button/search-button";
+import { usePreferences, type Locale } from "@/preferences/preferences-context";
+import { getLatestPosts, tagLabels, type Post } from "@/data/posts";
+import { useBlogData } from "@/data/blog-context";
 import styles from "./blog-posts.module.css";
 
 const copy = {

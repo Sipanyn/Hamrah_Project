@@ -1,7 +1,7 @@
-import GlassButton from "../button/glass-button";
-import { usePreferences } from "../../preferences/preferences-context";
+import GlassButton from "@/components/button/glass-button";
+import { usePreferences } from "@/preferences/preferences-context";
 import styles from "./contact.module.css";
-import { ArrowIcon } from "../project-gallery/arrow-icon";
+import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
 
 const copy = {
   en: {

@@ -1,4 +1,4 @@
-import { usePreferences } from "../../preferences/preferences-context";
+import { usePreferences } from "@/preferences/preferences-context";
 import styles from "./theme-switch.module.css";
 
 const labels = {

@@ -1,15 +1,16 @@
 import { Link, useParams } from "react-router";
-import GlassButton from "../../components/button/glass-button";
-import ExperienceTimeline from "../../components/experience-timeline/experience-timeline";
-import ProjectCard from "../../components/project-card/project-card";
-import SkillPill from "../../components/skill-pill/skill-pill";
-import { usePreferences } from "../../preferences/preferences-context";
-import aliPortrait from "../../assets/team/portraits/ali-ahmadi.webp";
-import saraPortrait from "../../assets/team/portraits/sara-hosseini.webp";
-import rezaPortrait from "../../assets/team/portraits/reza-karimi.webp";
-import shayanPortrait from "../../assets/team/portraits/shayan-mohammadi.webp";
+import GlassButton from "@/components/button/glass-button";
+import ExperienceTimeline from "@/components/experience-timeline/experience-timeline";
+import ProjectCard from "@/components/project-card/project-card";
+import SkillPill from "@/components/skill-pill/skill-pill";
+import { usePreferences } from "@/preferences/preferences-context";
+import aliPortrait from "@/assets/team/portraits/ali-ahmadi.webp";
+import saraPortrait from "@/assets/team/portraits/sara-hosseini.webp";
+import rezaPortrait from "@/assets/team/portraits/reza-karimi.webp";
+import shayanPortrait from "@/assets/team/portraits/shayan-mohammadi.webp";
 import projectPreview from "/images/hero/hero.webp";
 import styles from "./member-resume.module.css";
+import NotFound from "../not-found/not-found";
 
 type LocalizedText = { en: string; fa: string };
 
@@ -50,7 +51,11 @@ const members: Record<string, CrewMember> = {
         role: { en: "UI/UX Designer", fa: "طراح رابط و تجربه کاربری" },
       },
     ],
-    project: { id: 4, mission: { en: "Mission 004", fa: "مأموریت ۰۰۴" }, title: "Martify" },
+    project: {
+      id: 4,
+      mission: { en: "Mission 004", fa: "مأموریت ۰۰۴" },
+      title: "Martify",
+    },
   },
   "sara-hosseini": {
     name: "Sipan Younan",
@@ -74,7 +79,11 @@ const members: Record<string, CrewMember> = {
         role: { en: "Frontend Developer", fa: "توسعه‌دهنده فرانت‌اند" },
       },
     ],
-    project: { id: 1, mission: { en: "Mission 001", fa: "مأموریت ۰۰۱" }, title: "SuperMart" },
+    project: {
+      id: 1,
+      mission: { en: "Mission 001", fa: "مأموریت ۰۰۱" },
+      title: "SuperMart",
+    },
   },
   "reza-karimi": {
     name: "Yasamin Elmi",
@@ -93,7 +102,11 @@ const members: Record<string, CrewMember> = {
         role: { en: "Product Manager", fa: "مدیر محصول" },
       },
     ],
-    project: { id: 2, mission: { en: "Mission 002", fa: "مأموریت ۰۰۲" }, title: "MegaMart" },
+    project: {
+      id: 2,
+      mission: { en: "Mission 002", fa: "مأموریت ۰۰۲" },
+      title: "MegaMart",
+    },
   },
   "shayan-mohammadi": {
     name: "Zahra Golabi",
@@ -112,7 +125,11 @@ const members: Record<string, CrewMember> = {
         role: { en: "Backend Developer", fa: "توسعه‌دهنده بک‌اند" },
       },
     ],
-    project: { id: 3, mission: { en: "Mission 003", fa: "مأموریت ۰۰۳" }, title: "ShopSphere" },
+    project: {
+      id: 3,
+      mission: { en: "Mission 003", fa: "مأموریت ۰۰۳" },
+      title: "ShopSphere",
+    },
   },
 };
 
@@ -146,12 +163,7 @@ export default function MemberResume(): React.ReactElement {
   const copy = pageCopy[locale];
 
   if (!member) {
-    return (
-      <div className={styles.notFound}>
-        <h1>{copy.notFound}</h1>
-        <Link to="/team">{copy.back}</Link>
-      </div>
-    );
+    return <NotFound />;
   }
 
   return (
@@ -164,7 +176,9 @@ export default function MemberResume(): React.ReactElement {
       <section className={styles.hero} aria-labelledby="member-name">
         <div className={styles.intro}>
           <p className={styles.eyebrow}>{copy.eyebrow}</p>
-          <h1 id="member-name" className={styles.name}>{member.name}</h1>
+          <h1 id="member-name" className={styles.name}>
+            {member.name}
+          </h1>
           <p className={styles.role}>{member.role[locale]}</p>
           <p className={styles.bio}>{member.bio[locale]}</p>
           {member.cv ? (
@@ -187,12 +201,18 @@ export default function MemberResume(): React.ReactElement {
           )}
         </div>
         <div className={styles.portraitWrap}>
-          <img className={styles.portrait} src={member.portrait} alt={member.name} />
+          <img
+            className={styles.portrait}
+            src={member.portrait}
+            alt={member.name}
+          />
         </div>
       </section>
 
       <section className={styles.skills} aria-labelledby="skills-title">
-        <h2 id="skills-title" className={styles.sectionTitle}>{copy.skills}</h2>
+        <h2 id="skills-title" className={styles.sectionTitle}>
+          {copy.skills}
+        </h2>
         <div className={styles.skillList} role="list">
           {member.skills.map((skill) => (
             <SkillPill key={skill} label={skill} role="listitem" />
@@ -209,8 +229,13 @@ export default function MemberResume(): React.ReactElement {
             role: entry.role[locale],
           }))}
         />
-        <section className={styles.projectSection} aria-labelledby="projects-title">
-          <h2 id="projects-title" className={styles.sectionTitle}>{copy.projects}</h2>
+        <section
+          className={styles.projectSection}
+          aria-labelledby="projects-title"
+        >
+          <h2 id="projects-title" className={styles.sectionTitle}>
+            {copy.projects}
+          </h2>
           <ProjectCard
             mission={member.project.mission[locale]}
             title={member.project.title}

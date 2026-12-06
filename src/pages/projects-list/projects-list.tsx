@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
-import ProjectCard from "../../components/project-card/project-card";
-import projectsPlaceholder from "../../assets/projects/projects-placeholder.webp";
+import ProjectCard from "@/components/project-card/project-card";
+import projectsPlaceholder from "@/assets/projects/projects-placeholder.webp";
 import { projects } from "./projects";
 // import styles from './projects-list.module.css';
 

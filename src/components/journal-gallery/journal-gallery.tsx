@@ -1,9 +1,9 @@
-import GlassButton from "../button/glass-button";
-import BlogCard from "../blog/blog-card"; 
-import { ArrowIcon } from "../project-gallery/arrow-icon";
-import { usePreferences } from "../../preferences/preferences-context";
-import { getLatestPosts } from "../../data/posts";
-import { useBlogData } from "../../data/blog-context";
+import GlassButton from "@/components/button/glass-button";
+import BlogCard from "@/components/blog/blog-card";
+import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
+import { usePreferences } from "@/preferences/preferences-context";
+import { getLatestPosts } from "@/data/posts";
+import { useBlogData } from "@/data/blog-context";
 import styles from "./journal-gallery.module.css";
 
 const copy = {

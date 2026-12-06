@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import SkillPill from "../../components/skill-pill/skill-pill";
-import projectsPlaceholder from "../../assets/projects/projects-placeholder.webp";
+import SkillPill from "@/components/skill-pill/skill-pill";
+import projectsPlaceholder from "@/assets/projects/projects-placeholder.webp";
 import styles from "./project-details.module.css";
 
 type ProjectHeroProps = {

@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
-import { usePreferences } from "../../preferences/preferences-context";
-import { projects } from "../projects-list/projects";
+import { usePreferences } from "@/preferences/preferences-context";
+import { projects } from "@/pages/projects-list/projects";
 import { pageCopy } from "./Project-details.data";
 import ProjectHero from "./project-hero";
 import InfoSection from "./info-section";
@@ -8,7 +8,7 @@ import FeatureList from "./Feature-List";
 import ContributorList from "./contributor-list";
 import ProjectLinks from "./project-links";
 import styles from "./project-details.module.css";
-import NotFound from "../not-found/not-found";
+import NotFound from "@/pages/not-found/not-found";
 
 const ProjectDetails = (): React.ReactElement => {
   const { id } = useParams();

@@ -1,8 +1,7 @@
 
 import { Link } from "react-router";
-import GlassSurface from "../surface/glass-surface";
+import GlassSurface from "@/components/surface/glass-surface";
 import styles from "./project-card.module.css";
-
 type ProjectCardProps = {
   mission: string;
   title: string;

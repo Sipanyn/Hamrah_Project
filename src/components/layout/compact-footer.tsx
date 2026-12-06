@@ -1,5 +1,5 @@
-import BrandLogo from "../brand/brand-logo";
-import { usePreferences } from "../../preferences/preferences-context";
+import BrandLogo from "@/components/brand/brand-logo";
+import { usePreferences } from "@/preferences/preferences-context";
 
 const labels = {
   en: { copyright: "FOUR MINDS. ONE UNIVERSE." },
