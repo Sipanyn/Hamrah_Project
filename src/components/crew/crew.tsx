@@ -1,6 +1,5 @@
 import GlassButton from "@/components/button/glass-button";
 import MemberCard from "@/components/member-card/member-card";
-import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
 import { usePreferences, type Locale } from "@/preferences/preferences-context";
 import aliAvatar from "@/assets/team/ali-ahmadi.png";
 import saraAvatar from "@/assets/team/sara-hosseini.png";
@@ -125,7 +124,6 @@ const Crew = (): React.ReactElement => {
               className={`${styles.cta} no-underline`}
             >
               {t.cta}
-              <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
             </GlassButton>
           </div>
         </div>
