@@ -1,11 +1,8 @@
 import GlassButton from "@/components/button/glass-button";
 import MemberCard from "@/components/member-card/member-card";
 import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
-import { usePreferences, type Locale } from "@/preferences/preferences-context";
-import aliAvatar from "@/assets/team/ali-ahmadi.png";
-import saraAvatar from "@/assets/team/sara-hosseini.png";
-import rezaAvatar from "@/assets/team/reza-karimi.png";
-import shayanAvatar from "@/assets/team/shayan-mohammadi.png";
+import { usePreferences } from "@/preferences/preferences-context";
+import { useTeamData } from "@/data/team-context";
 import styles from "./crew.module.css";
 
 const copy = {
@@ -27,72 +24,10 @@ const copy = {
   },
 } as const;
 
-type Member = {
-  name: string;
-  role: string;
-  image: string;
-  to: string;
-};
-
-const members: Record<Locale, Member[]> = {
-  en: [
-    {
-      name: "Elaheh Ghelichi",
-      role: "Full-Stack Dev",
-      image: saraAvatar,
-      to: "/team/sara-hosseini",
-    },
-    {
-      name: "Sipan Younan",
-      role: "Product Designer",
-      image: rezaAvatar,
-      to: "/team/reza-karimi",
-    },
-    {
-      name: "Yasamin Elmi",
-      role: "Frontend Dev",
-      image: aliAvatar,
-      to: "/team/ali-ahmadi",
-    },
-    {
-      name: "Zahra Golabi",
-      role: "Backend Dev",
-      image: shayanAvatar,
-      to: "/team/shayan-mohammadi",
-    },
-  ],
-  fa: [
-    {
-      name: "الهه قلیچی",
-      role: "توسعهدهنده تمامپشته",
-      image: saraAvatar,
-      to: "/team/sara-hosseini",
-    },
-    {
-      name: "سیپان یونان",
-      role: "طراح محصول",
-      image: rezaAvatar,
-      to: "/team/reza-karimi",
-    },
-    {
-      name: "یاسمین علمی",
-      role: "توسعهدهنده فرانتاند",
-      image: aliAvatar,
-      to: "/team/ali-ahmadi",
-    },
-    {
-      name: "زهرا گلابی",
-      role: "توسعهدهنده بکاند",
-      image: shayanAvatar,
-      to: "/team/shayan-mohammadi",
-    },
-  ],
-};
-
 const Crew = (): React.ReactElement => {
   const { locale, direction } = usePreferences();
+  const { members, status } = useTeamData();
   const t = copy[locale];
-  const crew = members[locale];
 
   return (
     <section
@@ -131,8 +66,15 @@ const Crew = (): React.ReactElement => {
         </div>
 
         <div className={styles.grid}>
-          {crew.map((member) => (
-            <MemberCard key={member.to} {...member} compact />
+          {status === "ready" && members.map((member) => (
+            <MemberCard
+              key={member.slug}
+              name={member.name[locale]}
+              role={member.role[locale]}
+              image={member.avatar}
+              to={`/team/${member.slug}`}
+              compact
+            />
           ))}
         </div>
       </div>

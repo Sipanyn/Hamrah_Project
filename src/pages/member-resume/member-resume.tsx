@@ -4,134 +4,11 @@ import ExperienceTimeline from "@/components/experience-timeline/experience-time
 import ProjectCard from "@/components/project-card/project-card";
 import SkillPill from "@/components/skill-pill/skill-pill";
 import { usePreferences } from "@/preferences/preferences-context";
-import aliPortrait from "@/assets/team/portraits/ali-ahmadi.webp";
-import saraPortrait from "@/assets/team/portraits/sara-hosseini.webp";
-import rezaPortrait from "@/assets/team/portraits/reza-karimi.webp";
-import shayanPortrait from "@/assets/team/portraits/shayan-mohammadi.webp";
-import projectPreview from "/images/hero/hero.webp";
+import { useTeamData } from "@/data/team-context";
+import { useProjectsData } from "@/data/projects-context";
+import projectsPlaceholder from "@/assets/projects/projects-placeholder.webp";
 import styles from "./member-resume.module.css";
 import NotFound from "../not-found/not-found";
-
-type LocalizedText = { en: string; fa: string };
-
-type CrewMember = {
-  name: string;
-  role: LocalizedText;
-  bio: LocalizedText;
-  portrait: string;
-  cv: string | null;
-  skills: string[];
-  experience: Array<{
-    period: LocalizedText;
-    company: LocalizedText;
-    role: LocalizedText;
-  }>;
-  project: {
-    id: number;
-    mission: LocalizedText;
-    title: string;
-  };
-};
-
-const members: Record<string, CrewMember> = {
-  "ali-ahmadi": {
-    name: "Elaheh Ghelichi",
-    role: { en: "UI/UX Designer", fa: "طراح رابط و تجربه کاربری" },
-    bio: {
-      en: "Passionate about creating intuitive user experiences with a focus on accessibility and visual hierarchy.",
-      fa: "علاقه‌مند به طراحی تجربه‌های کاربری ساده و قابل‌دسترس با تمرکز بر سلسله‌مراتب بصری.",
-    },
-    portrait: aliPortrait,
-    cv: null,
-    skills: ["Figma", "UI/UX", "Prototyping", "Design Systems"],
-    experience: [
-      {
-        period: { en: "2024 — Present", fa: "۱۴۰۳ — اکنون" },
-        company: { en: "NOVA Team", fa: "تیم نوا" },
-        role: { en: "UI/UX Designer", fa: "طراح رابط و تجربه کاربری" },
-      },
-    ],
-    project: {
-      id: 4,
-      mission: { en: "Mission 004", fa: "مأموریت ۰۰۴" },
-      title: "Martify",
-    },
-  },
-  "sara-hosseini": {
-    name: "Sipan Younan",
-    role: { en: "Frontend Developer", fa: "توسعه‌دهنده فرانت‌اند" },
-    bio: {
-      en: "Passionate about building beautiful, performant, and accessible web experiences.",
-      fa: "علاقه‌مند به ساخت تجربه‌های وب زیبا، سریع و قابل‌دسترس.",
-    },
-    portrait: saraPortrait,
-    cv: "/documents/sara-hosseini-cv.pdf",
-    skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "UI/UX"],
-    experience: [
-      {
-        period: { en: "2024 — Present", fa: "۱۴۰۳ — اکنون" },
-        company: { en: "NOVA Team", fa: "تیم نوا" },
-        role: { en: "Frontend Developer", fa: "توسعه‌دهنده فرانت‌اند" },
-      },
-      {
-        period: { en: "2022 — 2024", fa: "۱۴۰۱ — ۱۴۰۳" },
-        company: { en: "Digital Studio", fa: "استودیوی دیجیتال" },
-        role: { en: "Frontend Developer", fa: "توسعه‌دهنده فرانت‌اند" },
-      },
-    ],
-    project: {
-      id: 1,
-      mission: { en: "Mission 001", fa: "مأموریت ۰۰۱" },
-      title: "SuperMart",
-    },
-  },
-  "reza-karimi": {
-    name: "Yasamin Elmi",
-    role: { en: "Product Manager", fa: "مدیر محصول" },
-    bio: {
-      en: "Bridges the gap between design, engineering, and business to deliver thoughtful products.",
-      fa: "پیونددهنده‌ی طراحی، مهندسی و کسب‌وکار برای ساخت محصولاتی هدفمند.",
-    },
-    portrait: rezaPortrait,
-    cv: null,
-    skills: ["Product Strategy", "Agile", "Research", "Analytics"],
-    experience: [
-      {
-        period: { en: "2024 — Present", fa: "۱۴۰۳ — اکنون" },
-        company: { en: "NOVA Team", fa: "تیم نوا" },
-        role: { en: "Product Manager", fa: "مدیر محصول" },
-      },
-    ],
-    project: {
-      id: 2,
-      mission: { en: "Mission 002", fa: "مأموریت ۰۰۲" },
-      title: "MegaMart",
-    },
-  },
-  "shayan-mohammadi": {
-    name: "Zahra Golabi",
-    role: { en: "Backend Developer", fa: "توسعه‌دهنده بک‌اند" },
-    bio: {
-      en: "Builds reliable backend services and scalable systems for the team’s projects.",
-      fa: "سرویس‌های بک‌اند قابل‌اعتماد و سامانه‌های مقیاس‌پذیر برای پروژه‌های تیم می‌سازد.",
-    },
-    portrait: shayanPortrait,
-    cv: null,
-    skills: ["Node.js", "TypeScript", "APIs", "Databases"],
-    experience: [
-      {
-        period: { en: "2024 — Present", fa: "۱۴۰۳ — اکنون" },
-        company: { en: "NOVA Team", fa: "تیم نوا" },
-        role: { en: "Backend Developer", fa: "توسعه‌دهنده بک‌اند" },
-      },
-    ],
-    project: {
-      id: 3,
-      mission: { en: "Mission 003", fa: "مأموریت ۰۰۳" },
-      title: "ShopSphere",
-    },
-  },
-};
 
 const pageCopy = {
   en: {
@@ -143,6 +20,8 @@ const pageCopy = {
     resume: "Download CV",
     resumeComingSoon: "CV coming soon",
     notFound: "Crew member not found",
+    loading: "Loading team member...",
+    error: "The team member could not be loaded. Please try again later.",
   },
   fa: {
     eyebrow: "عضو تیم",
@@ -153,18 +32,32 @@ const pageCopy = {
     resume: "دانلود رزومه",
     resumeComingSoon: "رزومه به‌زودی",
     notFound: "عضو تیم پیدا نشد",
+    loading: "در حال بارگذاری اطلاعات عضو تیم...",
+    error: "بارگذاری اطلاعات عضو تیم ممکن نشد. لطفاً بعداً دوباره تلاش کن.",
   },
 };
 
 export default function MemberResume(): React.ReactElement {
   const { slug } = useParams();
   const { locale } = usePreferences();
-  const member = members[slug ?? ""];
+  const { members, status } = useTeamData();
+  const { projects, status: projectsStatus } = useProjectsData();
+  const member = members.find((candidate) => candidate.slug === slug);
   const copy = pageCopy[locale];
+
+  if (status === "loading") {
+    return <p className={styles.notFound} role="status">{copy.loading}</p>;
+  }
+
+  if (status === "error") {
+    return <p className={styles.notFound} role="alert">{copy.error}</p>;
+  }
 
   if (!member) {
     return <NotFound />;
   }
+
+  const memberProjects = projects.filter((project) => project.authors.includes(member.slug));
 
   return (
     <article className={styles.page}>
@@ -176,35 +69,19 @@ export default function MemberResume(): React.ReactElement {
       <section className={styles.hero} aria-labelledby="member-name">
         <div className={styles.intro}>
           <p className={styles.eyebrow}>{copy.eyebrow}</p>
-          <h1 id="member-name" className={styles.name}>
-            {member.name}
-          </h1>
+          <h1 id="member-name" className={styles.name}>{member.name[locale]}</h1>
           <p className={styles.role}>{member.role[locale]}</p>
-          <p className={styles.bio}>{member.bio[locale]}</p>
-          {member.cv ? (
-            <a
-              className="glass-button inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm leading-none text-[var(--text)]"
-              href={member.cv}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="glass-button__content">
-                {copy.resume}
-                <span aria-hidden="true">↓</span>
-              </span>
-            </a>
-          ) : (
-            <GlassButton type="button" size="md" disabled>
-              {copy.resumeComingSoon}
-              <span aria-hidden="true">↓</span>
-            </GlassButton>
-          )}
+          {member.bio[locale] && <p className={styles.bio}>{member.bio[locale]}</p>}
+          <GlassButton type="button" size="md" disabled>
+            {copy.resumeComingSoon}
+            <span aria-hidden="true">↓</span>
+          </GlassButton>
         </div>
         <div className={styles.portraitWrap}>
           <img
             className={styles.portrait}
-            src={member.portrait}
-            alt={member.name}
+            src={member.avatar}
+            alt={member.name[locale]}
           />
         </div>
       </section>
@@ -214,7 +91,7 @@ export default function MemberResume(): React.ReactElement {
           {copy.skills}
         </h2>
         <div className={styles.skillList} role="list">
-          {member.skills.map((skill) => (
+          {member.skills[locale].map((skill) => (
             <SkillPill key={skill} label={skill} role="listitem" />
           ))}
         </div>
@@ -223,7 +100,7 @@ export default function MemberResume(): React.ReactElement {
       <div className={styles.detailsGrid}>
         <ExperienceTimeline
           title={copy.experience}
-          entries={member.experience.map((entry) => ({
+          entries={member.experiences.map((entry) => ({
             period: entry.period[locale],
             company: entry.company[locale],
             role: entry.role[locale],
@@ -236,12 +113,19 @@ export default function MemberResume(): React.ReactElement {
           <h2 id="projects-title" className={styles.sectionTitle}>
             {copy.projects}
           </h2>
-          <ProjectCard
-            mission={member.project.mission[locale]}
-            title={member.project.title}
-            to={`/projects/${member.project.id}`}
-            image={projectPreview}
-          />
+          {projectsStatus === "loading" && <p role="status">Loading projects…</p>}
+          {projectsStatus === "error" && <p role="alert">Projects could not be loaded.</p>}
+          {projectsStatus === "ready" && memberProjects.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              mission={project.mission[locale]}
+              title={project.title[locale]}
+              to={`/projects/${project.slug}`}
+              image={project.cover || projectsPlaceholder}
+              imageFit={project.cover ? "cover" : "contain"}
+            />
+          ))}
+          {projectsStatus === "ready" && memberProjects.length === 0 && <p>{locale === "fa" ? "پروژه‌ای ثبت نشده است." : "No projects yet."}</p>}
         </section>
       </div>
     </article>
