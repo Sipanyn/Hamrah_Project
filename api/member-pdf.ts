@@ -46,6 +46,11 @@ export default {
       await page.waitForSelector("[data-pdf-ready='true']", { timeout: 15000 });
       await page.evaluate(() => document.fonts.ready);
       await page.emulateMediaType("screen");
+      await page.addStyleTag({
+        content: `
+    header, footer, nav { display: none !important; }
+  `,
+      });
 
       const height = await page.evaluate(() =>
         Math.ceil(document.documentElement.scrollHeight),
