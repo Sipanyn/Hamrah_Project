@@ -4,6 +4,7 @@ import GlassButton from "@/components/button/glass-button";
 import ExperienceTimeline from "@/components/experience-timeline/experience-timeline";
 import ProjectCard from "@/components/project-card/project-card";
 import SkillPill from "@/components/skill-pill/skill-pill";
+import MemberSocialLinks from "@/components/member-social-links/member-social-links";
 import { usePreferences } from "@/preferences/preferences-context";
 import { useTeamData } from "@/data/team-context";
 import { useProjectsData } from "@/data/projects-context";
@@ -17,6 +18,7 @@ const pageCopy = {
     skills: "Skills",
     experience: "Experience",
     projects: "Projects",
+    socialLinks: "Find me online",
     back: "Back to the crew",
     resume: "Download CV",
     resumeComingSoon: "CV coming soon",
@@ -31,6 +33,7 @@ const pageCopy = {
     skills: "مهارت‌ها",
     experience: "سوابق کاری",
     projects: "پروژه‌ها",
+    socialLinks: "شبکه‌های اجتماعی",
     back: "بازگشت به اعضای تیم",
     resume: "دانلود رزومه",
     resumeComingSoon: "رزومه به‌زودی",
@@ -119,6 +122,7 @@ export default function MemberResume(): React.ReactElement {
           {member.bio[locale] && (
             <p className={styles.bio}>{member.bio[locale]}</p>
           )}
+          <MemberSocialLinks title={copy.socialLinks} links={member.socialLinks} />
           {!isPrint && (
             <GlassButton
               type="button"

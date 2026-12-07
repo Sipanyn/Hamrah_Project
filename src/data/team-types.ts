@@ -13,5 +13,11 @@ export type TeamMember = Author & {
   bio: Localized<string>;
   skills: Localized<string[]>;
   experiences: TeamExperience[];
+  socialLinks: {
+    githubUrl: string;
+    linkedinUrl: string;
+    xUrl: string;
+    websiteUrl: string;
+  };
   sortOrder: number;
 };
