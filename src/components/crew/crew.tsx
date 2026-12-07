@@ -1,10 +1,8 @@
 import GlassButton from "@/components/button/glass-button";
 import MemberCard from "@/components/member-card/member-card";
-import { usePreferences, type Locale } from "@/preferences/preferences-context";
-import aliAvatar from "@/assets/team/ali-ahmadi.png";
-import saraAvatar from "@/assets/team/sara-hosseini.png";
-import rezaAvatar from "@/assets/team/reza-karimi.png";
-import shayanAvatar from "@/assets/team/shayan-mohammadi.png";
+import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
+import { usePreferences } from "@/preferences/preferences-context";
+import { useTeamData } from "@/data/team-context";
 import styles from "./crew.module.css";
 
 const copy = {
@@ -15,6 +13,8 @@ const copy = {
     headingSecond: "in the same galaxy.",
     description: "Four minds, different paths, one shared vision.",
     cta: "Meet the Crew",
+    loading: "Loading the crew…",
+    error: "The crew could not be loaded. Please try again later.",
   },
   fa: {
     index: "۰۱",
@@ -23,75 +23,15 @@ const copy = {
     headingSecond: "در کهکشانی واحد.",
     description: "چهار ذهن، مسیرهای متفاوت، یک چشمانداز مشترک.",
     cta: "با تیم آشنا شوید",
+    loading: "در حال بارگذاری اعضای تیم…",
+    error: "بارگذاری اعضای تیم ممکن نشد. لطفاً بعداً دوباره تلاش کنید.",
   },
 } as const;
 
-type Member = {
-  name: string;
-  role: string;
-  image: string;
-  to: string;
-};
-
-const members: Record<Locale, Member[]> = {
-  en: [
-    {
-      name: "Sara Ahmadi",
-      role: "Full-Stack Dev",
-      image: saraAvatar,
-      to: "/team/sara-hosseini",
-    },
-    {
-      name: "Arman Karimi",
-      role: "Product Designer",
-      image: rezaAvatar,
-      to: "/team/reza-karimi",
-    },
-    {
-      name: "Nima Rahimi",
-      role: "Frontend Dev",
-      image: aliAvatar,
-      to: "/team/ali-ahmadi",
-    },
-    {
-      name: "Shayan Mohammadi",
-      role: "Backend Dev",
-      image: shayanAvatar,
-      to: "/team/shayan-mohammadi",
-    },
-  ],
-  fa: [
-    {
-      name: "سارا احمدی",
-      role: "توسعهدهنده تمامپشته",
-      image: saraAvatar,
-      to: "/team/sara-hosseini",
-    },
-    {
-      name: "آرمان کریمی",
-      role: "طراح محصول",
-      image: rezaAvatar,
-      to: "/team/reza-karimi",
-    },
-    {
-      name: "نیما رحیمی",
-      role: "توسعهدهنده فرانتاند",
-      image: aliAvatar,
-      to: "/team/ali-ahmadi",
-    },
-    {
-      name: "شایان محمدی",
-      role: "توسعهدهنده بکاند",
-      image: shayanAvatar,
-      to: "/team/shayan-mohammadi",
-    },
-  ],
-};
-
 const Crew = (): React.ReactElement => {
   const { locale, direction } = usePreferences();
+  const { members, status } = useTeamData();
   const t = copy[locale];
-  const crew = members[locale];
 
   return (
     <section
@@ -124,13 +64,23 @@ const Crew = (): React.ReactElement => {
               className={`${styles.cta} no-underline`}
             >
               {t.cta}
+              <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
             </GlassButton>
           </div>
         </div>
 
         <div className={styles.grid}>
-          {crew.map((member) => (
-            <MemberCard key={member.to} {...member} compact />
+          {status === "loading" && <p className={styles.description} role="status">{t.loading}</p>}
+          {status === "error" && <p className={styles.description} role="alert">{t.error}</p>}
+          {status === "ready" && members.map((member) => (
+            <MemberCard
+              key={member.slug}
+              name={member.name[locale]}
+              role={member.role[locale]}
+              image={member.avatar}
+              to={`/team/${member.slug}`}
+              compact
+            />
           ))}
         </div>
       </div>

@@ -11,29 +11,21 @@ type RichTextNode = {
 
 type HygraphAuthor = {
   slug?: string | null;
-  nameEn?: string | null;
-  nameFa?: string | null;
-  roleEn?: string | null;
-  roleFa?: string | null;
+  name?: string | null;
+  role?: string | null;
   avatar?: { url?: string | null } | null;
 };
 
 type HygraphPost = {
   slug?: string | null;
-  titleEn?: string | null;
-  titleFa?: string | null;
-  seoTitleEn?: string | null;
-  seoTitleFa?: string | null;
-  excerptEn?: string | null;
-  excerptFa?: string | null;
-  metaDescriptionEn?: string | null;
-  metaDescriptionFa?: string | null;
+  title?: string | null;
+  seoTitle?: string | null;
+  excerpt?: string | null;
+  metaDescription?: string | null;
   readingMinutes?: number | null;
-  bodyEn?: { raw?: RichTextNode | null } | null;
-  bodyFa?: { raw?: RichTextNode | null } | null;
+  body?: { raw?: RichTextNode | null } | null;
   cover?: { url?: string | null } | null;
-  publishedEn?: string | null;
-  publishedFa?: string | null;
+  published_date?: string | null;
   tag?: string | null;
   author?: HygraphAuthor | null;
 };
@@ -84,8 +76,8 @@ function richTextToContent(raw: RichTextNode | null | undefined): {
 }
 
 function localizedContent(
-  english: HygraphPost["bodyEn"],
-  persian: HygraphPost["bodyFa"],
+  english: HygraphPost["body"],
+  persian: HygraphPost["body"],
 ): { intro: Localized<string[]>; sections: Localized<PostSection[]> } {
   const en = richTextToContent(english?.raw);
   const fa = richTextToContent(persian?.raw);
@@ -109,29 +101,30 @@ function normalizeTag(tag: string | null | undefined): TagKey {
   return "design";
 }
 
-function normalizePost(post: HygraphPost): Post | null {
-  const slug = post.slug?.trim();
+function normalizePost(english: HygraphPost | undefined, persian: HygraphPost | undefined): Post | null {
+  const slug = english?.slug?.trim() || persian?.slug?.trim();
   if (!slug) return null;
 
-  const content = localizedContent(post.bodyEn, post.bodyFa);
-  const authorData = post.author;
+  const content = localizedContent(english?.body, persian?.body);
+  const authorEn = english?.author || persian?.author;
+  const authorFa = persian?.author || english?.author;
   const author: Author = {
-    slug: authorData?.slug?.trim() || "nova-team",
-    name: localized(authorData?.nameEn, authorData?.nameFa),
-    role: localized(authorData?.roleEn, authorData?.roleFa),
-    avatar: authorData?.avatar?.url || "",
+    slug: authorEn?.slug?.trim() || authorFa?.slug?.trim() || "nova-team",
+    name: localized(authorEn?.name, authorFa?.name),
+    role: localized(authorEn?.role, authorFa?.role),
+    avatar: authorEn?.avatar?.url || authorFa?.avatar?.url || "",
   };
-  const title = localized(post.titleEn, post.titleFa);
-  const seoTitle = localized(post.seoTitleEn, post.seoTitleFa);
-  const excerpt = localized(post.excerptEn, post.excerptFa);
-  const metaDescription = localized(post.metaDescriptionEn, post.metaDescriptionFa);
+  const title = localized(english?.title, persian?.title);
+  const seoTitle = localized(english?.seoTitle, persian?.seoTitle);
+  const excerpt = localized(english?.excerpt, persian?.excerpt);
+  const metaDescription = localized(english?.metaDescription, persian?.metaDescription);
 
   return {
     slug,
     author,
-    publishedAt: post.publishedEn || post.publishedFa || new Date(0).toISOString(),
-    tag: normalizeTag(post.tag),
-    cover: post.cover?.url || "",
+    publishedAt: english?.published_date || persian?.published_date || new Date(0).toISOString(),
+    tag: normalizeTag(english?.tag || persian?.tag),
+    cover: english?.cover?.url || persian?.cover?.url || "",
     title,
     seoTitle: {
       en: seoTitle.en || title.en,
@@ -142,8 +135,10 @@ function normalizePost(post: HygraphPost): Post | null {
       en: metaDescription.en || excerpt.en,
       fa: metaDescription.fa || excerpt.fa,
     },
-    readingMinutes: typeof post.readingMinutes === "number" && post.readingMinutes > 0
-      ? post.readingMinutes
+    readingMinutes: typeof english?.readingMinutes === "number" && english.readingMinutes > 0
+      ? english.readingMinutes
+      : typeof persian?.readingMinutes === "number" && persian.readingMinutes > 0
+        ? persian.readingMinutes
       : null,
     intro: content.intro,
     sections: content.sections,
@@ -159,12 +154,12 @@ export default {
     const env = (globalThis as typeof globalThis & {
       process?: { env?: Record<string, string | undefined> };
     }).process?.env;
-    const configuredToken = env?.HYGRAPH_CONTENT_TOKEN?.trim();
+    const configuredToken = env?.HYGRAPH_POSTS_TOKEN?.trim();
     const token = configuredToken?.replace(/^Bearer\s+/i, "");
     const endpoint = env?.HYGRAPH_ENDPOINT?.trim() || fallbackEndpoint;
 
     if (!token) {
-      console.error("Blog API is missing HYGRAPH_CONTENT_TOKEN.");
+      console.error("Blog API is missing HYGRAPH_POSTS_TOKEN.");
       return json({ error: "Blog content is not configured." }, 503);
     }
 
@@ -172,27 +167,19 @@ export default {
       query BlogPosts {
         posts(stage: PUBLISHED, first: 100, orderBy: published_date_DESC) {
           slug
-          titleEn: title(locales: [en])
-          titleFa: title(locales: [fa_IR])
-          seoTitleEn: seoTitle(locales: [en])
-          seoTitleFa: seoTitle(locales: [fa_IR])
-          excerptEn: excerpt(locales: [en])
-          excerptFa: excerpt(locales: [fa_IR])
-          metaDescriptionEn: metaDescription(locales: [en])
-          metaDescriptionFa: metaDescription(locales: [fa_IR])
+          title
+          seoTitle
+          excerpt
+          metaDescription
           readingMinutes
-          bodyEn: body(locales: [en]) { raw }
-          bodyFa: body(locales: [fa_IR]) { raw }
+          body { raw }
           cover { url }
-          publishedEn: published_date(locales: [en])
-          publishedFa: published_date(locales: [fa_IR])
+          published_date
           tag
           author {
             slug
-            nameEn: name(locales: [en])
-            nameFa: name(locales: [fa_IR])
-            roleEn: role(locales: [en])
-            roleFa: role(locales: [fa_IR])
+            name
+            role
             avatar { url }
           }
         }
@@ -200,39 +187,67 @@ export default {
     `;
 
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ query }),
-      });
-      const bodyText = await response.text();
-
-      let result: GraphQLResponse;
-      try {
-        result = JSON.parse(bodyText) as GraphQLResponse;
-      } catch {
-        console.error("Hygraph blog query returned a non-JSON response.", {
-          status: response.status,
-          response: bodyText.slice(0, 2000),
+      const loadLocale = async (locale: "en" | "fa_IR") => {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+            "gcms-locales": locale,
+          },
+          body: JSON.stringify({ query }),
         });
-        return json({ error: "Blog content could not be loaded." }, 502);
-      }
+        const bodyText = await response.text();
 
-      if (!response.ok || result.errors?.length || !result.data?.posts) {
+        try {
+          return {
+            status: response.status,
+            bodyText,
+            result: JSON.parse(bodyText) as GraphQLResponse,
+          };
+        } catch {
+          return { status: response.status, bodyText };
+        }
+      };
+
+      const [englishResult, persianResult] = await Promise.all([
+        loadLocale("en"),
+        loadLocale("fa_IR"),
+      ]);
+      const localeResults = [englishResult, persianResult];
+      const failures = localeResults.filter(
+        ({ status, result }) =>
+          status < 200 || status >= 300 || !result?.data?.posts || Boolean(result.errors?.length),
+      );
+
+      if (failures.length > 0) {
         console.error("Hygraph blog query failed.", {
-          status: response.status,
-          errors: result.errors?.map(({ message, extensions }) => ({
-            message,
-            code: extensions?.code,
+          responses: failures.map(({ status, bodyText, result }) => ({
+            status,
+            response: bodyText.slice(0, 2000),
+            errors: result?.errors?.map(({ message, extensions }) => ({
+              message,
+              code: extensions?.code,
+            })),
           })),
         });
         return json({ error: "Blog content could not be loaded." }, 502);
       }
 
-      return json({ posts: result.data.posts.map(normalizePost).filter(Boolean) }, 200);
+      const englishPosts = englishResult.result?.data?.posts ?? [];
+      const persianPosts = persianResult.result?.data?.posts ?? [];
+      const englishBySlug = new Map(
+        englishPosts.filter((post) => post.slug).map((post) => [post.slug!, post]),
+      );
+      const persianBySlug = new Map(
+        persianPosts.filter((post) => post.slug).map((post) => [post.slug!, post]),
+      );
+      const slugs = new Set([...englishBySlug.keys(), ...persianBySlug.keys()]);
+      const posts = [...slugs]
+        .map((slug) => normalizePost(englishBySlug.get(slug), persianBySlug.get(slug)))
+        .filter((post): post is Post => post !== null);
+
+      return json({ posts }, 200);
     } catch (error) {
       console.error("Blog API could not reach Hygraph.", error);
       return json({ error: "Blog content could not be loaded." }, 502);

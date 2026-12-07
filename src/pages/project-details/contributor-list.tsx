@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 import { usePreferences } from "@/preferences/preferences-context";
-import { authors, type AuthorSlug } from "@/data/posts";
+import { useTeamData } from "@/data/team-context";
 import styles from "./project-details.module.css";
 
 type ContributorListProps = {
   title: string;
-  slugs: AuthorSlug[];
+  slugs: string[];
 };
 
 export default function ContributorList({
@@ -13,6 +13,8 @@ export default function ContributorList({
   slugs,
 }: ContributorListProps): React.ReactElement {
   const { locale } = usePreferences();
+  const { members } = useTeamData();
+  const membersBySlug = new Map(members.map((member) => [member.slug, member]));
 
   return (
     <section aria-labelledby="contributors-title">
@@ -21,11 +23,13 @@ export default function ContributorList({
       </h2>
       <ul className={styles.avatars}>
         {slugs.map((slug) => {
-          const name = authors[slug].name[locale];
+          const member = membersBySlug.get(slug);
+          if (!member) return null;
+          const name = member.name[locale];
           return (
             <li key={slug}>
               <Link to={`/team/${slug}`} title={name} aria-label={name}>
-                <img className={styles.avatar} src={authors[slug].avatar} alt="" />
+                <img className={styles.avatar} src={member.avatar} alt="" />
               </Link>
             </li>
           );

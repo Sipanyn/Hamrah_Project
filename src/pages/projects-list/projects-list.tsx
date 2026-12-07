@@ -1,18 +1,23 @@
 import { useSearchParams } from "react-router";
 import ProjectCard from "@/components/project-card/project-card";
 import projectsPlaceholder from "@/assets/projects/projects-placeholder.webp";
-import { projects } from "./projects";
+import { usePreferences } from "@/preferences/preferences-context";
+import { useTeamData } from "@/data/team-context";
+import { useProjectsData } from "@/data/projects-context";
 // import styles from './projects-list.module.css';
 
 const ProjectsList = (): React.ReactElement => {
   const [searchParams] = useSearchParams();
+  const { locale } = usePreferences();
+  const { members } = useTeamData();
+  const { projects, status } = useProjectsData();
   const search = searchParams.get("search") ?? "";
   const filter = searchParams.get("filter") ?? "";
 
   const filtered = projects.filter(
-    (p) =>
-      p.title.toLowerCase().includes(search.toLowerCase()) &&
-      (!filter || p.category.toLowerCase() === filter.toLowerCase()),
+      (p) =>
+      p.title[locale].toLowerCase().includes(search.toLowerCase()) &&
+      (!filter || p.category[locale].toLowerCase() === filter.toLowerCase()),
   );
 
   return (
@@ -35,20 +40,25 @@ const ProjectsList = (): React.ReactElement => {
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1.5rem" }}>
-        {filtered.map((project) => (
+        {status === "loading" && <p role="status">Loading projects…</p>}
+        {status === "error" && <p role="alert">Projects could not be loaded. Please try again later.</p>}
+        {status === "ready" && filtered.map((project) => (
           <ProjectCard
-            key={project.id}
-            mission={project.mission}
-            title={project.title}
-            owner={project.owner}
-            to={`/projects/${project.id}`}
-            image={projectsPlaceholder}
-            imageFit="contain"
+            key={project.slug}
+            mission={project.mission[locale]}
+            title={project.title[locale]}
+            owner={project.authors
+              .map((slug) => members.find((member) => member.slug === slug)?.name[locale])
+              .filter((name): name is string => Boolean(name))
+              .join(", ")}
+            to={`/projects/${project.slug}`}
+            image={project.cover || projectsPlaceholder}
+            imageFit={project.cover ? "cover" : "contain"}
           />
         ))}
       </div>
 
-      {filtered.length === 0 && (
+      {status === "ready" && filtered.length === 0 && (
         <p style={{ textAlign: "center", color: "var(--text-secondary)", marginTop: "2rem" }}>
           No projects found.
         </p>

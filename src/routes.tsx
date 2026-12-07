@@ -20,7 +20,7 @@ const router = createBrowserRouter([
       { path: "/team", element: <TeamMembers /> },
       { path: "/team/:slug", element: <MemberResume /> },
       { path: "/projects", element: <ProjectsList /> },
-      { path: "/projects/:id", element: <ProjectDetails /> },
+      { path: "/projects/:slug", element: <ProjectDetails /> },
       { path: "/blog", element: <BlogPosts /> },
       { path: "/blog/:slug", element: <BlogPostDetails /> },
       { path: "/contact", element: <ContactUs /> },

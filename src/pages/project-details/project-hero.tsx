@@ -8,6 +8,7 @@ type ProjectHeroProps = {
   title: string;
   tagline: string;
   tech: string[];
+  image?: string;
 };
 
 export default function ProjectHero({
@@ -15,6 +16,7 @@ export default function ProjectHero({
   title,
   tagline,
   tech,
+  image,
 }: ProjectHeroProps): React.ReactElement {
   return (
     <>
@@ -22,8 +24,7 @@ export default function ProjectHero({
         {backLabel}
       </Link>
 
-      {/* TODO: use the project's own banner when it is ready */}
-      <img className={styles.heroImage} src={projectsPlaceholder} alt={title} />
+      <img className={styles.heroImage} src={image || projectsPlaceholder} alt={title} />
 
       <header className={styles.header}>
         <h1 className={styles.title}>{title}</h1>

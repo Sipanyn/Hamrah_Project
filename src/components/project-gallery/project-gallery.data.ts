@@ -1,11 +1,3 @@
-type Project = {
-  mission: string;
-  title: string;
-  owner: string;
-  to: string;
-  image?: string;
-};
-
 type LocaleLabels = {
   eyebrowIndex: string;
   eyebrow: string;
@@ -15,7 +7,6 @@ type LocaleLabels = {
   viewAll: string;
   previous: string;
   next: string;
-  projects: Project[];
 };
 
 export const labels: Record<"en" | "fa", LocaleLabels> = {
@@ -28,12 +19,6 @@ export const labels: Record<"en" | "fa", LocaleLabels> = {
     viewAll: "View All Projects",
     previous: "Previous project",
     next: "Next project",
-    projects: [
-      { mission: "MISSION 004", title: "Martify", owner: "Nova Team", to: "/projects" },
-      { mission: "MISSION 001", title: "SuperMart", owner: "Nova Team", to: "/projects" },
-      { mission: "MISSION 002", title: "ShopSphere", owner: "Nova Team", to: "/projects" },
-      { mission: "MISSION 003", title: "Nova Studio", owner: "Nova Team", to: "/projects" },
-    ],
   },
   fa: {
     eyebrowIndex: "۰۲",
@@ -44,11 +29,5 @@ export const labels: Record<"en" | "fa", LocaleLabels> = {
     viewAll: "مشاهده همه پروژه‌ها",
     previous: "پروژه قبلی",
     next: "پروژه بعدی",
-    projects: [
-      { mission: "مأموریت ۰۰۴", title: "Martify", owner: "تیم نوا", to: "/projects" },
-      { mission: "مأموریت ۰۰۱", title: "SuperMart", owner: "تیم نوا", to: "/projects" },
-      { mission: "مأموریت ۰۰۲", title: "ShopSphere", owner: "تیم نوا", to: "/projects" },
-      { mission: "مأموریت ۰۰۳", title: "Nova Studio", owner: "تیم نوا", to: "/projects" },
-    ],
   },
 };
