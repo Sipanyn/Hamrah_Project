@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import Avatar from "@/components/avatar/avatar";
 import PostCover from "@/components/blog/post-cover";
@@ -5,12 +6,12 @@ import RelatedPostItem from "@/components/blog/related-post-item";
 import TagPill from "@/components/blog/tag-pill";
 import { usePreferences } from "@/preferences/preferences-context";
 import {
-  authors,
   formatDate,
   getPost,
   getReadingMinutes,
   getRelatedPosts,
 } from "@/data/posts";
+import { useBlogData } from "@/data/blog-context";
 import styles from "./blog-post-details.module.css";
 import NotFound from "@/pages/not-found/not-found";
 
@@ -19,6 +20,10 @@ const copy = {
     back: "Back to Journal",
     minutes: (n: number) => `${n} min read`,
     related: "Related Posts",
+    loading: "Loading article...",
+    error: "The article could not be loaded. Please try again later.",
+    notFoundTitle: "Article not found",
+    notFoundText: "This article does not exist or may have moved.",
   },
   fa: {
     back: "بازگشت به ژورنال",
@@ -26,21 +31,55 @@ const copy = {
     related: "یادداشت‌های مرتبط",
     notFoundTitle: "یادداشت پیدا نشد",
     notFoundText: "این یادداشت وجود ندارد یا جابه‌جا شده است.",
+    loading: "در حال بارگذاری یادداشت...",
+    error: "بارگذاری یادداشت ممکن نشد. لطفاً بعداً دوباره تلاش کن.",
   },
 };
 
 const BlogPostDetails = (): React.ReactElement => {
   const { slug } = useParams();
   const { locale } = usePreferences();
+  const { posts, status } = useBlogData();
   const t = copy[locale];
-  const post = getPost(slug);
+  const post = getPost(posts, slug);
 
-  if (!post) {
-    return <NotFound />;
+  useEffect(() => {
+    if (status !== "ready" || !post) return;
+
+    const previousTitle = document.title;
+    const descriptionTag = document.head.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    );
+    const previousDescription = descriptionTag?.content;
+    const metaDescription = descriptionTag ?? document.createElement("meta");
+
+    if (!descriptionTag) {
+      metaDescription.name = "description";
+      document.head.append(metaDescription);
+    }
+
+    document.title = post.seoTitle[locale] || post.title[locale];
+    metaDescription.content = post.metaDescription[locale] || post.excerpt[locale];
+
+    return () => {
+      document.title = previousTitle;
+      if (previousDescription === undefined) metaDescription.remove();
+      else metaDescription.content = previousDescription;
+    };
+  }, [locale, post, status]);
+
+  if (status === "loading") {
+    return <p className={styles.container} role="status">{t.loading}</p>;
   }
 
-  const author = authors[post.authorSlug];
-  const related = getRelatedPosts(post.slug, 3);
+  if (status === "error") {
+    return <p className={styles.container} role="alert">{t.error}</p>;
+  }
+
+  if (!post) return <NotFound />;
+
+  const author = post.author;
+  const related = getRelatedPosts(posts, post.slug, 3);
 
   return (
     <article className={styles.page}>
@@ -70,11 +109,13 @@ const BlogPostDetails = (): React.ReactElement => {
 
         <div className={styles.layout}>
           <div className={styles.main}>
-            <Avatar
-              image={author.avatar}
-              name={author.name[locale]}
-              role={author.role[locale]}
-            />
+            {author.avatar && (
+              <Avatar
+                image={author.avatar}
+                name={author.name[locale]}
+                role={author.role[locale]}
+              />
+            )}
 
             <div className={styles.body}>
               {post.intro[locale].map((paragraph) => (

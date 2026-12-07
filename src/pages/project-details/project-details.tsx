@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 import { usePreferences } from "@/preferences/preferences-context";
-import { projects } from "@/pages/projects-list/projects";
+import { useProjectsData } from "@/data/projects-context";
 import { pageCopy } from "./Project-details.data";
 import ProjectHero from "./project-hero";
 import InfoSection from "./info-section";
@@ -11,10 +11,14 @@ import styles from "./project-details.module.css";
 import NotFound from "@/pages/not-found/not-found";
 
 const ProjectDetails = (): React.ReactElement => {
-  const { id } = useParams();
+  const { slug } = useParams();
   const { locale } = usePreferences();
+  const { projects, status } = useProjectsData();
   const copy = pageCopy[locale];
-  const project = projects.find((p) => String(p.id) === id);
+  const project = projects.find((p) => p.slug === slug);
+
+  if (status === "loading") return <p className={styles.notFound} role="status">Loading project…</p>;
+  if (status === "error") return <p className={styles.notFound} role="alert">Project could not be loaded. Please try again later.</p>;
 
   if (!project) return <NotFound />;
 
@@ -22,9 +26,10 @@ const ProjectDetails = (): React.ReactElement => {
     <article className={styles.page}>
       <ProjectHero
         backLabel={copy.back}
-        title={project.headline[locale]}
+        title={project.headline[locale] || project.title[locale]}
         tagline={project.tagline[locale]}
         tech={project.tech}
+        image={project.cover}
       />
 
       <div className={styles.grid}>
@@ -35,12 +40,12 @@ const ProjectDetails = (): React.ReactElement => {
         </div>
 
         <aside className={styles.side}>
-          <ContributorList title={copy.contributors} slugs={project.contributors} />
-          <ProjectLinks
+          <ContributorList title={copy.contributors} slugs={project.authors} />
+          {(project.demoUrl || project.githubUrl) && <ProjectLinks
             title={copy.links}
-            demo={{ label: copy.demo, href: project.links.demo }}
-            github={{ label: copy.github, href: project.links.github }}
-          />
+            demo={{ label: copy.demo, href: project.demoUrl }}
+            github={{ label: copy.github, href: project.githubUrl }}
+          />}
         </aside>
       </div>
     </article>

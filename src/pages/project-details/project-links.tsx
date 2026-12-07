@@ -18,7 +18,7 @@ export default function ProjectLinks({
         {title}
       </h2>
       <div className={styles.links}>
-        {[demo, github].map(({ label, href }) => (
+        {[demo, github].filter(({ href }) => Boolean(href)).map(({ label, href }) => (
           <GlassButton key={label} to={href} target="_blank" rel="noreferrer" size="lg">
             {label}
             <span className={styles.external} aria-hidden="true">↗</span>

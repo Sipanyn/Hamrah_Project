@@ -4,7 +4,8 @@ import BlogCard from "@/components/blog/blog-card";
 import GlassButton from "@/components/button/glass-button";
 import SearchButton from "@/components/button/search-button";
 import { usePreferences, type Locale } from "@/preferences/preferences-context";
-import { authors, getLatestPosts, tagLabels, type Post } from "@/data/posts";
+import { getLatestPosts, tagLabels, type Post } from "@/data/posts";
+import { useBlogData } from "@/data/blog-context";
 import styles from "./blog-posts.module.css";
 
 const copy = {
@@ -17,6 +18,8 @@ const copy = {
     emptyTitle: "No posts found.",
     emptyText: "Try a different word, or clear the search.",
     clear: "Clear search",
+    loading: "Loading journal...",
+    error: "The journal could not be loaded. Please try again later.",
   },
   fa: {
     eyebrow: "ژورنال فضایی",
@@ -27,6 +30,8 @@ const copy = {
     emptyTitle: "یادداشتی پیدا نشد.",
     emptyText: "کلمه‌ی دیگری امتحان کن یا جستجو را پاک کن.",
     clear: "پاک کردن جستجو",
+    loading: "در حال بارگذاری یادداشت‌ها...",
+    error: "بارگذاری یادداشت‌ها ممکن نشد. لطفاً بعداً دوباره تلاش کن.",
   },
 };
 
@@ -41,7 +46,7 @@ function matches(post: Post, query: string, locale: Locale): boolean {
       post.title[locale],
       post.excerpt[locale],
       tagLabels[post.tag][locale],
-      authors[post.authorSlug].name[locale],
+      post.author.name[locale],
     ].join(" "),
   );
   return haystack.includes(query);
@@ -49,13 +54,14 @@ function matches(post: Post, query: string, locale: Locale): boolean {
 
 const BlogPosts = (): React.ReactElement => {
   const { locale } = usePreferences();
+  const { posts, status } = useBlogData();
   const t = copy[locale];
 
   const [searchParams, setSearchParams] = useSearchParams();
   const search = searchParams.get("search") ?? "";
   const query = normalize(search);
 
-  const allPosts = getLatestPosts();
+  const allPosts = getLatestPosts(posts);
   const visiblePosts = query
     ? allPosts.filter((post) => matches(post, query, locale))
     : allPosts;
@@ -102,11 +108,17 @@ const BlogPosts = (): React.ReactElement => {
         </form>
       </header>
 
-      <p className={styles.count} role="status">
-        {t.count(visiblePosts.length)}
-      </p>
+      {status === "ready" && (
+        <p className={styles.count} role="status">
+          {t.count(visiblePosts.length)}
+        </p>
+      )}
 
-      {visiblePosts.length > 0 ? (
+      {status === "loading" ? (
+        <div className={styles.empty} role="status"><p className={styles.emptyText}>{t.loading}</p></div>
+      ) : status === "error" ? (
+        <div className={styles.empty} role="alert"><p className={styles.emptyText}>{t.error}</p></div>
+      ) : visiblePosts.length > 0 ? (
         <div className={styles.grid}>
           {visiblePosts.map((post) => (
             <BlogCard key={post.slug} post={post} />

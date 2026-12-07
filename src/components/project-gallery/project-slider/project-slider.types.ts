@@ -5,6 +5,7 @@ export type Project = {
     owner: string;
     to: string;
     image?: string;
+    imageFit?: "cover" | "contain";
 };
 
 export type ProjectSliderProps = {
