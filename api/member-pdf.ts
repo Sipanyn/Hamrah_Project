@@ -31,8 +31,10 @@ export default {
 
       await page.evaluateOnNewDocument(
         (l, t) => {
-          localStorage.setItem("locale", l);
-          localStorage.setItem("theme", t);
+          localStorage.setItem(
+            "nova-preferences",
+            JSON.stringify({ locale: l, theme: t }),
+          );
         },
         lang,
         theme,

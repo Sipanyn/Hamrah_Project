@@ -44,7 +44,7 @@ const pageCopy = {
 
 export default function MemberResume(): React.ReactElement {
   const { slug } = useParams();
-  const { locale } = usePreferences();
+  const { locale, theme } = usePreferences();
   const { members, status } = useTeamData();
   const { projects, status: projectsStatus } = useProjectsData();
   const [searchParams] = useSearchParams(); // moved up
@@ -58,7 +58,6 @@ export default function MemberResume(): React.ReactElement {
     if (!member) return;
     setDownloading(true);
     try {
-      const theme = document.documentElement.dataset.theme ?? "dark"; // adjust to your theme source
       const res = await fetch(
         `/api/member-pdf?slug=${member.slug}&locale=${locale}&theme=${theme}`,
       );
