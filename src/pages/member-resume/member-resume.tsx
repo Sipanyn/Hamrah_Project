@@ -47,8 +47,35 @@ export default function MemberResume(): React.ReactElement {
   const { locale } = usePreferences();
   const { members, status } = useTeamData();
   const { projects, status: projectsStatus } = useProjectsData();
+  const [searchParams] = useSearchParams(); // moved up
+  const [downloading, setDownloading] = useState(false); // moved up
+
   const member = members.find((candidate) => candidate.slug === slug);
   const copy = pageCopy[locale];
+  const isPrint = searchParams.get("print") === "1";
+
+  async function handleDownload() {
+    if (!member) return;
+    setDownloading(true);
+    try {
+      const theme = document.documentElement.dataset.theme ?? "dark"; // adjust to your theme source
+      const res = await fetch(
+        `/api/member-pdf?slug=${member.slug}&locale=${locale}&theme=${theme}`,
+      );
+      if (!res.ok) throw new Error("PDF failed");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${member.slug}-cv.pdf`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      alert(copy.pdfError);
+    } finally {
+      setDownloading(false);
+    }
+  }
 
   if (status === "loading") {
     return (
@@ -73,34 +100,8 @@ export default function MemberResume(): React.ReactElement {
   const memberProjects = projects.filter((project) =>
     project.authors.includes(member.slug),
   );
-  const [searchParams] = useSearchParams();
-  const isPrint = searchParams.get("print") === "1";
-  const [downloading, setDownloading] = useState(false);
-
-  async function handleDownload() {
-    if (!member) return;
-    setDownloading(true);
-    try {
-      const theme = document.documentElement.dataset.theme ?? "dark"; // adjust to your theme source
-      const res = await fetch(
-        `/api/member-pdf?slug=${member.slug}&locale=${locale}&theme=${theme}`,
-      );
-      if (!res.ok) throw new Error("PDF failed");
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${member.slug}-cv.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch {
-      alert(copy.pdfError);
-    } finally {
-      setDownloading(false);
-    }
-  }
-  x;
   const ready = status === "ready" && projectsStatus === "ready";
+
   return (
     <article className={styles.page} data-pdf-ready={ready ? "true" : "false"}>
       {!isPrint && (
