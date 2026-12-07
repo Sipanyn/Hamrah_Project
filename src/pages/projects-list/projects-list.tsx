@@ -41,7 +41,7 @@ const copy = {
   },
 };
 
-// جستجو روی هر دو زبان
+// search on both languages
 const getSearchText = (p: Project) =>
   [
     p.title.en,
