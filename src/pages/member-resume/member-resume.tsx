@@ -120,21 +120,23 @@ export default function MemberResume(): React.ReactElement {
             {member.name[locale]}
           </h1>
           <p className={styles.role}>{member.role[locale]}</p>
-          {member.available && <AvailableBadge locale={locale} />}
           {member.bio[locale] && (
             <p className={styles.bio}>{member.bio[locale]}</p>
           )}
           <MemberSocialLinks title={copy.socialLinks} links={member.socialLinks} />
-          {!isPrint && (
-            <GlassButton
-              type="button"
-              size="md"
-              onClick={handleDownload}
-              disabled={downloading}
-            >
-              {downloading ? copy.downloading : copy.resume}
-            </GlassButton>
-          )}
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            {!isPrint && (
+              <GlassButton
+                type="button"
+                size="md"
+                onClick={handleDownload}
+                disabled={downloading}
+              >
+                {downloading ? copy.downloading : copy.resume}
+              </GlassButton>
+            )}
+            {member.available && <AvailableBadge locale={locale} />}
+          </div>
         </div>
         <div className={styles.portraitWrap}>
           <img

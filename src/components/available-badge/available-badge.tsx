@@ -4,7 +4,7 @@ type AvailableBadgeProps = {
 };
 
 export default function AvailableBadge({ locale, className = "" }: AvailableBadgeProps) {
-  const label = locale === "fa" ? "آماده همکاری" : "Available for collaboration";
+  const label = locale === "fa" ? "آماده‌ی همکاری" : "Available for collaboration";
 
   return (
     <span

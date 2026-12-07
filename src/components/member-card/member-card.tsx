@@ -37,6 +37,9 @@ export default function MemberCard({
             alt={name}
             className={`${styles.portraitImage} aspect-[4/3] w-full object-cover object-top`}
           />
+          {available && (
+            <AvailableBadge locale={locale} className={styles.availabilityBadge ?? ""} />
+          )}
         </div>
         <div
           className={`flex items-end justify-between gap-3 ${compact ? styles.compactDetails : "p-4"}`}
@@ -48,7 +51,6 @@ export default function MemberCard({
               {name}
             </h2>
             <p className="mt-1 text-meta text-text-secondary">{role}</p>
-            {available && <AvailableBadge locale={locale} className="mt-2" />}
           </div>
           <span
             aria-hidden="true"
