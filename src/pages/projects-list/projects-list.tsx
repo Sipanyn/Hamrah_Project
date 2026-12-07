@@ -1,67 +1,130 @@
-import { useSearchParams } from "react-router";
+import { useMemo } from "react";
 import ProjectCard from "@/components/project-card/project-card";
+import SearchBar from "@/components/search/search-bar";
+import EmptyState from "@/components/search/empty-state";
+import StatusMessage from "@/components/search/status-message";
+import {
+  buildFilterOptions,
+  useListSearch,
+} from "@/components/search/use-list-search";
 import projectsPlaceholder from "@/assets/projects/projects-placeholder.webp";
 import { usePreferences } from "@/preferences/preferences-context";
 import { useTeamData } from "@/data/team-context";
 import { useProjectsData } from "@/data/projects-context";
-// import styles from './projects-list.module.css';
+import type { Project } from "@/data/project-types";
+import styles from "./projects-list.module.css";
+
+const copy = {
+  en: {
+    title: "Projects",
+    placeholder: "Search projects...",
+    searchLabel: "Search projects",
+    filterLabel: "Filter projects by category",
+    all: "All",
+    emptyTitle: "No projects found.",
+    emptyText: "Try a different word, or clear the filters.",
+    clear: "Clear filters",
+    loading: "Loading projects…",
+    error: "Projects could not be loaded. Please try again later.",
+  },
+  fa: {
+    title: "پروژه‌ها",
+    placeholder: "جستجو در پروژه‌ها...",
+    searchLabel: "جستجو در پروژه‌ها",
+    filterLabel: "فیلتر پروژه‌ها بر اساس دسته‌بندی",
+    all: "همه",
+    emptyTitle: "پروژه‌ای پیدا نشد.",
+    emptyText: "کلمهٔ دیگری امتحان کن یا فیلترها را پاک کن.",
+    clear: "پاک کردن فیلترها",
+    loading: "در حال بارگذاری پروژه‌ها…",
+    error: "بارگذاری پروژه‌ها ممکن نشد. لطفاً بعداً دوباره تلاش کن.",
+  },
+};
+
+// جستجو روی هر دو زبان
+const getSearchText = (p: Project) =>
+  [
+    p.title.en,
+    p.title.fa,
+    p.headline.en,
+    p.headline.fa,
+    p.tagline.en,
+    p.tagline.fa,
+    p.category.en,
+    p.category.fa,
+    ...p.tech,
+  ].join(" ");
+
+// مقدار فیلتر همیشه انگلیسی است تا با عوض شدن زبان، لینک همان بماند
+const getFilterValues = (p: Project) => (p.category.en ? [p.category.en] : []);
 
 const ProjectsList = (): React.ReactElement => {
-  const [searchParams] = useSearchParams();
   const { locale } = usePreferences();
   const { members } = useTeamData();
   const { projects, status } = useProjectsData();
-  const search = searchParams.get("search") ?? "";
-  const filter = searchParams.get("filter") ?? "";
+  const t = copy[locale];
 
-  const filtered = projects.filter(
-      (p) =>
-      p.title[locale].toLowerCase().includes(search.toLowerCase()) &&
-      (!filter || p.category[locale].toLowerCase() === filter.toLowerCase()),
-  );
+  const { query, setQuery, filter, setFilter, results, reset } = useListSearch({
+    items: projects,
+    getSearchText,
+    getFilterValues,
+  });
+
+  const options = useMemo(() => {
+    const labels = new Map(projects.map((p) => [p.category.en, p.category[locale]]));
+    return buildFilterOptions(projects, getFilterValues, t.all, (v) => labels.get(v) ?? v);
+  }, [projects, t.all, locale]);
+
+  const ownerNames = (project: Project) =>
+    project.authors
+      .map((slug) => members.find((m) => m.slug === slug)?.name[locale])
+      .filter((name): name is string => Boolean(name))
+      .join(", ");
 
   return (
-      <div style={{ padding: "2rem", maxWidth: "1200px", margin: "0 auto" }}>
-      <h1 style={{ fontSize: "2rem", marginBottom: "1rem" }}>Projects</h1>
-
-      <div style={{ display: "flex", gap: "1rem", marginBottom: "1.5rem", flexWrap: "wrap" }}>
-        <input
-          type="text"
-          placeholder="Search projects..."
-          defaultValue={search}
-          style={{ padding: "0.5rem", flex: 1, minWidth: "200px" }}
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>{t.title}</h1>
+        <SearchBar
+          className={styles.search}
+          value={query}
+          onSearch={setQuery}
+          placeholder={t.placeholder}
+          label={t.searchLabel}
+          filter={{
+            label: t.filterLabel,
+            value: filter,
+            onChange: setFilter,
+            options,
+          }}
         />
-        <select defaultValue={filter} style={{ padding: "0.5rem" }}>
-          <option value="">All Categories</option>
-          <option value="Retail">Retail</option>
-          <option value="E-commerce">E-commerce</option>
-          <option value="Platform">Platform</option>
-        </select>
-      </div>
+      </header>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1.5rem" }}>
-        {status === "loading" && <p role="status">Loading projects…</p>}
-        {status === "error" && <p role="alert">Projects could not be loaded. Please try again later.</p>}
-        {status === "ready" && filtered.map((project) => (
-          <ProjectCard
-            key={project.slug}
-            mission={project.mission[locale]}
-            title={project.title[locale]}
-            owner={project.authors
-              .map((slug) => members.find((member) => member.slug === slug)?.name[locale])
-              .filter((name): name is string => Boolean(name))
-              .join(", ")}
-            to={`/projects/${project.slug}`}
-            image={project.cover || projectsPlaceholder}
-            imageFit={project.cover ? "cover" : "contain"}
-          />
-        ))}
-      </div>
-
-      {status === "ready" && filtered.length === 0 && (
-        <p style={{ textAlign: "center", color: "var(--text-secondary)", marginTop: "2rem" }}>
-          No projects found.
-        </p>
+      {status === "loading" ? (
+        <StatusMessage text={t.loading} />
+      ) : status === "error" ? (
+        <StatusMessage text={t.error} tone="alert" />
+      ) : results.length > 0 ? (
+        <div className={styles.grid}>
+          {results.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              mission={project.mission[locale]}
+              title={project.title[locale]}
+              owner={ownerNames(project)}
+              to={`/projects/${project.slug}`}
+              image={project.cover || projectsPlaceholder}
+              imageFit={project.cover ? "cover" : "contain"}
+            />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title={t.emptyTitle}
+          text={t.emptyText}
+          actionLabel={t.clear}
+          onAction={reset}
+        />
       )}
     </div>
   );
