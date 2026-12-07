@@ -48,7 +48,9 @@
   gap: 1.25rem;
 }
 
-
+.search {
+  width: 100%;
+}
 
 @media (min-width: 768px) {
   .header {
@@ -69,6 +71,3 @@
   }
 }
 
-.search {
-  width: 100%;
-}
