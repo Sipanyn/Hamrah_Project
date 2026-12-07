@@ -59,14 +59,7 @@ const TeamMembers = (): React.ReactElement => {
       </header>
 
       {status === "loading" ? (
-        <div className={styles.grid}>
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className={`skeleton animate-pulse rounded-card h-24 w-24 mb-3`}
-            />
-          ))}
-        </div>
+        <StatusMessage text={t.loading} />
       ) : status === "error" ? (
         <StatusMessage text={t.error} tone="alert" />
       ) : results.length > 0 ? (
