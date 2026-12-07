@@ -1,9 +1,10 @@
-import type { FormEvent } from "react";
-import { useSearchParams } from "react-router";
+import { useMemo } from "react";
 import BlogCard from "@/components/blog/blog-card";
-import GlassButton from "@/components/button/glass-button";
-import SearchButton from "@/components/button/search-button";
-import { usePreferences, type Locale } from "@/preferences/preferences-context";
+import SearchBar from "@/components/search/search-bar";
+import EmptyState from "@/components/search/empty-state";
+import StatusMessage from "@/components/search/status-message";
+import { useListSearch } from "@/components/search/use-list-search";
+import { usePreferences } from "@/preferences/preferences-context";
 import { getLatestPosts, tagLabels, type Post } from "@/data/posts";
 import { useBlogData } from "@/data/blog-context";
 import styles from "./blog-posts.module.css";
@@ -35,51 +36,31 @@ const copy = {
   },
 };
 
-// حروف عربی (ي و ك) را فارسی می‌کند تا کیبوردهای مختلف نتیجه‌ی یکسان بدهند
-function normalize(text: string): string {
-  return text.trim().toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک");
-}
-
-function matches(post: Post, query: string, locale: Locale): boolean {
-  const haystack = normalize(
-    [
-      post.title[locale],
-      post.excerpt[locale],
-      tagLabels[post.tag][locale],
-      post.author.name[locale],
-    ].join(" "),
-  );
-  return haystack.includes(query);
-}
+// Search on both languages
+const getSearchText = (post: Post) =>
+  [
+    post.title.en,
+    post.title.fa,
+    post.excerpt.en,
+    post.excerpt.fa,
+    tagLabels[post.tag].en,
+    tagLabels[post.tag].fa,
+    post.author.name.en,
+    post.author.name.fa,
+  ].join(" ");
 
 const BlogPosts = (): React.ReactElement => {
   const { locale } = usePreferences();
   const { posts, status } = useBlogData();
   const t = copy[locale];
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const search = searchParams.get("search") ?? "";
-  const query = normalize(search);
 
-  const allPosts = getLatestPosts(posts);
-  const visiblePosts = query
-    ? allPosts.filter((post) => matches(post, query, locale))
-    : allPosts;
+  const allPosts = useMemo(() => getLatestPosts(posts), [posts]);
 
-  const updateSearch = (value: string) => {
-    setSearchParams((current) => {
-      const next = new URLSearchParams(current);
-      if (value) next.set("search", value);
-      else next.delete("search");
-      return next;
-    });
-  };
-
-  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    updateSearch(String(formData.get("search") ?? "").trim());
-  };
+  const { query, setQuery, results, reset } = useListSearch({
+    items: allPosts,
+    getSearchText,
+  });
 
   return (
     <div className={styles.page}>
@@ -91,47 +72,38 @@ const BlogPosts = (): React.ReactElement => {
           <h1 className={styles.title}>{t.title}</h1>
         </div>
 
-        <form className={styles.searchForm} role="search" onSubmit={handleSearch}>
-          <label className={styles.visuallyHidden} htmlFor="blog-search">
-            {t.searchLabel}
-          </label>
-          <input
-            key={search}
-            className={styles.searchInput}
-            id="blog-search"
-            name="search"
-            type="search"
-            placeholder={t.placeholder}
-            defaultValue={search}
-          />
-          <SearchButton label={t.searchLabel} />
-        </form>
+        <SearchBar
+          className={styles.search}
+          value={query}
+          onSearch={setQuery}
+          placeholder={t.placeholder}
+          label={t.searchLabel}
+        />
       </header>
 
       {status === "ready" && (
         <p className={styles.count} role="status">
-          {t.count(visiblePosts.length)}
+          {t.count(results.length)}
         </p>
       )}
 
       {status === "loading" ? (
-        <div className={styles.empty} role="status"><p className={styles.emptyText}>{t.loading}</p></div>
+        <StatusMessage text={t.loading} />
       ) : status === "error" ? (
-        <div className={styles.empty} role="alert"><p className={styles.emptyText}>{t.error}</p></div>
-      ) : visiblePosts.length > 0 ? (
+        <StatusMessage text={t.error} tone="alert" />
+      ) : results.length > 0 ? (
         <div className={styles.grid}>
-          {visiblePosts.map((post) => (
+          {results.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}
         </div>
       ) : (
-        <div className={styles.empty}>
-          <h2 className={styles.emptyTitle}>{t.emptyTitle}</h2>
-          <p className={styles.emptyText}>{t.emptyText}</p>
-          <GlassButton type="button" size="md" onClick={() => updateSearch("")}>
-            {t.clear}
-          </GlassButton>
-        </div>
+        <EmptyState
+          title={t.emptyTitle}
+          text={t.emptyText}
+          actionLabel={t.clear}
+          onAction={reset}
+        />
       )}
     </div>
   );
