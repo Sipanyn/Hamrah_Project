@@ -36,7 +36,7 @@ const copy = {
   },
 };
 
-// جستجو روی هر دو زبان
+// Search on both languages
 const getSearchText = (post: Post) =>
   [
     post.title.en,
@@ -54,7 +54,7 @@ const BlogPosts = (): React.ReactElement => {
   const { posts, status } = useBlogData();
   const t = copy[locale];
 
-  // getLatestPosts هر بار آرایهٔ جدید می‌سازد؛ با useMemo پایدارش می‌کنیم
+
   const allPosts = useMemo(() => getLatestPosts(posts), [posts]);
 
   const { query, setQuery, results, reset } = useListSearch({

@@ -34,34 +34,7 @@
   text-wrap: balance;
 }
 
-.searchForm {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-}
 
-.searchInput {
-  flex: 1;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--input);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.9rem;
-}
-
-.searchInput::placeholder {
-  color: var(--text-muted);
-}
-
-.searchInput:focus-visible {
-  outline: 2px solid var(--nova-orange);
-  outline-offset: 2px;
-}
 
 .count {
   margin: 0 0 1rem;
@@ -75,37 +48,8 @@
   gap: 1.25rem;
 }
 
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  padding-block: 4rem;
-  text-align: center;
-}
 
-.emptyTitle {
-  margin: 0;
-  font-size: 1.25rem;
-  color: var(--text);
-}
 
-.emptyText {
-  margin: 0 0 0.5rem;
-  color: var(--text-secondary);
-}
-
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Tablet and up: title on one side, search on the other; cards go 2-up. */
 @media (min-width: 768px) {
   .header {
     flex-direction: row;
@@ -114,7 +58,7 @@
     margin-block-end: 2.5rem;
   }
 
-  .searchForm {
+  .search {
     width: 22rem;
     flex-shrink: 0;
   }
@@ -123,4 +67,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
+}
+
+.search {
+  width: 100%;
 }
