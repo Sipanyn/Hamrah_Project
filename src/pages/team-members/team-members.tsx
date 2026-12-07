@@ -70,6 +70,8 @@ const TeamMembers = (): React.ReactElement => {
               name={member.name[locale]}
               role={member.role[locale]}
               image={member.avatar}
+              available={member.available}
+              locale={locale}
               to={`/team/${member.slug}`}
             />
           ))}

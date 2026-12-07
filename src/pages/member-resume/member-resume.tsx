@@ -5,6 +5,7 @@ import ExperienceTimeline from "@/components/experience-timeline/experience-time
 import ProjectCard from "@/components/project-card/project-card";
 import SkillPill from "@/components/skill-pill/skill-pill";
 import MemberSocialLinks from "@/components/member-social-links/member-social-links";
+import AvailableBadge from "@/components/available-badge/available-badge";
 import { usePreferences } from "@/preferences/preferences-context";
 import { useTeamData } from "@/data/team-context";
 import { useProjectsData } from "@/data/projects-context";
@@ -119,6 +120,7 @@ export default function MemberResume(): React.ReactElement {
             {member.name[locale]}
           </h1>
           <p className={styles.role}>{member.role[locale]}</p>
+          {member.available && <AvailableBadge locale={locale} />}
           {member.bio[locale] && (
             <p className={styles.bio}>{member.bio[locale]}</p>
           )}

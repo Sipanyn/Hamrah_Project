@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import GlassSurface from "@/components/surface/glass-surface";
+import AvailableBadge from "@/components/available-badge/available-badge";
 import styles from "./member-card.module.css";
 
 type MemberCardProps = {
@@ -10,6 +11,8 @@ type MemberCardProps = {
   className?: string;
   /** Tightens padding and type on phones, for dense grids like the crew row. */
   compact?: boolean;
+  available?: boolean;
+  locale: "en" | "fa";
 };
 
 export default function MemberCard({
@@ -19,6 +22,8 @@ export default function MemberCard({
   to,
   className = "",
   compact = false,
+  available = false,
+  locale,
 }: MemberCardProps) {
   return (
     <Link
@@ -43,6 +48,7 @@ export default function MemberCard({
               {name}
             </h2>
             <p className="mt-1 text-meta text-text-secondary">{role}</p>
+            {available && <AvailableBadge locale={locale} className="mt-2" />}
           </div>
           <span
             aria-hidden="true"

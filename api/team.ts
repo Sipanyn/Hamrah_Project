@@ -23,6 +23,7 @@ type HygraphAuthor = {
   linkedinUrl?: string | null;
   xUrl?: string | null;
   websiteUrl?: string | null;
+  available?: boolean | null;
   sortOrder?: number | null;
   experiences?: HygraphExperience[] | null;
 };
@@ -93,6 +94,7 @@ function normalizeAuthor(en: HygraphAuthor | undefined, fa: HygraphAuthor | unde
       xUrl: en?.xUrl?.trim() || fa?.xUrl?.trim() || "",
       websiteUrl: en?.websiteUrl?.trim() || fa?.websiteUrl?.trim() || "",
     },
+    available: en?.available ?? fa?.available ?? false,
     experiences: mergeExperiences(en?.experiences ?? [], fa?.experiences ?? []),
     sortOrder: en?.sortOrder ?? fa?.sortOrder ?? 0,
   };
@@ -127,6 +129,7 @@ export default {
           linkedinUrl
           xUrl
           websiteUrl
+          available
           sortOrder
           experiences(orderBy: sortOrder_ASC) {
             id

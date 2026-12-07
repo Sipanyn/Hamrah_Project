@@ -10,6 +10,7 @@ export type TeamExperience = {
 
 /** Extended fields on the existing Hygraph Author model. */
 export type TeamMember = Author & {
+  available: boolean;
   bio: Localized<string>;
   skills: Localized<string[]>;
   experiences: TeamExperience[];
