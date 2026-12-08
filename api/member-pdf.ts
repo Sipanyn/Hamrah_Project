@@ -1,5 +1,5 @@
 
-import { renderMemberPdf } from "./_lib/render-member-pdf";
+import { renderMemberPdf } from "./_lib/render-member-pdf.js";
 
 export const config = { maxDuration: 30 };
 

@@ -1,5 +1,5 @@
 
-import type { CleanContact } from "./contact-input";
+import type { CleanContact } from "./contact-input.js";
 
 const query = `mutation CreateContactMessage($data: ContactMessageCreateInput!) {
   createContactMessage(data: $data) { id }

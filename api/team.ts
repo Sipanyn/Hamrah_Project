@@ -1,9 +1,9 @@
-﻿import { fetchLocale } from "./_lib/fetch-locale";
-import { getHygraphConfig } from "./_lib/hygraph-config";
-import { loadSnapshot } from "./_lib/snapshot";
-import { normalizeAuthor } from "./_lib/team-normalize";
-import type { HygraphAuthor, TeamGraphQLResponse, TeamMember } from "./_lib/team-types";
-import { teamQuery } from "./_lib/team-query";
+import { fetchLocale } from "./_lib/fetch-locale.js";
+import { getHygraphConfig } from "./_lib/hygraph-config.js";
+import { loadSnapshot } from "./_lib/snapshot.js";
+import { normalizeAuthor } from "./_lib/team-normalize.js";
+import type { HygraphAuthor, TeamGraphQLResponse, TeamMember } from "./_lib/team-types.js";
+import { teamQuery } from "./_lib/team-query.js";
 
 const json = (body: Record<string, unknown>, status: number): Response =>
   Response.json(body, { status });

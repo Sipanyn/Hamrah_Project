@@ -1,7 +1,7 @@
-import { validateContact, type ContactInput } from "./_lib/contact-input";
-import { sendContactMessage } from "./_lib/send-contact";
-import { getHygraphEndpoint } from "./_lib/hygraph-config";
-import { processEnv } from "./_lib/process-env";
+import { validateContact, type ContactInput } from "./_lib/contact-input.js";
+import { sendContactMessage } from "./_lib/send-contact.js";
+import { getHygraphEndpoint } from "./_lib/hygraph-config.js";
+import { processEnv } from "./_lib/process-env.js";
 
 const json = (body: Record<string, string>, status: number) => Response.json(body, { status });
 

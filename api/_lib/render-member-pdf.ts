@@ -1,7 +1,7 @@
 
 import puppeteer from "puppeteer-core";
-import { getBrowserConfig } from "./browser-config";
-import { getPdfHeight, PDF_WIDTH, preparePdfPage } from "./pdf-page";
+import { getBrowserConfig } from "./browser-config.js";
+import { getPdfHeight, PDF_WIDTH, preparePdfPage } from "./pdf-page.js";
 
 export async function renderMemberPdf(
   slug: string,
