@@ -1,4 +1,4 @@
-import type { TeamMember } from "../../src/data/team-types";
+import type { TeamMember } from "../../src/data/team-types.js";
 
 export type HygraphExperience = {
   id?: string | null;

@@ -1,10 +1,10 @@
-﻿
+
 import type {
   Author,
   Post,
   PostSection,
   TagKey,
-} from "../../src/data/blog-types";
+} from "../../src/data/blog-types.js";
 
 export type RichTextNode = {
   type?: string;

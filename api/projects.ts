@@ -1,8 +1,8 @@
-import type { Project } from "../src/data/project-types";
-import { fetchLocale } from "./_lib/fetch-locale";
-import { getHygraphConfig } from "./_lib/hygraph-config";
-import { loadSnapshot } from "./_lib/snapshot";
-import { normalizeProject, type GraphQLResponse, type HygraphProject } from "./_lib/projects-normalize";
+import type { Project } from "../src/data/project-types.js";
+import { fetchLocale } from "./_lib/fetch-locale.js";
+import { getHygraphConfig } from "./_lib/hygraph-config.js";
+import { loadSnapshot } from "./_lib/snapshot.js";
+import { normalizeProject, type GraphQLResponse, type HygraphProject } from "./_lib/projects-normalize.js";
 
 const json = (body: Record<string, unknown>, status: number) => Response.json(body, { status });
 

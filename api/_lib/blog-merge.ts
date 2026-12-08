@@ -1,13 +1,13 @@
-﻿
+
 import type {
   Author,
   Localized,
   Post,
   PostSection,
   TagKey,
-} from "../../src/data/blog-types";
+} from "../../src/data/blog-types.js";
 
-import type { HygraphPost, RichTextNode } from "./blog-types";
+import type { HygraphPost, RichTextNode } from "./blog-types.js";
 
 function localized(
   en: string | null | undefined,

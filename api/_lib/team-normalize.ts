@@ -1,6 +1,6 @@
-﻿import type { Localized } from "../../src/data/blog-types";
-import type { TeamExperience, TeamMember } from "../../src/data/team-types";
-import type { HygraphAuthor, HygraphExperience } from "./team-types";
+import type { Localized } from "../../src/data/blog-types.js";
+import type { TeamExperience, TeamMember } from "../../src/data/team-types.js";
+import type { HygraphAuthor, HygraphExperience } from "./team-types.js";
 
 function localized(
   en: string | null | undefined,

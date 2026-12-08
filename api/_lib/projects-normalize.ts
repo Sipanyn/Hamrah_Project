@@ -1,4 +1,4 @@
-﻿import type { Project } from "../../src/data/project-types";
+import type { Project } from "../../src/data/project-types.js";
 
 export type HygraphProject = {
   slug?: string | null;

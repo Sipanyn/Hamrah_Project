@@ -1,9 +1,9 @@
-import { fetchLocale } from "./_lib/fetch-locale";
-import { getHygraphConfig } from "./_lib/hygraph-config";
-import { loadSnapshot } from "./_lib/snapshot";
-import type { BlogGraphQLResponse } from "./_lib/blog-types";
-import { blogQuery } from "./_lib/blog-query";
-import { mergePosts } from "./_lib/blog-merge";
+import { fetchLocale } from "./_lib/fetch-locale.js";
+import { getHygraphConfig } from "./_lib/hygraph-config.js";
+import { loadSnapshot } from "./_lib/snapshot.js";
+import type { BlogGraphQLResponse } from "./_lib/blog-types.js";
+import { blogQuery } from "./_lib/blog-query.js";
+import { mergePosts } from "./_lib/blog-merge.js";
 
 const json = (body: Record<string, unknown>, status: number) => Response.json(body, { status });
 
