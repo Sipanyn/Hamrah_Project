@@ -15,6 +15,7 @@ export type HygraphAuthor = {
   avatar?: { url?: string | null } | null;
   bio?: string | null;
   skills?: string | null;
+  available?: boolean | null;
   sortOrder?: number | null;
   experiences?: HygraphExperience[] | null;
 };
