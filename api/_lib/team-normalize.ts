@@ -74,6 +74,14 @@ export function normalizeAuthor(
     avatar: en?.avatar?.url || fa?.avatar?.url || "",
     bio: localized(en?.bio, fa?.bio),
     skills: localizedSkills(en?.skills, fa?.skills),
+  
+    socialLinks: {
+      githubUrl: "",
+      linkedinUrl: "",
+      xUrl: "",
+      websiteUrl: "",
+    },
+    available: en?.available ?? fa?.available ?? false,
     experiences: mergeExperiences(en?.experiences ?? [], fa?.experiences ?? []),
     sortOrder: en?.sortOrder ?? fa?.sortOrder ?? 0,
   };

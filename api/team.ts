@@ -1,10 +1,9 @@
 ﻿import { fetchLocale } from "./_lib/fetch-locale";
+import { getHygraphConfig } from "./_lib/hygraph-config";
+import { loadSnapshot } from "./_lib/snapshot";
 import { normalizeAuthor } from "./_lib/team-normalize";
 import type { HygraphAuthor, TeamGraphQLResponse, TeamMember } from "./_lib/team-types";
 import { teamQuery } from "./_lib/team-query";
-
-const fallbackEndpoint =
-  "https://ap-south-1.cdn.hygraph.com/content/cmwrwkw8l1m4z06wdyzhoz7uj/master";
 
 const json = (body: Record<string, unknown>, status: number): Response =>
   Response.json(body, { status });
@@ -15,21 +14,7 @@ export default {
       return json({ error: "Method not allowed." }, 405);
     }
 
-    const env = (
-      globalThis as typeof globalThis & {
-        process?: { env?: Record<string, string | undefined> };
-      }
-    ).process?.env;
-
-    const token =
-      env?.HYGRAPH_POSTS_TOKEN?.trim().replace(/^Bearer\s+/i, "") || null;
-    const endpoint = env?.HYGRAPH_ENDPOINT?.trim() || fallbackEndpoint;
-
-    if (!token) {
-      console.warn(
-        "HYGRAPH_POSTS_TOKEN is not set; using public Hygraph access if available.",
-      );
-    }
+    const { endpoint, postsToken: token } = getHygraphConfig();
 
     try {
       const [en, fa] = await Promise.all([
@@ -43,6 +28,14 @@ export default {
       );
 
       if (failed) {
+        const snapshot = loadSnapshot("team");
+        if (snapshot) {
+          console.warn("Hygraph unreachable; serving cached team snapshot.", {
+            englishStatus: en.status,
+            persianStatus: fa.status,
+          });
+          return json(snapshot, 200);
+        }
         console.error("Team API request failed.", {
           englishStatus: en.status,
           persianStatus: fa.status,

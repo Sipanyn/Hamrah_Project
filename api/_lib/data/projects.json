@@ -1,0 +1,100 @@
+{
+    "projects": [{
+            "slug": "space-market",
+            "title": { "en": "Space Market", "fa": "Space Market" },
+            "mission": { "en": "", "fa": "" },
+            "category": { "en": "Ecommerce", "fa": "Ecommerce" },
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxdai9st0e8606pfn5hjj3ps",
+            "sortOrder": 0,
+            "headline": { "en": "", "fa": "" },
+            "tagline": { "en": "", "fa": "" },
+            "tech": [],
+            "challenge": { "en": "", "fa": "" },
+            "solution": { "en": "", "fa": "" },
+            "features": { "en": [], "fa": [] },
+            "demoUrl": "",
+            "githubUrl": "",
+            "authors": ["elaheh-ghelichi"]
+        },
+        {
+            "slug": "quiz-black",
+            "title": { "en": "Quiz Black", "fa": "Quiz Black" },
+            "mission": { "en": "Game", "fa": "Game" },
+            "category": { "en": "Learning", "fa": "Learning" },
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxdaeabt0dho06pm570v5kq2",
+            "sortOrder": 0,
+            "headline": { "en": "", "fa": "" },
+            "tagline": { "en": "", "fa": "" },
+            "tech": [],
+            "challenge": {
+                "en": "Fetch quiz subjects from an external API",
+                "fa": "دریافت موضوعات آزمون از یک API خارجی."
+            },
+            "solution": {
+                "en": "Sipan:\nthe challenge:\nFetch quiz subjects from an external API\nSolution:\nI used the browser's Fetch API to send a GET request to an external API and retrieve the quiz subjects. I used useEffect to trigger the request when the application loads, converted the API response into JSON data, and stored the subjects in React state using useState. Then, I shared the data with other components through React Context and displayed the subjects dynamically on the homepage.",
+                "fa": "از Fetch API مرورگر برای ارسال درخواست GET به یک API خارجی و دریافت موضوعات آزمون استفاده کردم. با استفاده از useEffect درخواست را هنگام بارگذاری برنامه اجرا کردم، پاسخ API را به فرمت JSON تبدیل کردم و موضوعات دریافت‌شده را با استفاده از useState در state ذخیره کردم. سپس از طریق React Context این داده‌ها را در اختیار سایر کامپوننت‌ها قرار دادم و موضوعات آزمون را به‌صورت پویا در صفحه اصلی نمایش دادم.11:07"
+            },
+            "features": { "en": [], "fa": [] },
+            "demoUrl": "https://frontend-quiz-black-gamma.vercel.app/",
+            "githubUrl": "",
+            "authors": ["sipan-younan"]
+        },
+        {
+            "slug": "charmingo",
+            "title": { "en": "Charmingo", "fa": "چارمینگو" },
+            "mission": {
+                "en": "To make everyday styling easier",
+                "fa": "ساده‌تر و شخصی‌تر کردن تجربه‌ی استایل روزمره."
+            },
+            "category": { "en": "AI & Fashion", "fa": "مد و هوش مصنوعی" },
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxebjkd85bsg06pfblaqiuf8",
+            "sortOrder": 2,
+            "headline": {
+                "en": "Your Wardrobe, Reimagined with AI.",
+                "fa": "کمد لباس تو، با نگاهی هوشمندانه‌تر."
+            },
+            "tagline": {
+                "en": "Meet Charmingo, your personal style companion. Organize your digital wardrobe, explore endless outfit possibilities, and get personalized styling inspiration with Jessie, your AI-powered fashion assistant.",
+                "fa": "با Charmingo، همراه شخصی استایل خودت آشنا شو. کمد لباس دیجیتالت رو مدیریت کن، ترکیب‌های تازه بساز و با کمک Jessie، دستیار هوشمند استایل، برای هر روزت ایده‌های جدید پیدا کن."
+            },
+            "tech": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Material UI (MUI)",
+                "CSS",
+                "Vercel",
+                "Cloudflare"
+            ],
+            "challenge": {
+                "en": "Choosing what to wear every day can be time-consuming, especially when people have plenty of clothes but struggle to create new combinations.\n\nThe challenge was to design an intuitive digital wardrobe experience that simplifies clothing management while making personalized outfit discovery feel effortless.\n\nAnother important consideration was adapting the experience to Iranian women's fashion preferences, including modest clothing, manteau, and hijab.",
+                "fa": "انتخاب لباس برای هر روز می‌تونه زمان‌بر و خسته‌کننده باشه؛ به‌خصوص وقتی افراد لباس‌های زیادی دارن اما برای ساختن ترکیب‌های جدید ایده‌ای ندارن.\n\nچالش اصلی، طراحی تجربه‌ای ساده و کاربردی برای مدیریت کمد لباس دیجیتال بود؛ تجربه‌ای که در کنار سازمان‌دهی لباس‌ها، پیدا کردن استایل‌های جدید رو هم راحت‌تر کنه.\n\nتوجه به نیازها و سلیقه‌ی پوشش زنان ایرانی، از جمله لباس‌های پوشیده، مانتو و حجاب، بخش مهم دیگه‌ای از این چالش بود."
+            },
+            "solution": {
+                "en": "Charmingo brings wardrobe management and personal styling together in one experience.\n\nUsers can organize their clothing digitally, explore outfit combinations, and receive personalized styling inspiration through Jessie, an AI-powered fashion assistant.\n\nThe interface was designed to make everyday interactions simple, visual, and engaging, while keeping Iranian fashion preferences in mind.",
+                "fa": "Charmingo مدیریت کمد لباس و استایل شخصی رو در یک تجربه‌ی یکپارچه کنار هم قرار می‌ده.\n\nکاربران می‌تونن لباس‌های خودشون رو به‌صورت دیجیتال دسته‌بندی کنن، ترکیب‌های مختلف رو ببینن و از طریق Jessie، دستیار هوشمند استایل، ایده‌ها و پیشنهادهای شخصی‌سازی‌شده دریافت کنن.\n\nطراحی رابط کاربری با تمرکز بر سادگی، تعامل بصری و تجربه‌ای جذاب انجام شده و در عین حال نیازهای پوشش زنان ایرانی رو در نظر می‌گیره."
+            },
+            "features": {
+                "en": [
+                    "• Digital Wardrobe – Organize and manage clothing items in one place.",
+                    "• Outfit Inspiration – Explore different clothing combinations.",
+                    "• AI Style Assistant – Interact with Jessie for personalized styling inspiration.",
+                    "• Personalized Experience – Discover styling ideas aligned with individual preferences.",
+                    "• Modest Fashion Support – Designed with Iranian fashion styles, manteau, and hijab in mind.",
+                    "• Responsive Interface – Accessible experience across different screen sizes."
+                ],
+                "fa": [
+                    "• کمد لباس دیجیتال – مدیریت و دسته‌بندی لباس‌ها در یک فضای یکپارچه.",
+                    "• پیشنهاد استایل – کشف ترکیب‌های مختلف لباس برای موقعیت‌های متفاوت.",
+                    "• دستیار هوشمند استایل – تعامل با Jessie برای دریافت ایده‌های استایلینگ.",
+                    "• تجربه‌ی شخصی‌سازی‌شده – پیشنهاد ایده‌های متناسب با سلیقه‌ی کاربر.",
+                    "• پشتیبانی از استایل پوشیده – توجه به سبک پوشش زنان ایرانی، مانتو و حجاب.",
+                    "• طراحی واکنش‌گرا – تجربه‌ی مناسب در اندازه‌های مختلف صفحه‌نمایش."
+                ]
+            },
+            "demoUrl": "https://charmingo.vercel.app/",
+            "githubUrl": "",
+            "authors": ["elaheh-ghelichi"]
+        }
+    ]
+}

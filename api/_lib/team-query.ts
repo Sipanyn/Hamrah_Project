@@ -7,6 +7,7 @@
       avatar { url }
       bio
       skills
+      available
       sortOrder
       experiences(orderBy: sortOrder_ASC) {
         id

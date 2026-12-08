@@ -1,0 +1,569 @@
+{
+    "posts": [{
+            "slug": "i18n",
+            "author": {
+                "slug": "elaheh-ghelichi",
+                "name": { "en": "Elaheh Ghelichi", "fa": "الهه قلیچی" },
+                "role": { "en": "Froented Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
+                "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejd5e36f0i06pf5x7w2pe5"
+            },
+            "publishedAt": "2026-12-07T23:00:00+00:00",
+            "tag": "decision",
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxeccyb85fxy06pfzb6pgdm3",
+            "title": {
+                "en": "Why Did We Use i18n to Support Persian and English in NOVA?",
+                "fa": "چرا در NOVA از i18n برای پشتیبانی از فارسی و انگلیسی استفاده کردیم؟"
+            },
+            "seoTitle": {
+                "en": "Why We Used i18n for Multilingual Support in NOVA",
+                "fa": "Why We Used i18n for Multilingual Support in NOVA"
+            },
+            "excerpt": {
+                "en": "Supporting multiple languages may seem like a simple matter of displaying different text. However, in frontend development, internationalization involves much more than translation. Language can affect the interface structure, content presentation, layout direction, and overall user experience.",
+                "fa": "پشتیبانی از چند زبان در ظاهر ممکن است فقط به معنای نمایش متن‌های مختلف باشد؛ اما در توسعه یک وب‌سایت، این موضوع خیلی فراتر از ترجمه محتواست. زبان روی ساختار رابط کاربری، نحوه نمایش اطلاعات و حتی تجربه کاربر تأثیر می‌گذارد."
+            },
+            "metaDescription": {
+                "en": "Learn why NOVA uses an i18n approach for Persian and English, how it simplifies translation management, and why RTL and LTR support matters.",
+                "fa": "Learn why NOVA uses an i18n approach for Persian and English, how it simplifies translation management, and why RTL and LTR support matters."
+            },
+            "readingMinutes": 2,
+            "intro": {
+                "en": [
+                    "Supporting multiple languages may seem like a simple matter of displaying different text. However, in frontend development, internationalization involves much more than translation. Language can affect the interface structure, content presentation, layout direction, and overall user experience.",
+                    "For NOVA, we needed to support both Persian and English. This meant choosing an approach that would make multilingual support a structured part of the frontend architecture rather than a collection of language-specific conditions scattered throughout the codebase."
+                ],
+                "fa": [
+                    "پشتیبانی از چند زبان در ظاهر ممکن است فقط به معنای نمایش متن‌های مختلف باشد؛ اما در توسعه یک وب‌سایت، این موضوع خیلی فراتر از ترجمه محتواست. زبان روی ساختار رابط کاربری، نحوه نمایش اطلاعات و حتی تجربه کاربر تأثیر می‌گذارد.",
+                    "در پروژه NOVA، نیاز داشتیم وب‌سایت از فارسی و انگلیسی پشتیبانی کند. بنابراین از ابتدا باید راهکاری انتخاب می‌کردیم که مدیریت زبان‌ها را به بخشی منظم و قابل توسعه از معماری فرانت‌اند تبدیل کند."
+                ]
+            },
+            "sections": {
+                "en": [{
+                        "heading": "Why Isn't Manual Translation Enough?",
+                        "paragraphs": [
+                            "One straightforward approach is to place Persian and English text directly inside components and use conditional logic to display the appropriate version.",
+                            "While this might work for a small project, it becomes harder to maintain as the number of pages and interface elements grows. The same text may appear in multiple components, making updates repetitive and increasing the risk of inconsistencies.",
+                            "We wanted to avoid coupling content to individual components."
+                        ]
+                    },
+                    {
+                        "heading": "What Does i18n Bring to the Project?",
+                        "paragraphs": [
+                            "Internationalization, commonly abbreviated as i18n, is an approach to designing software so that it can support different languages and regional conventions.",
+                            "By using an internationalization approach, translations can be separated from component logic. Instead of managing language-specific text inside every component, the application retrieves the appropriate content based on the selected locale.",
+                            "This provides several advantages:",
+                            "Centralized translation managementLess duplicated text across componentsEasier content updates and maintenanceA more flexible foundation for adding languages in the future"
+                        ]
+                    },
+                    {
+                        "heading": "The RTL and LTR Challenge",
+                        "paragraphs": [
+                            "Supporting Persian and English also introduces layout considerations. Persian uses a right-to-left (RTL) writing direction, while English uses left-to-right (LTR).",
+                            "This affects more than text alignment. Navigation, spacing, icons, and the positioning of interface elements may also need to adapt to the selected language.",
+                            "Therefore, multilingual support needs to be considered at both the content and layout levels."
+                        ]
+                    },
+                    {
+                        "heading": "Conclusion",
+                        "paragraphs": [
+                            "For NOVA, adopting an i18n approach was not simply a way to translate the website. It was an architectural decision to make multilingual support easier to maintain and extend.",
+                            "By considering internationalization as part of frontend development from the beginning, we created a more flexible foundation for the website's future growth."
+                        ]
+                    }
+                ],
+                "fa": [{
+                        "heading": "چرا مدیریت دستی ترجمه‌ها کافی نیست؟",
+                        "paragraphs": [
+                            "یکی از راه‌های ساده، قرار دادن متن‌های فارسی و انگلیسی به‌صورت شرطی داخل کامپوننت‌هاست. اما با افزایش تعداد صفحات و متن‌ها، این روش می‌تواند کد را پیچیده و نگهداری آن را دشوار کند.",
+                            "برای مثال، اگر یک متن در چند بخش سایت استفاده شده باشد، تغییر آن ممکن است نیازمند ویرایش چندین کامپوننت باشد. همچنین اضافه کردن زبان جدید در چنین ساختاری به‌مرور زمان پرهزینه‌تر می‌شود."
+                        ]
+                    },
+                    {
+                        "heading": "i18n چه کمکی می‌کند؟",
+                        "paragraphs": [
+                            "Internationalization یا به‌اختصار i18n، رویکردی برای آماده‌سازی نرم‌افزار جهت پشتیبانی از زبان‌ها و منطقه‌های مختلف است.",
+                            "با استفاده از این رویکرد، می‌توان متن‌ها و ترجمه‌ها را از منطق کامپوننت‌ها جدا کرد. در نتیجه، کامپوننت‌ها به‌جای نگهداری مستقیم متن‌های مختلف، بر اساس زبان انتخاب‌شده محتوای مناسب را نمایش می‌دهند.",
+                            "این جداسازی چند مزیت مهم دارد:",
+                            "مدیریت متمرکزتر ترجمه‌هاکاهش تکرار متن در کامپوننت‌هاساده‌تر شدن نگهداری و به‌روزرسانی محتواآماده بودن ساختار پروژه برای اضافه شدن زبان‌های دیگر"
+                        ]
+                    },
+                    {
+                        "heading": "چالش فارسی و انگلیسی",
+                        "paragraphs": [
+                            "پشتیبانی از فارسی و انگلیسی فقط تغییر متن نیست. فارسی به چیدمان راست‌به‌چپ (RTL) و انگلیسی به چیدمان چپ‌به‌راست (LTR) نیاز دارد. بنابراین باید جهت صفحه، فاصله‌گذاری‌ها و رفتار اجزای رابط کاربری نیز متناسب با زبان انتخاب‌شده مدیریت شوند."
+                        ]
+                    },
+                    {
+                        "heading": "جمع‌بندی",
+                        "paragraphs": [
+                            "برای ما در NOVA، استفاده از i18n یک تصمیم صرفاً ظاهری نبود. هدف این بود که پشتیبانی از چند زبان از ابتدا در ساختار فرانت‌اند در نظر گرفته شود؛ تصمیمی که نگهداری کد را ساده‌تر می‌کند و مسیر توسعه آینده را انعطاف‌پذیرتر نگه می‌دارد."
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "slug": "our-brand-identity",
+            "author": {
+                "slug": "elaheh-ghelichi",
+                "name": { "en": "Elaheh Ghelichi", "fa": "الهه قلیچی" },
+                "role": { "en": "Froented Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
+                "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejd5e36f0i06pf5x7w2pe5"
+            },
+            "publishedAt": "2026-12-07T23:00:00+00:00",
+            "tag": "design",
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxec44cv5ell06pf3vkd9vwx",
+            "title": {
+                "en": "Why Did We Choose a Space-Themed Identity for NOVA?",
+                "fa": "چرا برای NOVA هویت فضایی انتخاب کردیم؟"
+            },
+            "seoTitle": {
+                "en": "Why We Chose a Space-Themed Identity for NOVA",
+                "fa": "Why We Chose a Space-Themed Identity for NOVA"
+            },
+            "excerpt": {
+                "en": "When building a website's identity, choosing colors, images, and graphic elements is only part of the process. The real challenge is making these elements work together to communicate a clear idea and create a consistent experience.",
+                "fa": "وقتی صحبت از طراحی هویت یک وب‌سایت می‌شود، انتخاب رنگ‌ها، تصاویر و المان‌های گرافیکی فقط بخشی از ماجراست. مسئله اصلی این است که این عناصر در کنار هم چه داستانی را روایت می‌کنند و چه احساسی در مخاطب به وجود می‌آورند."
+            },
+            "metaDescription": {
+                "en": "Discover why NOVA adopted a space-themed visual identity and how astronauts, exploration, and a shared universe shape its website experience.",
+                "fa": "Discover why NOVA adopted a space-themed visual identity and how astronauts, exploration, and a shared universe shape its website experience."
+            },
+            "readingMinutes": 2,
+            "intro": {
+                "en": [
+                    "For NOVA, we wanted an identity that would do more than make the website visually appealing. We wanted the visual language to reflect the brand's personality and the idea behind it. This led us to a universe inspired by space, planets, and astronauts."
+                ],
+                "fa": [
+                    "در پروژه NOVA، به‌دنبال هویتی بودیم که فقط ظاهر سایت را زیباتر نکند، بلکه شخصیت و مفهوم برند را هم منتقل کند. نتیجه این مسیر، انتخاب یک دنیای بصری با محوریت فضا، سیاره‌ها و فضانوردها بود."
+                ]
+            },
+            "sections": {
+                "en": [{
+                        "heading": "Why Space?",
+                        "paragraphs": [
+                            "NOVA's tagline,Four Minds. One Universe., became an important starting point for this direction. It represents four different minds coming together within one shared space. The concept of the universe gave us a way to translate this idea into a visual language: a place where different perspectives coexist and contribute to something bigger.",
+                            "Astronauts became one of the central characters in this visual world. They represent curiosity, exploration, experimentation, and the willingness to discover the unknown — qualities we wanted NOVA's identity to communicate."
+                        ]
+                    },
+                    {
+                        "heading": "Beyond the Hero Section",
+                        "paragraphs": [
+                            "Our goal was not simply to place a space-themed illustration in the hero section and consider the visual identity complete. The concept needed to extend across the entire website.",
+                            "From illustrations and graphic elements to smaller interface details, we aimed to create a consistent visual language that would make different sections feel like parts of the same universe.",
+                            "This meant treating the space theme as a design system rather than a collection of decorative assets. Each visual element needed to support the overall identity while remaining appropriate for the context in which it appeared."
+                        ]
+                    },
+                    {
+                        "heading": "The Main Challenge",
+                        "paragraphs": [
+                            "The main challenge was balancing a distinctive visual identity with usability. Too many space-related elements could make the interface feel crowded and distract users from the content.",
+                            "We therefore had to use these elements carefully, ensuring that they supported the user experience instead of competing with it.",
+                            "Ultimately, choosing a space-themed identity for NOVA was not just a graphic design decision. It was a way to turn the brand's concept into a visual experience that users could recognize throughout the website."
+                        ]
+                    }
+                ],
+                "fa": [{
+                        "heading": "چرا فضا؟",
+                        "paragraphs": [
+                            "شعار NOVA، یعنیFour Minds. One Universe.، نقطه شروع خوبی برای شکل‌گیری این هویت بود. این شعار به چهار ذهن متفاوت اشاره دارد که در یک مسیر و یک جهان مشترک کنار هم قرار گرفته‌اند. مفهوم فضا به ما امکان داد این ایده را به زبان بصری تبدیل کنیم؛ جهانی که در آن تفاوت‌ها در کنار هم معنا پیدا می‌کنند.",
+                            "فضانوردها هم به‌عنوان یکی از شخصیت‌های اصلی این جهان انتخاب شدند. آن‌ها نمادی از کنجکاوی، کشف، تجربه و حرکت به سمت ناشناخته‌ها هستند؛ ویژگی‌هایی که می‌خواستیم در شخصیت NOVA دیده شوند."
+                        ]
+                    },
+                    {
+                        "heading": "فراتر از یک Hero",
+                        "paragraphs": [
+                            "هدف ما این نبود که فقط یک تصویر فضایی در بخش ابتدایی سایت داشته باشیم. هویت انتخاب‌شده باید در تمام تجربه سایت حضور پیدا می‌کرد؛ از تصاویر و المان‌های گرافیکی گرفته تا جزئیات رابط کاربری و نحوه ارتباط بخش‌های مختلف با یکدیگر.",
+                            "به همین دلیل، هنگام طراحی بخش‌های مختلف، تلاش کردیم زبان بصری یکپارچه‌ای داشته باشیم؛ به‌طوری‌که هر قسمت از سایت بخشی از همان جهان مشترک NOVA به نظر برسد."
+                        ]
+                    },
+                    {
+                        "heading": "چالش اصلی",
+                        "paragraphs": [
+                            "چالش ما ایجاد تعادل میان هویت بصری خاص و کاربردپذیری سایت بود. استفاده بیش از حد از المان‌های فضایی می‌توانست باعث شلوغی رابط کاربری شود. بنابراین لازم بود این عناصر در خدمت محتوا و تجربه کاربر باشند، نه اینکه توجه او را از هدف اصلی هر صفحه منحرف کنند.",
+                            "در نهایت، هویت فضایی برای NOVA صرفاً یک انتخاب گرافیکی نبود؛ راهی بود برای تبدیل مفهوم برند به تجربه‌ای که کاربر بتواند آن را در بخش‌های مختلف سایت احساس کند."
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "slug": "how-to-make-pdf",
+            "author": {
+                "slug": "sipan-younan",
+                "name": { "en": "Sipan Younan", "fa": "سیپان یونان" },
+                "role": { "en": "Frontend Developer", "fa": "توسعه دهنده فرانت‌اند" },
+                "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejdve86f6g06pfj5b06g56"
+            },
+            "publishedAt": "2026-12-05T23:00:00+00:00",
+            "tag": "decision",
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxcvn1mtgaqf06o8kahxx86a",
+            "title": {
+                "en": "How to Get a Pixel-Perfect PDF from Your Web Page",
+                "fa": "چگونه از صفحه وب یک PDF دقیق بسازیم"
+            },
+            "seoTitle": {
+                "en": "How to Get a Pixel-Perfect PDF from Your Web Page",
+                "fa": "چگونه از صفحه وب یک PDF دقیق بسازیم"
+            },
+            "excerpt": {
+                "en": "A PDF made from a web page often looks nothing like the screen: fonts shift, backgrounds disappear, and layouts split across pages. Four approaches exist, and each trades accuracy against effort.",
+                "fa": "پی دی اف ساخته‌شده از یک صفحهٔ وب اغلب شبیه صفحهٔ نمایش نیست: فونت‌ها تغییر می‌کنند، پس‌زمینه‌ها ناپدید می‌شوند و چیدمان بین چند صفحه تقسیم می‌شود. چهار روش وجود دارد و هر کدام میان دقت و میزان زحمت مصالحه‌ای دارد."
+            },
+            "metaDescription": {
+                "en": "A PDF made from a web page often looks nothing like the screen: fonts shift, backgrounds disappear, and layouts split across pages. Four approaches exist, and each trades accuracy against effort.",
+                "fa": "پی دی اف ساخته‌شده از یک صفحهٔ وب اغلب شبیه صفحهٔ نمایش نیست: فونت‌ها تغییر می‌کنند، پس‌زمینه‌ها ناپدید می‌شوند و چیدمان بین چند صفحه تقسیم می‌شود. چهار روش وجود دارد و هر کدام میان دقت و میزان زحمت مصالحه‌ای دارد."
+            },
+            "readingMinutes": 3,
+            "intro": {
+                "en": [
+                    "A PDF made from a web page often looks nothing like the screen: fonts shift, backgrounds disappear, and layouts split across pages. Four approaches exist, and each trades accuracy against effort."
+                ],
+                "fa": [
+                    "پی دی اف ساخته‌شده از یک صفحهٔ وب اغلب شبیه صفحهٔ نمایش نیست: فونت‌ها تغییر می‌کنند، پس‌زمینه‌ها ناپدید می‌شوند و چیدمان بین چند صفحه تقسیم می‌شود. چهار روش وجود دارد و هر کدام میان دقت و میزان زحمت مصالحه‌ای دارد."
+                ]
+            },
+            "sections": {
+                "en": [{
+                        "heading": "1. Re-draw the DOM in JavaScript (html2canvas, html2pdf)",
+                        "paragraphs": [
+                            "These libraries read your page, paint a copy onto a canvas, and place it in a PDF. They are easy to install and need no backend. The catch is that they re-implement CSS rendering themselves, so modern features such as color-mix(), backdrop-filter, and complex pseudo-elements often break. They also default to A4 pages, which cuts your design into pieces."
+                        ]
+                    },
+                    {
+                        "heading": "2. Use the browser's print function",
+                        "paragraphs": [
+                            "Calling window.print() uses the real browser renderer, so the output is accurate and the text stays selectable. You can set a custom @page size to fit the content on one page. The drawback is the print dialog: the user must choose \"Save as PDF\" themselves, so it is not a one-click download."
+                        ]
+                    },
+                    {
+                        "heading": "3. Render in a real browser on a server",
+                        "paragraphs": [
+                            "This is the most reliable method. A small server function opens your page in headless Chrome using Puppeteer or Playwright and calls page.pdf(). You get exactly what Chrome shows, with vector text, working links, and a direct download. On Vercel this works with puppeteer-core and @sparticuz/chromium inside an API route.",
+                            "Three details matter:",
+                            "Pass your language and theme settings to the server, since headless Chrome starts with a fresh browser.Hide the buttons you don't want in the file, without removing their space.Set the page size to your content height so everything lands on one page."
+                        ]
+                    },
+                    {
+                        "heading": "4. Capture an image with a browser-based library",
+                        "paragraphs": [
+                            "Tools like html-to-image let the browser draw the page, and you then insert that image into a PDF. It is accurate and needs no server, but the text is not selectable and links won't work."
+                        ]
+                    },
+                    {
+                        "heading": "Which one should you choose?",
+                        "paragraphs": [
+                            "For a polished download where the PDF must match the screen, use a real browser on a server (option 3). For a quick feature, option 2 or 4 is enough.\nOption 3 costs a little setup, but it removes the guesswork, because the same engine that shows your page also creates the file. Whichever method you pick, test with your real content, check every language and theme, and keep a fallback message if generation fails."
+                        ]
+                    }
+                ],
+                "fa": [{
+                        "heading": "۱. بازسازی DOM با جاوااسکریپت (html2canvas و html2pdf)",
+                        "paragraphs": [
+                            "این کتابخانه‌ها صفحهٔ شما را می‌خوانند، یک کپی از آن را روی کانواس می‌کشند و در PDF قرار می‌دهند. نصبشان آسان است و به بک‌اند نیاز ندارند. مشکل این است که رندر CSS را خودشان از نو پیاده‌سازی می‌کنند؛ بنابراین قابلیت‌های جدیدی مثل color-mix()، backdrop-filter و شبه‌عنصرهای پیچیده اغلب خراب می‌شوند. همچنین به‌صورت پیش‌فرض از صفحهٔ A4 استفاده می‌کنند که طراحی شما را تکه‌تکه می‌کند."
+                        ]
+                    },
+                    {
+                        "heading": "۲. استفاده از قابلیت چاپ مرورگر",
+                        "paragraphs": [
+                            "فراخوانیwindow.print()از موتور رندر واقعی مرورگر استفاده می‌کند؛ پس خروجی دقیق است و متن قابل انتخاب می‌ماند. می‌توانید با تعیین اندازهٔ سفارشی @page کل محتوا را در یک صفحه جا بدهید. عیب آن پنجرهٔ چاپ است: کاربر باید خودش «Save as PDF» را انتخاب کند، بنابراین دانلود با یک کلیک نیست."
+                        ]
+                    },
+                    {
+                        "heading": "۳. رندر در مرورگر واقعی روی سرور",
+                        "paragraphs": [
+                            "این قابل‌اعتمادترین روش است. یک تابع سروری کوچک صفحهٔ شما را با Puppeteer یا Playwright در Chrome بدون رابط (headless) باز می‌کند و page.pdf() را صدا می‌زند. خروجی دقیقاً همان چیزی است که Chrome نشان می‌دهد: متن برداری، لینک‌های فعال و دانلود مستقیم. روی Vercel این کار با puppeteer-core و @sparticuz/chromium داخل یک API route انجام می‌شود.",
+                            "سه نکته اهمیت دارند:",
+                            "زبان و تم را به سرور بفرستید، چون Chrome بدون رابط با یک مرورگر تازه شروع می‌کند.دکمه‌هایی را که نمی‌خواهید در فایل باشند پنهان کنید، نه حذف، تا فضای آن‌ها حفظ شود.اندازهٔ صفحه را برابر ارتفاع محتوا قرار دهید تا همه‌چیز در یک صفحه بنشیند."
+                        ]
+                    },
+                    {
+                        "heading": "۴. گرفتن تصویر با کتابخانه‌ای مبتنی بر مرورگر",
+                        "paragraphs": [
+                            "ابزارهایی مانندhtml-to-imageاجازه می‌دهند خود مرورگر صفحه را بکشد و سپس آن تصویر را در PDF قرار می‌دهید. دقیق است و به سرور نیاز ندارد، اما متن قابل انتخاب نیست و لینک‌ها کار نمی‌کنند."
+                        ]
+                    },
+                    {
+                        "heading": "کدام روش را انتخاب کنیم؟",
+                        "paragraphs": [
+                            "برای دانلودی حرفه‌ای که PDF باید با صفحهٔ نمایش یکسان باشد، از مرورگر واقعی روی سرور (روش ۳) استفاده کنید. برای یک قابلیت سریع، روش ۲ یا ۴ کافی است.",
+                            "روش ۳ کمی راه‌اندازی می‌خواهد، اما حدس و گمان را حذف می‌کند، چون همان موتوری که صفحه را نشان می‌دهد فایل را هم می‌سازد. هر روشی که انتخاب کنید، با محتوای واقعی آزمایش کنید، همهٔ زبان‌ها و تم‌ها را بررسی کنید و برای زمان شکست ساخت PDF یک پیام جایگزین نگه دارید."
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "slug": "why-hygraph",
+            "author": {
+                "slug": "elaheh-ghelichi",
+                "name": { "en": "Elaheh Ghelichi", "fa": "الهه قلیچی" },
+                "role": { "en": "Froented Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
+                "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejd5e36f0i06pf5x7w2pe5"
+            },
+            "publishedAt": "2026-12-04T23:00:00+00:00",
+            "tag": "decision",
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxditji51jwl06pfzcvdoprb",
+            "title": {
+                "en": "Why We Chose Hygraph for NOVA",
+                "fa": "چرا در پروژه NOVA از Hygraph استفاده کردیم؟"
+            },
+            "seoTitle": {
+                "en": "Why We Chose Hygraph for NOVA | Headless CMS",
+                "fa": "چرا Hygraph را برای پروژه NOVA انتخاب کردیم؟ | Headless CMS"
+            },
+            "excerpt": {
+                "en": "From Content Management Challenges to a Headless CMS Architecture",
+                "fa": "از چالش‌های مدیریت محتوا تا معماری Headless CMS"
+            },
+            "metaDescription": {
+                "en": "Discover why NOVA chose Hygraph as its Headless CMS, how GraphQL and content modeling work, and how localization simplifies content management.",
+                "fa": "در این مقاله بررسی می‌کنیم چرا در پروژه NOVA از Hygraph استفاده کردیم، معماری Headless CMS چیست و چگونه GraphQL، مدل‌سازی محتوا و چندزبانه‌سازی به مدیریت بهتر محتوا کمک می‌کنند."
+            },
+            "readingMinutes": 7,
+            "intro": { "en": [], "fa": [] },
+            "sections": {
+                "en": [{
+                        "heading": "Introduction",
+                        "paragraphs": [
+                            "One of the important technical decisions in developing NOVA was choosing how to manage the website's content.",
+                            "As the number of pages and content elements grows, storing everything directly inside frontend components can make data management and maintenance more complicated. Building a custom CMS, on the other hand, would require additional time and resources to develop and maintain a separate infrastructure.",
+                            "To address this, we decided to adopt a Headless CMS architecture and chose Hygraph as NOVA's content management platform.",
+                            "This article explores the technical reasons behind that decision."
+                        ]
+                    },
+                    {
+                        "heading": "1. Why a Headless CMS?",
+                        "paragraphs": [
+                            "A Headless CMS separates content management from the website's presentation layer.",
+                            "The CMS is responsible for storing and organizing content, while the frontend retrieves the required data through an API and renders it.",
+                            "This architecture offers several advantages:",
+                            "Independence between content structure and frontend componentsReusability of content across different parts of the applicationGreater flexibility in frontend developmentIndependent maintenance of the content and presentation layers",
+                            "As a result, changes to the website's design do not necessarily require changes to its content structure."
+                        ]
+                    },
+                    {
+                        "heading": "2. Why Hygraph?",
+                        "paragraphs": [
+                            "Hygraph provides several technical capabilities that make it a suitable choice for NOVA.",
+                            "GraphQL API",
+                            "Hygraph uses GraphQL to deliver content. Developers can request exactly the fields they need through queries. The API is also generated based on the content models defined in the platform.",
+                            "Content Modeling",
+                            "Content Modeling allows us to define structured models for different content types, such as Articles and Pages. Each model has its own fields and relationships, creating a consistent and extensible data structure.",
+                            "Localization",
+                            "NOVA needs to support both English and Persian. Hygraph's Localization feature allows us to manage different language values for fields such as Title, Excerpt, and Body within the same content structure.",
+                            "Rich Text Editor",
+                            "Articles often contain headings, paragraphs, links, and lists. Hygraph's Rich Text Editor allows us to manage these elements while keeping their visual presentation under the control of the frontend.",
+                            "Publishing & Versioning",
+                            "Features such as Draft, Published, and Versioning provide content lifecycle management without requiring us to build these capabilities from scratch."
+                        ]
+                    },
+                    {
+                        "heading": "3. How We Use Hygraph in NOVA",
+                        "paragraphs": [
+                            "A practical example of this architecture is our Article content model.",
+                            "It currently includes three main fields:",
+                            "Title:The article titleExcerpt:A short article summaryBody:The main content managed through the Rich Text Editor",
+                            "All three fields are configured for localization, allowing us to manage English and Persian versions of an article within a single entry.",
+                            "Hygraph also provides information such as entry IDs, creation and update timestamps, and publication status.",
+                            "This structure demonstrates how Content Modeling and Localization are applied in NOVA."
+                        ]
+                    },
+                    {
+                        "heading": "4. Why Not Build a Custom CMS?",
+                        "paragraphs": [
+                            "Building a custom CMS is technically possible, but it requires designing a database, developing APIs, building an administration interface, and implementing features such as Localization, Rich Text, and Versioning.",
+                            "For NOVA, these infrastructure components are not the core value of the product. Using an established platform like Hygraph allows us to avoid rebuilding common content management capabilities and focus development resources on the project's core features.",
+                            "However, adopting Hygraph still requires developers to handle API integration, data fetching, caching, and error handling."
+                        ]
+                    },
+                    {
+                        "heading": "Conclusion",
+                        "paragraphs": [
+                            "Choosing Hygraph for NOVA was an architectural decision rather than simply choosing a tool for editing website content.",
+                            "GraphQL, Content Modeling, Localization, and Rich Text provide the foundation for an independent and structured content architecture.",
+                            "Instead of building and maintaining a custom CMS, we chose to use Hygraph's existing infrastructure so that our development efforts could remain focused on building and improving NOVA's core features."
+                        ]
+                    }
+                ],
+                "fa": [{
+                        "heading": "مقدمه",
+                        "paragraphs": [
+                            "یکی از تصمیمات مهم در توسعه NOVA، انتخاب یک سیستم مناسب برای مدیریت محتوای وب‌سایت بود.",
+                            "با افزایش صفحات و محتوای سایت، نگهداری اطلاعات درون کامپوننت‌های Frontend می‌توانست مدیریت داده‌ها و توسعه پروژه را پیچیده‌تر کند. از طرف دیگر، توسعه یک CMS اختصاصی به معنای صرف زمان برای پیاده‌سازی و نگهداری زیرساختی جداگانه بود.",
+                            "به همین دلیل تصمیم گرفتیم از معماری Headless CMS استفاده کنیم و Hygraph را به‌عنوان راهکار مدیریت محتوای NOVA انتخاب کردیم.",
+                            "در این مقاله دلایل فنی این انتخاب و مزایای آن را بررسی می‌کنیم."
+                        ]
+                    },
+                    {
+                        "heading": "۱. چرا Headless CMS؟",
+                        "paragraphs": [
+                            "Headless CMS مدیریت محتوا را از لایه نمایش وب‌سایت جدا می‌کند.",
+                            "در این معماری، CMS مسئول ذخیره‌سازی و سازمان‌دهی محتواست و Frontend از طریق API اطلاعات موردنیاز را دریافت و نمایش می‌دهد.",
+                            "این جداسازی چند مزیت مهم دارد:",
+                            "استقلال ساختار محتوا از کامپوننت‌های Frontendامکان استفاده مجدد از داده‌ها در بخش‌های مختلفانعطاف‌پذیری بیشتر در توسعه رابط کاربرینگهداری مستقل لایه محتوا و لایه نمایش",
+                            "در نتیجه، تغییر در طراحی وب‌سایت لزوماً به تغییر ساختار محتوایی نیاز ندارد."
+                        ]
+                    },
+                    {
+                        "heading": "۲. چرا Hygraph؟",
+                        "paragraphs": [
+                            "Hygraph چند قابلیت فنی دارد که آن را به گزینه مناسبی برای معماری محتوایی NOVA تبدیل می‌کند.",
+                            "GraphQL API",
+                            "Hygraph از GraphQL برای ارائه محتوا استفاده می‌کند. این امکان را داریم که در هر Query دقیقاً فیلدهای موردنیاز را درخواست کنیم. همچنین API بر اساس مدل‌های محتوایی تعریف‌شده در سیستم در اختیار ما قرار می‌گیرد.",
+                            "Content Modeling",
+                            "با Content Modeling می‌توانیم ساختار مشخصی برای انواع محتوا مانند Article و Page تعریف کنیم. هر مدل فیلدها و روابط مشخصی دارد که باعث ایجاد یک ساختار داده منظم و قابل توسعه می‌شود.",
+                            "Localization",
+                            "یکی از نیازهای NOVA پشتیبانی از زبان فارسی و انگلیسی است. با قابلیت Localization می‌توانیم فیلدهایی مانند Title، Excerpt و Body را برای زبان‌های مختلف مدیریت کنیم، بدون اینکه برای هر زبان ساختار محتوایی جداگانه‌ای ایجاد کنیم.",
+                            "Rich Text Editor",
+                            "محتوای مقالات معمولاً شامل Heading، Paragraph، Link و List است. Rich Text Editor در Hygraph امکان مدیریت این عناصر را فراهم می‌کند، درحالی‌که نحوه نمایش آن‌ها همچنان توسط Frontend کنترل می‌شود.",
+                            "Publishing & Versioning",
+                            "قابلیت‌هایی مانند Draft، Published و Versioning امکان مدیریت وضعیت انتشار و نسخه‌های مختلف محتوا را فراهم می‌کنند؛ بدون اینکه نیاز باشد این زیرساخت را از ابتدا توسعه دهیم."
+                        ]
+                    },
+                    {
+                        "heading": "۳. استفاده از Hygraph در NOVA",
+                        "paragraphs": [
+                            "برای درک بهتر این انتخاب، می‌توانیم به مدل Article در پروژه نگاه کنیم.",
+                            "این مدل در حال حاضر شامل سه فیلد اصلی است:",
+                            "Title:عنوان مقالهExcerpt:خلاصه مقالهBody:محتوای اصلی با Rich Text Editor",
+                            "هر سه فیلد به‌صورت Localized تعریف شده‌اند و نسخه‌های فارسی و انگلیسی مقاله در یک Entry مدیریت می‌شوند.",
+                            "همچنین اطلاعاتی مانند شناسه محتوا، زمان ایجاد، آخرین به‌روزرسانی و وضعیت انتشار از طریق پنل Hygraph قابل مشاهده و مدیریت هستند.",
+                            "این ساختار نمونه‌ای از کاربرد Content Modeling و Localization در پروژه واقعی ماست."
+                        ]
+                    },
+                    {
+                        "heading": "۴. چرا CMS اختصاصی نساختیم؟",
+                        "paragraphs": [
+                            "از نظر فنی، امکان ساخت یک CMS اختصاصی وجود دارد؛ اما این کار مستلزم طراحی Database، توسعه API، ساخت پنل مدیریت و پیاده‌سازی قابلیت‌هایی مانند Localization، Rich Text و Versioning است.",
+                            "در NOVA، این زیرساخت‌ها به‌تنهایی ارزش اصلی محصول محسوب نمی‌شوند. بنابراین استفاده از یک پلتفرم تخصصی مانند Hygraph به ما اجازه می‌دهد به‌جای صرف زمان برای توسعه مجدد قابلیت‌های عمومی، روی منطق و ویژگی‌های اختصاصی پروژه تمرکز کنیم.",
+                            "البته استفاده از Hygraph مسئولیت‌های فنی دیگری مانند مدیریت API، Data Fetching، Caching و Error Handling را نیز به همراه دارد."
+                        ]
+                    },
+                    {
+                        "heading": "جمع‌بندی",
+                        "paragraphs": [
+                            "انتخاب Hygraph برای NOVA یک تصمیم معماری بود، نه صرفاً انتخاب ابزاری برای مدیریت متن.",
+                            "GraphQL، Content Modeling، Localization و Rich Text امکاناتی هستند که به ما کمک می‌کنند یک ساختار محتوایی مستقل و منظم داشته باشیم.",
+                            "در نهایت، به‌جای توسعه و نگهداری یک CMS اختصاصی، از زیرساخت آماده Hygraph استفاده کردیم تا تمرکز تیم توسعه روی ساخت و بهبود قابلیت‌های اصلی NOVA باقی بماند."
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "slug": "CI",
+            "author": {
+                "slug": "zahra-golabi",
+                "name": { "en": "Zahra Golabi", "fa": "زهرا گلابی" },
+                "role": { "en": "Frontend Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
+                "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejejwb6fbe06pflkq3dxnk"
+            },
+            "publishedAt": "2026-11-26T23:00:00+00:00",
+            "tag": "teamwork",
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxdi7rel1h2206pmur18nq17",
+            "title": {
+                "en": "The CI Pipeline: A Safety Net That Works by Itself",
+                "fa": "خط لوله CI؛ تور ایمنی که خودش کار می‌کند"
+            },
+            "seoTitle": {
+                "en": "The CI Pipeline: A Safety Net That Works by Itself",
+                "fa": "خط لوله CI؛ تور ایمنی که خودش کار می‌کند"
+            },
+            "excerpt": {
+                "en": "No code gets merged without passing four automated stages — not even my own.",
+                "fa": "هیچ کدی بدون گذر از چهار مرحله خودکار ادغام نمی‌شود؛ حتی کد خودم."
+            },
+            "metaDescription": {
+                "en": "No code gets merged without passing four automated stages — not even my own.",
+                "fa": "هیچ کدی بدون گذر از چهار مرحله خودکار ادغام نمی‌شود؛ حتی کد خودم."
+            },
+            "readingMinutes": null,
+            "intro": {
+                "en": [
+                    "My third assignment wasn't a page or a component. It was infrastructure that every team member's changes had to pass through: the Continuous Integration pipeline.\nIn this post, I'll explain which tools I used, why I selected these particular steps, and what made us take CI seriously from day one.\nWhat I Used\nI created a GitHub Actions workflow in a file calledci.yml. It runs on every push and every Pull Request targeting themainbranch.\nThe workflow includes these steps:Checkout:Checks out the repository.Setup Node:Sets up Node.js 22 with npm caching.Install:Installs dependencies usingnpm ciwith the--ignore-scriptsflag.Security Audit:Runsnpm audit --audit-level=high.Lint:Checks the code quality.Build:Builds the final production version of the project.\nTwo additional tools support this workflow:CodeQL:Scans the TypeScript code for vulnerabilities once a week, on Mondays.Dependabot:Suggests monthly updates for npm dependencies and GitHub Actions, while ignoring major version updates to avoid unexpected breaking changes.\nWhy These Particular Steps?\nEach step has a specific purpose.npm ci:Installs dependencies from the lockfile, ensuring consistent results across different runs. Unlikenpm install, it does not independently resolve dependency versions.--ignore-scripts:Prevents third-party package installation scripts from running, helping strengthen the software supply chain.npm audit --audit-level=high:Identifies known security vulnerabilities before code is merged.Lint and Build:If the code contains a type error or fails to build, the Pull Request checks fail and the changes cannot pass the required checks. Nobody needs to remind the team in the chat.\nThe Reasons and the Result\nThe main reason we took CI seriously from day one was our team size. Four people working on different parts of the project simultaneously need an automated safety net.\nOver two weeks, more than forty Pull Requests passed through this pipeline, and themainbranch remained buildable throughout the process.\nHowever, CI cannot catch everything. The 404 error after reloading a page only appeared in the production environment, a story my teammate also explains in their own post.\nBut the lesson is clear: automated discipline is better than verbal agreements."
+                ],
+                "fa": [
+                    "سومین بخش کار من هیچ صفحه یا کامپوننتی نبود؛ زیرساختی بود که تغییرهای بقیه اعضا هم باید از آن عبور می‌کردند: خط لوله یکپارچه‌سازی مداوم. در این نوشته می‌گویم چه ابزارهایی به کار بردم، چرا دقیقاً این مراحل را انتخاب کردم و چه دلایلی باعث شد از روز اول CI را جدی بگیریم.\nاز چی استفاده کردم؟\nدر فایل ci.yml یک گردش کار با GitHub Actions نوشتم که با هر push و هر Pull Request به شاخه main اجرا می‌شود.\nمراحل آن عبارت‌اند از:Checkout:دریافت مخزنSetup Node:راه‌اندازی Node 22 همراه با cache مخصوص npmInstall:نصب وابستگی‌ها با npm ci و پرچم ignore-scriptsSecurity Audit:بررسی امنیتی با npm audit در سطح highLint:بررسی کیفیت کدBuild:ساخت نسخه نهایی پروژه\nکنارش دو ابزار کمکی هم هست:CodeQL:کد TypeScript را برای آسیب‌پذیری اسکن می‌کند؛ هفته‌ای یک بار، دوشنبه‌ها.Dependabot:پیشنهاد به‌روزرسانی وابستگی‌های npm و GitHub Actions را به‌صورت ماهانه می‌دهد؛ به‌جز به‌روزرسانی‌های major که فعلاً نادیده گرفته می‌شوند تا چیزی یک‌شبه نشکند.\nچرا دقیقاً این مراحل؟\nهر مرحله دلیل مشخصی دارد.npm ci:از lockfile نصب می‌کند و نتیجه هر بار یکسان است؛ برخلاف npm install که ممکن است هر بار نسخه متفاوتی بگیرد.ignore-scripts:اسکریپت‌های نصب بسته‌های شخص ثالث را اجرا نمی‌کند تا زنجیره تأمین مقاوم‌تر شود.npm audit --audit-level=high:آسیب‌پذیری‌های شناخته‌شده را قبل از ادغام نشان می‌دهد.Lint و Build:اگر کدی خطای تایپ داشته باشد یا build نشود، وضعیت Pull Request قرمز می‌شود و ادغام نمی‌شود؛ بدون اینکه کسی مجبور باشد در چت تیم یادآوری کند.\nدلیل‌ها و نتیجه\nدلیل اصلی جدی گرفتن CI از روز اول، اندازه تیم بود: چهار نفر که هم‌زمان روی بخش‌های مختلف کار می‌کنند، به یک تور ایمنی خودکار نیاز دارند.\nدر دو هفته، بیش از چهل PR از همین خط لوله عبور کردند و شاخه main در هر لحظه قابل build ماند.\nالبته CI همه‌چیز را نمی‌گیرد؛ باگ 404 بعد از Reload فقط در محیط عملیاتی ظاهر شد که داستانش را هم‌تیمی‌ام در نوشته خودش تعریف کرده است.\nولی درس روشن است: انضباط خودکار بهتر از توافق شفاهی است."
+                ]
+            },
+            "sections": { "en": [], "fa": [] }
+        },
+        {
+            "slug": "building-with-small-pieces",
+            "author": {
+                "slug": "zahra-golabi",
+                "name": { "en": "Zahra Golabi", "fa": "زهرا گلابی" },
+                "role": { "en": "Frontend Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
+                "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejejwb6fbe06pflkq3dxnk"
+            },
+            "publishedAt": "2026-11-25T23:00:00+00:00",
+            "tag": "design",
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxdhtw6k1fam06pfqj2qxtq5",
+            "title": {
+                "en": "The Project Details Page: Building with Small Pieces",
+                "fa": "صفحه جزئیات پروژه؛ ساختن با تکه‌های کوچک"
+            },
+            "seoTitle": {
+                "en": "The Project Details Page: Building with Small Pieces",
+                "fa": "صفحه جزئیات پروژه؛ ساختن با تکه‌های کوچک"
+            },
+            "excerpt": {
+                "en": "One page, five small components, and one data file — a structure that works with any project.",
+                "fa": "یک صفحه، پنج تکه کوچک، یک فایل داده؛ همین صفحه با هر پروژه‌ای کار می‌کند."
+            },
+            "metaDescription": {
+                "en": "One page, five small components, and one data file — a structure that works with any project.",
+                "fa": "یک صفحه، پنج تکه کوچک، یک فایل داده؛ همین صفحه با هر پروژه‌ای کار می‌کند."
+            },
+            "readingMinutes": 2,
+            "intro": {
+                "en": [
+                    "When a user clicks on a project, they arrive at its details page: the place where they can understand what problem the project addressed, what solution we provided, and who worked on building it.\nI built this page as a collection of small components. In this post, I'll explain what I used, why I chose this structure, and the reasons behind that decision.\nWhat I Used\nThe page consists of five small components:ProjectHero:Handles the page header and project artwork.InfoSection:Two instances of this component display the challenge and solution sections.FeatureList:Displays the list of project features.ContributorList:Shows the team members and links each one to their resume page using their slug.ProjectLinks:Provides links to the project repository and live version.\nNone of these components reads data directly. All data is passed into the components from a single data file, and even the section titles support both languages.\nWhy Composition Instead of One Large File?\nI could have written the entire page in one file and hard-coded the data. That would have worked for four projects, but every new project would have made the file more complicated and increased code duplication.\nBuilding the page from smaller components has three main advantages:Readability:Each component has one clear responsibility.Reusability:InfoSection is used twice on the same page.Data-driven structure:Adding a new project simply means adding another object to the data file.\nThe Reasons and the Result\nBecause all text is localized, the Persian and English versions can be rendered without additional code.\nContributorList also connects the project details page to the team members' pages, allowing users to move from a project to the people behind it.\nThe result is a consistent page that follows the website's glass design system and works with any project — today or two months from now — without requiring changes to the component code.07:53"
+                ],
+                "fa": [
+                    "وقتی کاربر روی هر پروژه کلیک می‌کند، به صفحه جزئیات می‌رسد؛ جایی که باید بفهمد آن پروژه چه مسئله‌ای داشت، چه راه‌حلی دادیم و چه کسانی آن را ساختند. این صفحه را به‌صورت مجموعه‌ای از تکه‌های کوچک ساختم و در این نوشته می‌گویم از چه چیزی استفاده کردم، چرا این‌طور ساختم و چه دلایلی این ساختار را توجیه می‌کنند.\nاز چی استفاده کردم؟\nصفحه از پنج تکه کوچک ساخته شده است:ProjectHero:برای سرصفحه و تصویر پروژهInfoSection:دو نمونه از این کامپوننت برای بخش‌های «چالش» و «راه‌حل»FeatureList:برای فهرست امکاناتContributorList:برای نمایش اعضای تیم که با اسلاگ هر عضو به صفحه رزومه او لینک می‌شودProjectLinks:برای لینک مخزن و نسخه زنده پروژه\nهیچ‌کدام از این تکه‌ها داده را مستقیم نمی‌خوانند؛ همه داده‌ها از یک فایل داده به کامپوننت‌ها تزریق می‌شوند و حتی عنوان بخش‌ها هم دو زبانه است.\nچرا ترکیب به جای یک فایل بزرگ؟\nمی‌توانستم کل صفحه را در یک فایل بنویسم و داده‌ها را داخلش hard-code کنم؛ برای چهار پروژه جواب می‌داد، ولی با هر پروژه جدید آن فایل شلوغ‌تر و کپی‌کاری بیشتر می‌شد.\nترکیب از تکه‌های کوچک سه دلیل دارد:خوانایی:چون هر کامپوننت یک کار مشخص انجام می‌دهد.استفاده مجدد:چون InfoSection در دو جای همین صفحه رندر می‌شود.داده‌محوری:افزودن پروژه جدید فقط یعنی افزودن یک شیء به داده.\nدلیل‌ها و نتیجه\nچون متن‌ها Localized هستند، نسخه فارسی و انگلیسی بدون هیچ کد اضافه‌ای تولید می‌شوند.\nContributorList هم صفحه جزئیات را به صفحات اعضا وصل می‌کند تا کاربر از پروژه به آدم‌های پشت آن برسد.\nنتیجه، یک صفحه یکدست است که از سیستم گلاس سایت پیروی می‌کند و برای هر پروژه‌ای، امروز یا دو ماه بعد، بدون تغییر کد کار می‌کند."
+                ]
+            },
+            "sections": { "en": [], "fa": [] }
+        },
+        {
+            "slug": "slider",
+            "author": {
+                "slug": "zahra-golabi",
+                "name": { "en": "Zahra Golabi", "fa": "زهرا گلابی" },
+                "role": { "en": "Frontend Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
+                "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejejwb6fbe06pflkq3dxnk"
+            },
+            "publishedAt": "2026-11-24T23:00:00+00:00",
+            "tag": "decision",
+            "cover": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxdh6dk51c2m06pm53ws56qe",
+            "title": {
+                "en": "The Projects Slider: Swiper, No Magic",
+                "fa": "سلایدر پروژه‌ها با Swiper، بدون جادو"
+            },
+            "seoTitle": {
+                "en": "The Projects Slider: Swiper, No Magic",
+                "fa": "سلایدر پروژه‌ها با Swiper، بدون جادو"
+            },
+            "excerpt": {
+                "en": "What I used, why I chose it, and the reasoning behind each decision.",
+                "fa": "از چه چیزی استفاده کردم، چرا انتخابش کردم و دلیل هر تنظیم چه بود."
+            },
+            "metaDescription": {
+                "en": "What I used, why I chose it, and the reasoning behind each decision.",
+                "fa": "از چه چیزی استفاده کردم، چرا انتخابش کردم و دلیل هر تنظیم چه بود."
+            },
+            "readingMinutes": 4,
+            "intro": {
+                "en": [
+                    "The first piece assigned to me during our team project was the projects slider on the home page: the first thing visitors see and the first place where the product's identity is shaped. In this post, I'll share my experience building it: which tool I used, why I chose it, and the reasoning behind that decision.\nThe short version: I used the Swiper library, kept the component logic separate from its configuration, and built the navigation arrow buttons myself so they would also behave correctly in the Persian version.\nWhat I Used\nThe slider is built around the Swiper library, with its configuration stored in a separate file and typed using SwiperOptions from the library itself.\nThe settings include auto-width slides, centered positioning, a 600-millisecond transition speed, grabCursor for a natural mouse-drag experience, autoplay every four seconds that pauses when the mouse enters the slider, clickable pagination, and several responsive breakpoints. On smaller screens, one complete slide is visible, while desktop layouts provide more spacing between cards.\nAround the library, I also created my own components: navigation arrow buttons and an arrow icon, each as independent components styled with CSS Modules. I also enabled loop mode for cases where there is more than one project.\nWhy Swiper Instead of a Custom Slider?\nThe main reason was risk. A good slider requires smooth touch support, keyboard navigation, correct RTL behavior, and handling details such as inertia and touch thresholds. Building all of these correctly within two weeks, alongside the rest of the project, was not realistic.\nThe second reason was focus. Every hour not spent rebuilding basic functionality is an hour available for working on the actual content and project details. Swiper is lightweight, and only the modules we actually use are included in the bundle.\nThe Reasons and the Result\nSeparating the configuration from the component logic means settings can be changed without modifying the component itself. This makes the decision easier to justify during code reviews and allows any team member to adjust the speed or number of slides later.\nThe arrows automatically change direction based on the page's RTL setting, making navigation feel natural in the Persian version as well.\nThe result is a responsive slider that works correctly on mobile and desktop, in both languages."
+                ],
+                "fa": [
+                    "اولین بخشی که در تقسیم کار به من رسید، اسلایدر نمایش پروژه‌ها در صفحه اصلی بود؛ اولین چیزی که بازدیدکننده می‌بیند و اولین جایی که باید حس محصول ساخته شود. در این نوشته تجربه ساختنش را می‌گویم: از چه ابزاری استفاده کردم، چرا آن را انتخاب کردم و چه دلایلی این تصمیم را پشتیبانی می‌کنند.\nخلاصه ماجرا: از کتابخانه Swiper استفاده کردم، منطق کامپوننت را از تنظیمات جدا نگه داشتم و دکمه‌های جهت‌دار را خودم ساختم تا در نسخه فارسی هم درست رفتار کنند.\nاز چی استفاده کردم؟\nهسته اسلایدر کتابخانه Swiper است و تنظیمات آن در یک فایل جدا با تایپ SwiperOptions از خود کتابخانه ذخیره شده است: اسلایدها در حالت auto-width و وسط‌چین، سرعت انتقال ۶۰۰ میلی‌ثانیه، grabCursor برای حس گرفتن با ماوس، autoplay هر چهار ثانیه که با بردن ماوس روی اسلایدر متوقف می‌شود، صفحه‌بندی قابل کلیک و چند breakpoint واکنش‌گرا که در صفحه کوچک یک اسلاید کامل و در دسکتاپ فاصله بیشتری بین کارت‌ها ایجاد می‌کنند.\nدور هسته کتابخانه هم کامپوننت‌های خودم را نوشتم: دکمه‌های جهت‌دار و آیکن فلش به‌صورت کامپوننت‌های مستقل با استایل CSS Modules، به‌علاوه حالت loop برای وقتی که تعداد پروژه‌ها بیشتر از یکی است.\nچرا Swiper و نه اسلایدر دست‌ساز؟\nدلیل اصلی، ریسک بود. اسلایدر خوب یعنی پشتیبانی لمسی روان، ناوبری کیبورد، رفتار درست RTL و مدیریت جزئیاتی مثل اینرسی و آستانه لمسی؛ چیزهایی که نوشتن درستشان در دو هفته و کنار بقیه پروژه واقع‌بینانه نیست.\nدلیل دوم تمرکز بود: هر ساعتی که صرف چرخاندن چرخ‌های پایه نشود، به محتوا و جزئیات خود پروژه‌ها می‌رسد. Swiper سبک است و فقط ماژول‌هایی که واقعاً استفاده می‌کنیم به باندل اضافه می‌شوند.\nدلیل‌ها و نتیجه\nتفکیک config از منطق یعنی تغییر تنظیمات بدون دست زدن به کامپوننت؛ این تصمیم در بازبینی کد قابل دفاع است و بعد هر عضو تیم می‌تواند سرعت یا تعداد اسلایدها را خودش تغییر دهد.\nفلش‌ها جهت خود را بر اساس rtl صفحه عوض می‌کنند تا حرکت در نسخه فارسی هم طبیعی باشد.\nنتیجه، اسلایدری واکنش‌گرا است که در موبایل و دسکتاپ و در هر دو زبان درست رفتار می‌کند."
+                ]
+            },
+            "sections": { "en": [], "fa": [] }
+        }
+    ]
+}

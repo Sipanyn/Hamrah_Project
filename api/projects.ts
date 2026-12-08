@@ -1,17 +1,15 @@
 import type { Project } from "../src/data/project-types";
 import { fetchLocale } from "./_lib/fetch-locale";
+import { getHygraphConfig } from "./_lib/hygraph-config";
+import { loadSnapshot } from "./_lib/snapshot";
 import { normalizeProject, type GraphQLResponse, type HygraphProject } from "./_lib/projects-normalize";
 
-const fallbackEndpoint = "https://ap-south-1.cdn.hygraph.com/content/cmwrwkw8l1m4z06wdyzhoz7uj/master";
 const json = (body: Record<string, unknown>, status: number) => Response.json(body, { status });
 
 export default {
   async fetch(request: Request): Promise<Response> {
     if (request.method !== "GET") return json({ error: "Method not allowed." }, 405);
-    const env = (globalThis as typeof globalThis & { process?: { env?: Record<string, string | undefined> } }).process?.env;
-    const token = env?.HYGRAPH_POSTS_TOKEN?.trim().replace(/^Bearer\s+/i, "") || null;
-    const endpoint = env?.HYGRAPH_ENDPOINT?.trim() || fallbackEndpoint;
-    if (!token) console.warn("HYGRAPH_POSTS_TOKEN is not set; the projects model must be publicly readable.");
+    const { endpoint, postsToken: token } = getHygraphConfig();
     const query = `query Projects { projects(stage: PUBLISHED, first: 100, orderBy: sortOrder_ASC) { slug title mission category cover { url } sortOrder headline tagline tech challenge solution features demoUrl githubUrl authors { slug } } }`;
     try {
       const [en, fa] = await Promise.all([
@@ -20,6 +18,11 @@ export default {
       ]);
       const failures = [en, fa].filter(({ status, result }) => status < 200 || status >= 300 || !result?.data?.projects || Boolean(result.errors?.length));
       if (failures.length) {
+        const snapshot = loadSnapshot("projects");
+        if (snapshot) {
+          console.warn("Hygraph unreachable; serving cached projects snapshot.", failures.map(({ status }) => ({ status })));
+          return json(snapshot, 200);
+        }
         console.error("Hygraph projects query failed.", failures.map(({ status, bodyText }) => ({ status, response: bodyText.slice(0, 2000) })));
         const permissionDenied = failures.some(({ status, bodyText }) => status === 403 || bodyText.includes("not allowed"));
         if (permissionDenied) {
