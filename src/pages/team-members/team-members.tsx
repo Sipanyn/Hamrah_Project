@@ -41,7 +41,7 @@ const copy = {
 const getSearchText = (m: TeamMember) =>
   `${m.name.en} ${m.name.fa} ${m.role.en} ${m.role.fa}`;
 
-// مقدار فیلتر "true" یا "false" است تا آدرس بشود ?available=true
+ 
 const getFilterValues = (m: TeamMember) => [m.available ? "true" : "false"];
 
 const TeamMembers = (): React.ReactElement => {
