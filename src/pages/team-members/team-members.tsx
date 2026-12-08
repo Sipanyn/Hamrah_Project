@@ -1,8 +1,9 @@
+import { useMemo } from "react";
 import MemberCard from "@/components/member-card/member-card";
 import SearchBar from "@/components/search/search-bar";
 import EmptyState from "@/components/search/empty-state";
 import StatusMessage from "@/components/search/status-message";
-import { useListSearch } from "@/components/search/use-list-search";
+import { ALL, useListSearch } from "@/components/search/use-list-search";
 import { usePreferences } from "@/preferences/preferences-context";
 import { useTeamData } from "@/data/team-context";
 import type { TeamMember } from "@/data/team-types";
@@ -13,9 +14,12 @@ const copy = {
     title: "Team Members",
     placeholder: "Search members...",
     searchLabel: "Search members",
+    filterLabel: "Filter members by availability",
+    all: "All",
+    availableOnly: "Available for collaboration",
     emptyTitle: "No members found.",
-    emptyText: "Try a different name or role, or clear the search.",
-    clear: "Clear search",
+    emptyText: "Try a different name or role, or clear the filters.",
+    clear: "Clear filters",
     loading: "Loading team…",
     error: "The team could not be loaded. Please try again later.",
   },
@@ -23,27 +27,42 @@ const copy = {
     title: "اعضای تیم",
     placeholder: "جستجو در اعضای تیم...",
     searchLabel: "جستجو در اعضای تیم",
+    filterLabel: "فیلتر اعضا بر اساس آمادگی همکاری",
+    all: "همه",
+    availableOnly: "آماده‌ی همکاری",
     emptyTitle: "عضوی پیدا نشد.",
-    emptyText: "نام یا نقش دیگری امتحان کن یا جستجو را پاک کن.",
-    clear: "پاک کردن جستجو",
+    emptyText: "نام یا نقش دیگری امتحان کن یا فیلترها را پاک کن.",
+    clear: "پاک کردن فیلترها",
     loading: "در حال بارگذاری اعضای تیم…",
     error: "بارگذاری اعضای تیم ممکن نشد. لطفاً بعداً دوباره تلاش کن.",
   },
 };
 
-// جستجو روی هر دو زبان؛ بیرون از کامپوننت تا هر رندر دوباره ساخته نشود
 const getSearchText = (m: TeamMember) =>
   `${m.name.en} ${m.name.fa} ${m.role.en} ${m.role.fa}`;
+
+ 
+const getFilterValues = (m: TeamMember) => [m.available ? "true" : "false"];
 
 const TeamMembers = (): React.ReactElement => {
   const { locale } = usePreferences();
   const { members, status } = useTeamData();
   const t = copy[locale];
 
-  const { query, setQuery, results, reset } = useListSearch({
+  const { query, setQuery, filter, setFilter, results, reset } = useListSearch({
     items: members,
     getSearchText,
+    getFilterValues,
+    filterKey: "available",
   });
+
+  const options = useMemo(
+    () => [
+      { value: ALL, label: t.all },
+      { value: "true", label: t.availableOnly },
+    ],
+    [t.all, t.availableOnly],
+  );
 
   return (
     <div className={styles.page}>
@@ -55,6 +74,12 @@ const TeamMembers = (): React.ReactElement => {
           onSearch={setQuery}
           placeholder={t.placeholder}
           label={t.searchLabel}
+          filter={{
+            label: t.filterLabel,
+            value: filter,
+            onChange: setFilter,
+            options,
+          }}
         />
       </header>
 
