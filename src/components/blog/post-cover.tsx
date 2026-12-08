@@ -6,7 +6,6 @@ type PostCoverProps = {
   className?: string | undefined;
 };
 
-/** Decorative cover. Falls back to a space-colored gradient if the image fails. */
 export default function PostCover({ src, className = "" }: PostCoverProps) {
   const [failed, setFailed] = useState(false);
 

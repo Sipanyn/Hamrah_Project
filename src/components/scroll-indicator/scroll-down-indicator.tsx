@@ -1,4 +1,4 @@
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import styles from "./scroll-down-indicator.module.css";
 
 

@@ -32,6 +32,14 @@
     color: var(--nova-orange);
 }
 
+
+/* Brand orange is 2.4:1 on the light background — darken it to pass 4.5:1.
+   Dark mode keeps the brand color (7.7:1 there). */
+
+:global(html:not(.dark)) .eyebrowIndex {
+    color: #c2410c;
+}
+
 .heading {
     margin: clamp(0.6rem, 1.2vw, 1rem) 0 0;
     color: var(--text);
@@ -181,13 +189,13 @@
     }
 }
 
-:global([data-theme="light"]) .arrow {
+ :global([data-theme="light"]) .arrow {
     border-color: rgb(15 23 42 / 15%);
     background: #ffffff;
     color: #0f172a;
 }
 
-:global([data-theme="light"]) .arrow:hover {
+ :global([data-theme="light"]) .arrow:hover {
     border-color: #475569;
     background: #f1f5f9;
 }

@@ -1,38 +1,14 @@
 import GlassButton from "@/components/button/glass-button";
 import MemberCard from "@/components/member-card/member-card";
 import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
-import { usePreferences } from "@/preferences/preferences-context";
-import { useTeamData } from "@/data/team-context";
+import { usePreferences } from "@/preferences/use-preferences";
+import { useTeamData } from "@/data/use-team-data";
 import styles from "./crew.module.css";
-
-const copy = {
-  en: {
-    index: "01",
-    eyebrow: "THE CREW",
-    headingFirst: "A team of dreamers",
-    headingSecond: "in the same galaxy.",
-    description: "Four minds, different paths, one shared vision.",
-    cta: "Meet the Crew",
-    loading: "Loading the crew…",
-    error: "The crew could not be loaded. Please try again later.",
-  },
-  fa: {
-    index: "۰۱",
-    eyebrow: "تیم ما",
-    headingFirst: "تیمی از رویاپردازان",
-    headingSecond: "در کهکشانی واحد.",
-    description: "چهار ذهن، مسیرهای متفاوت، یک چشمانداز مشترک.",
-    cta: "با تیم آشنا شوید",
-    loading: "در حال بارگذاری اعضای تیم…",
-    error: "بارگذاری اعضای تیم ممکن نشد. لطفاً بعداً دوباره تلاش کنید.",
-  },
-} as const;
-
+import { copy } from "./crew.copy";
 const Crew = (): React.ReactElement => {
   const { locale, direction } = usePreferences();
   const { members, status } = useTeamData();
   const t = copy[locale];
-
   return (
     <section
       id="crew"
@@ -68,7 +44,6 @@ const Crew = (): React.ReactElement => {
             </GlassButton>
           </div>
         </div>
-
         <div className={styles.grid}>
           {status === "loading" && <p className={styles.description} role="status">{t.loading}</p>}
           {status === "error" && <p className={styles.description} role="alert">{t.error}</p>}
@@ -89,5 +64,4 @@ const Crew = (): React.ReactElement => {
     </section>
   );
 };
-
 export default Crew;

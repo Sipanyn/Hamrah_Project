@@ -1,46 +1,46 @@
 .profile {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 0.8rem;
-  text-align: start;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.8rem;
+    text-align: start;
 }
 
 .image {
-  display: block;
-  width: 3.25rem;
-  height: 3.25rem;
-  flex: 0 0 3.25rem;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--cosmic-blue) 15%, var(--surface));
-  object-fit: cover;
-  object-position: center 20%;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--surface) 72%, transparent);
+    display: block;
+    width: 3.25rem;
+    height: 3.25rem;
+    flex: 0 0 3.25rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--cosmic-blue) 15%, var(--surface));
+    object-fit: cover;
+    object-position: center 20%;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--surface) 72%, transparent);
 }
 
 .details {
-  min-width: 0;
+    min-width: 0;
 }
 
 .name {
-  overflow: hidden;
-  margin: 0;
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    overflow: hidden;
+    margin: 0;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .role {
-  overflow: hidden;
-  margin: 0.15rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    overflow: hidden;
+    margin: 0.15rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

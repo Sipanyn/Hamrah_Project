@@ -4,16 +4,16 @@
     gap: 0.75rem;
     width: 100%;
     min-width: 0;
-  }
-  
-  .form {
+}
+
+.form {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     width: 100%;
-  }
-  
-  .input {
+}
+
+.input {
     flex: 1;
     min-width: 0;
     min-height: 2.75rem;
@@ -25,31 +25,31 @@
     font: inherit;
     font-size: 0.9rem;
     transition: border-color 180ms ease, box-shadow 180ms ease;
-  }
-  
-  .input::placeholder {
+}
+
+.input::placeholder {
     color: var(--text-muted);
-  }
-  
-  .input:focus-visible {
+}
+
+.input:focus-visible {
     outline: 0;
     border-color: color-mix(in srgb, var(--nova-orange) 75%, var(--border));
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--nova-orange) 16%, transparent);
-  }
-  
-  .chips {
+}
+
+.chips {
     display: flex;
     gap: 0.5rem;
     padding: 0.25rem;
     overflow-x: auto;
     scrollbar-width: none;
-  }
-  
-  .chips::-webkit-scrollbar {
+}
+
+.chips::-webkit-scrollbar {
     display: none;
-  }
-  
-  .chip {
+}
+
+.chip {
     flex: none;
     min-height: 2.25rem;
     padding: 0.35rem 0.95rem;
@@ -59,13 +59,13 @@
     font-size: 0.85rem;
     white-space: nowrap;
     cursor: pointer;
-  }
-  
-  .chip:hover {
+}
+
+.chip:hover {
     color: var(--text);
-  }
-  
-  .chip::after {
+}
+
+.chip::after {
     position: absolute;
     z-index: -1;
     inset: 0;
@@ -76,22 +76,22 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 180ms ease;
-  }
-  
-  .chip[aria-pressed="true"] {
+}
+
+.chip[aria-pressed="true"] {
     color: var(--text);
-  }
-  
-  .chip[aria-pressed="true"]::after {
+}
+
+.chip[aria-pressed="true"]::after {
     opacity: 1;
-  }
-  
-  .chip:focus-visible {
+}
+
+.chip:focus-visible {
     outline: 2px solid var(--nova-orange);
     outline-offset: 2px;
-  }
-  
-  .visuallyHidden {
+}
+
+.visuallyHidden {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -99,11 +99,11 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-  
-  @media (prefers-reduced-motion: reduce) {
+}
+
+@media (prefers-reduced-motion: reduce) {
     .input,
     .chip::after {
-      transition: none;
+        transition: none;
     }
-  }
+}

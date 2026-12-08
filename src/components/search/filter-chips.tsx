@@ -1,6 +1,6 @@
 import { glassSurfaceClassName } from "@/components/surface/glass-surface-classes";
 import "@/components/surface/glass-surface.css";
-import type { FilterOption } from "./use-list-search";
+import type { FilterOption } from "./search-utils";
 import styles from "./search-bar.module.css";
 
 type Props = {

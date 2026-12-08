@@ -1,27 +1,10 @@
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import GlassButton from "@/components/button/glass-button";
 import styles from "./about-nova.module.css";
 
-const copy = {
-  en: {
-    index: "03",
-    eyebrow: "ABOUT NOVA",
-    headingFirst: "More than a team.",
-    headingSecond: "A constellation of ideas.",
-    description:
-      "NOVA is a creative collective of four developers, designers and builders, united by a passion for technology and a love for the unknown.",
-    cta: "Learn More",
-  },
-  fa: {
-    index: "۰۳",
-    eyebrow: "درباره نووا",
-    headingFirst: "بیش از یک تیم.",
-    headingSecond: "مجموعه‌ای از ایده‌ها.",
-    description:
-      "نوا یک گروه خلاق از چهار توسعهدهنده، طراح و سازنده است که با عشق به فناوری و علاقه به ناشناختها، دور هم گرد آمدهاند.",
-    cta: "بیشتر بدانید",
-  },
-} as const;
+import { copy } from "./about-nova.copy";
+
+
 
 const AboutNova = (): React.ReactElement => {
   const { locale, direction } = usePreferences();

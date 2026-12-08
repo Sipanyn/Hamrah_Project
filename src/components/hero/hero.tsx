@@ -1,6 +1,7 @@
+
 import GlassButton from "@/components/button/glass-button";
 import ScrollDownIndicator from "@/components/scroll-indicator/scroll-down-indicator";
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import styles from "./hero.module.css";
 
 const labels = {
@@ -15,7 +16,6 @@ const labels = {
 } as const;
 
 type HeroProps = {
-  /** Destination of the mission button. Defaults to the About section. */
   missionTo?: string;
 };
 
@@ -25,15 +25,10 @@ export default function Hero({ missionTo = "/#about" }: HeroProps) {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      {/* The artwork already carries the NOVA wordmark and tagline. Expose
-          them once to assistive tech instead of repainting over the image. */}
       <h1 id="hero-title" className={styles.srOnly}>
         {t.heading}
       </h1>
 
-      {/* On desktop this is transparent to layout (display: contents), so the
-          overlays stay relative to the hero. On mobile it becomes the full
-          artwork stage, keeping all four astronauts in frame. */}
       <div className={styles.content}>
         <div className={styles.mission}>
           <GlassButton

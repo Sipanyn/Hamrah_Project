@@ -1,125 +1,100 @@
-/* Full-bleed "Have an idea?" call-to-action: starfield copy above the
-   planetary horizon. The dark artwork matches the deep-space look; the
-   bright artwork keeps the same composition readable in light theme. */
-
 .haveIdea {
-  --scene-image: url("/images/have-idea/Earth Horizon with Atmospheric Glow.webp");
-  --scene-bg: #f5f5f2;
-  --scene-ink: #08090c;
-  --scene-muted: #555b66;
-  --scene-ink-shadow: 0 2px 18px rgb(255 255 255 / 80%);
-  --scene-star: rgb(4 102 200 / 26%);
-  --scene-stars-opacity: 0;
-  --scene-glow: color-mix(in srgb, var(--cosmic-blue) 14%, transparent);
-  --scene-veil: radial-gradient(
-    ellipse 64% 60% at 50% 38%,
-    rgb(245 245 242 / 88%),
-    transparent 82%
-  );
-
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: clamp(22rem, 42vw, 32rem);
-  padding: clamp(4rem, 8vw, 6rem) 1.5rem clamp(9rem, 16vw, 12rem);
-  overflow: hidden;
-  background-color: var(--scene-bg);
-  text-align: center;
-  border: none;
+    --scene-image: url("/images/have-idea/Earth Horizon with Atmospheric Glow.webp");
+    --scene-bg: #f5f5f2;
+    --scene-ink: #08090c;
+    --scene-muted: #555b66;
+    --scene-ink-shadow: 0 2px 18px rgb(255 255 255 / 80%);
+    --scene-star: rgb(4 102 200 / 26%);
+    --scene-stars-opacity: 0;
+    --scene-glow: color-mix(in srgb, var(--cosmic-blue) 14%, transparent);
+    --scene-veil: radial-gradient( ellipse 64% 60% at 50% 38%, rgb(245 245 242 / 88%), transparent 82%);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(22rem, 42vw, 32rem);
+    padding: clamp(4rem, 8vw, 6rem) 1.5rem clamp(9rem, 16vw, 12rem);
+    overflow: hidden;
+    background-color: var(--scene-bg);
+    text-align: center;
+    border: none;
 }
 
-:global(:root[data-theme="dark"]) .haveIdea,
-:global(:root.dark) .haveIdea {
-  --scene-image: url("/images/have-idea/Cinematic Earth Horizon in Space.webp");
-  --scene-bg: #05070e;
-  --scene-ink: #f5f5f2;
-  --scene-muted: #a6a9b2;
-  --scene-ink-shadow: 0 2px 26px rgb(0 0 0 / 65%);
-  --scene-star: rgb(255 255 255 / 72%);
-  --scene-stars-opacity: 0.9;
-  --scene-glow: color-mix(in srgb, var(--cosmic-blue) 30%, transparent);
-  --scene-veil: radial-gradient(
-    ellipse 64% 60% at 50% 38%,
-    rgb(5 7 14 / 72%),
-    transparent 84%
-  );
+ :global(:root[data-theme="dark"]) .haveIdea,
+ :global(:root.dark) .haveIdea {
+    --scene-image: url("/images/have-idea/Cinematic Earth Horizon in Space.webp");
+    --scene-bg: #05070e;
+    --scene-ink: #f5f5f2;
+    --scene-muted: #a6a9b2;
+    --scene-ink-shadow: 0 2px 26px rgb(0 0 0 / 65%);
+    --scene-star: rgb(255 255 255 / 72%);
+    --scene-stars-opacity: 0.9;
+    --scene-glow: color-mix(in srgb, var(--cosmic-blue) 30%, transparent);
+    --scene-veil: radial-gradient( ellipse 64% 60% at 50% 38%, rgb(5 7 14 / 72%), transparent 84%);
 }
 
 .horizon {
-  position: absolute;
-  z-index: -4;
-  inset: 0;
-  background-image: var(--scene-image);
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  background-size: cover;
-  pointer-events: none;
+    position: absolute;
+    z-index: -4;
+    inset: 0;
+    background-image: var(--scene-image);
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: cover;
+    pointer-events: none;
 }
 
 .veil {
-  position: absolute;
-  z-index: -3;
-  inset: 0;
-  background: var(--scene-veil);
-  pointer-events: none;
+    position: absolute;
+    z-index: -3;
+    inset: 0;
+    background: var(--scene-veil);
+    pointer-events: none;
 }
 
 .stars {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  opacity: var(--scene-stars-opacity);
-  background-image:
-    radial-gradient(1px 1px at 9% 18%, var(--scene-star) 50%, transparent),
-    radial-gradient(1px 1px at 22% 44%, var(--scene-star) 50%, transparent),
-    radial-gradient(2px 2px at 38% 14%, var(--scene-star) 50%, transparent),
-    radial-gradient(1px 1px at 56% 30%, var(--scene-star) 50%, transparent),
-    radial-gradient(1px 1px at 71% 20%, var(--scene-star) 50%, transparent),
-    radial-gradient(2px 2px at 86% 38%, var(--scene-star) 50%, transparent),
-    radial-gradient(1px 1px at 94% 12%, var(--scene-star) 50%, transparent),
-    radial-gradient(1px 1px at 47% 52%, var(--scene-star) 50%, transparent);
-  pointer-events: none;
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    opacity: var(--scene-stars-opacity);
+    background-image: radial-gradient(1px 1px at 9% 18%, var(--scene-star) 50%, transparent), radial-gradient(1px 1px at 22% 44%, var(--scene-star) 50%, transparent), radial-gradient(2px 2px at 38% 14%, var(--scene-star) 50%, transparent), radial-gradient(1px 1px at 56% 30%, var(--scene-star) 50%, transparent), radial-gradient(1px 1px at 71% 20%, var(--scene-star) 50%, transparent), radial-gradient(2px 2px at 86% 38%, var(--scene-star) 50%, transparent), radial-gradient(1px 1px at 94% 12%, var(--scene-star) 50%, transparent), radial-gradient(1px 1px at 47% 52%, var(--scene-star) 50%, transparent);
+    pointer-events: none;
 }
 
 .glow {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 76% 28% at 50% 99%,
-    var(--scene-glow),
-    transparent 72%
-  );
-  pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient( ellipse 76% 28% at 50% 99%, var(--scene-glow), transparent 72%);
+    pointer-events: none;
 }
 
 .content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
 .heading {
-  margin: 0;
-  color: var(--scene-ink);
-  font-size: clamp(1.75rem, 4.4vw, 2.5rem);
-  line-height: 1.15;
-  text-shadow: var(--scene-ink-shadow);
+    margin: 0;
+    color: var(--scene-ink);
+    font-size: clamp(1.75rem, 4.4vw, 2.5rem);
+    line-height: 1.15;
+    text-shadow: var(--scene-ink-shadow);
 }
 
 .subheading {
-  margin: 0.45rem 0 0;
-  color: var(--scene-muted);
-  font-size: clamp(0.95rem, 2vw, 1.15rem);
-  line-height: 1.4;
+    margin: 0.45rem 0 0;
+    color: var(--scene-muted);
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    line-height: 1.4;
 }
 
 .actions {
-  margin-top: clamp(1.25rem, 2.4vw, 1.75rem);
+    margin-top: clamp(1.25rem, 2.4vw, 1.75rem);
 }

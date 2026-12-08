@@ -1,5 +1,5 @@
 import CompactFooter from "./compact-footer";
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import Contact from "@/components/contact/contact";
 
 export default function LandingFooter() {

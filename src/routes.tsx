@@ -1,30 +1,25 @@
-
+import type { ComponentType } from "react";
 import { createBrowserRouter } from "react-router";
+import SiteLayout from "@/components/layout/site-layout";
 
-import Home from "./pages/home/home";
-import TeamMembers from "./pages/team-members/team-members";
-import MemberResume from "./pages/member-resume/member-resume";
-import ProjectsList from "./pages/projects-list/projects-list";
-import ProjectDetails from "./pages/project-details/project-details";
-import BlogPosts from "./pages/blog-posts/blog-posts";
-import BlogPostDetails from "./pages/blog-post-details/blog-post-details";
-import NotFound from "./pages/not-found/not-found";
-import ContactUs from "./pages/contact-us/contact-us";
-import SiteLayout from "./components/layout/site-layout";
+
+const page =
+  (load: () => Promise<{ default: ComponentType }>) => () =>
+    load().then((m) => ({ Component: m.default }));
 
 const router = createBrowserRouter([
   {
     element: <SiteLayout />,
     children: [
-      { path: "/", element: <Home /> },
-      { path: "/team", element: <TeamMembers /> },
-      { path: "/team/:slug", element: <MemberResume /> },
-      { path: "/projects", element: <ProjectsList /> },
-      { path: "/projects/:slug", element: <ProjectDetails /> },
-      { path: "/blog", element: <BlogPosts /> },
-      { path: "/blog/:slug", element: <BlogPostDetails /> },
-      { path: "/contact", element: <ContactUs /> },
-      { path: "*", element: <NotFound /> },
+      { path: "/", lazy: page(() => import("@/pages/home/home")) },
+      { path: "/team", lazy: page(() => import("@/pages/team-members/team-members")) },
+      { path: "/team/:slug", lazy: page(() => import("@/pages/member-resume/member-resume")) },
+      { path: "/projects", lazy: page(() => import("@/pages/projects-list/projects-list")) },
+      { path: "/projects/:slug", lazy: page(() => import("@/pages/project-details/project-details")) },
+      { path: "/blog", lazy: page(() => import("@/pages/blog-posts/blog-posts")) },
+      { path: "/blog/:slug", lazy: page(() => import("@/pages/blog-post-details/blog-post-details")) },
+      { path: "/contact", lazy: page(() => import("@/pages/contact-us/contact-us")) },
+      { path: "*", lazy: page(() => import("@/pages/not-found/not-found")) },
     ],
   },
 ]);
