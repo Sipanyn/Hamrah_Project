@@ -1,55 +1,37 @@
-import { useMemo } from "react";
+﻿import { useMemo } from "react";
 import MemberCard from "@/components/member-card/member-card";
+import TeamMemberSkeleton from "./skeleton";
 import SearchBar from "@/components/search/search-bar";
 import EmptyState from "@/components/search/empty-state";
 import StatusMessage from "@/components/search/status-message";
-import { ALL, useListSearch } from "@/components/search/use-list-search";
-import { usePreferences } from "@/preferences/preferences-context";
-import { useTeamData } from "@/data/team-context";
+import { useListSearch } from "@/components/search/use-list-search";
+import { ALL } from "@/components/search/search-utils";
+import { usePreferences } from "@/preferences/use-preferences";
+import { useTeamData } from "@/data/use-team-data";
 import type { TeamMember } from "@/data/team-types";
 import styles from "./team-members.module.css";
+import { copy } from "./team-members.copy";
 
-const copy = {
-  en: {
-    title: "Team Members",
-    placeholder: "Search members...",
-    searchLabel: "Search members",
-    filterLabel: "Filter members by availability",
-    all: "All",
-    availableOnly: "Available for collaboration",
-    emptyTitle: "No members found.",
-    emptyText: "Try a different name or role, or clear the filters.",
-    clear: "Clear filters",
-    loading: "Loading team…",
-    error: "The team could not be loaded. Please try again later.",
-  },
-  fa: {
-    title: "اعضای تیم",
-    placeholder: "جستجو در اعضای تیم...",
-    searchLabel: "جستجو در اعضای تیم",
-    filterLabel: "فیلتر اعضا بر اساس آمادگی همکاری",
-    all: "همه",
-    availableOnly: "آماده‌ی همکاری",
-    emptyTitle: "عضوی پیدا نشد.",
-    emptyText: "نام یا نقش دیگری امتحان کن یا فیلترها را پاک کن.",
-    clear: "پاک کردن فیلترها",
-    loading: "در حال بارگذاری اعضای تیم…",
-    error: "بارگذاری اعضای تیم ممکن نشد. لطفاً بعداً دوباره تلاش کن.",
-  },
-};
+const getSearchText = (member: TeamMember) =>
+  `${member.name.en} ${member.name.fa} ${member.role.en} ${member.role.fa}`;
 
-const getSearchText = (m: TeamMember) =>
-  `${m.name.en} ${m.name.fa} ${m.role.en} ${m.role.fa}`;
-
- 
-const getFilterValues = (m: TeamMember) => [m.available ? "true" : "false"];
+const getFilterValues = (member: TeamMember) => [
+  member.available ? "true" : "false",
+];
 
 const TeamMembers = (): React.ReactElement => {
   const { locale } = usePreferences();
   const { members, status } = useTeamData();
   const t = copy[locale];
 
-  const { query, setQuery, filter, setFilter, results, reset } = useListSearch({
+  const {
+    query,
+    setQuery,
+    filter,
+    setFilter,
+    results,
+    reset,
+  } = useListSearch({
     items: members,
     getSearchText,
     getFilterValues,
@@ -85,11 +67,16 @@ const TeamMembers = (): React.ReactElement => {
 
       {status === "loading" ? (
         <div className={styles.grid}>
-          {Array.from({ length: 4 }).map((_, i) => (
+          {Array.from({ length: 4 }).map((_, index) => (
             <div
-              key={i}
-              className={`skeleton animate-pulse rounded-card h-24 w-24 mb-3`}
-            />
+              key={index}
+              className={styles.skeletonCard}
+              aria-hidden="true"
+            >
+              <TeamMemberSkeleton className="portrait-skeleton" />
+              <TeamMemberSkeleton className="name-skeleton" />
+              <TeamMemberSkeleton className="role-skeleton" />
+            </div>
           ))}
         </div>
       ) : status === "error" ? (
@@ -121,3 +108,4 @@ const TeamMembers = (): React.ReactElement => {
 };
 
 export default TeamMembers;
+

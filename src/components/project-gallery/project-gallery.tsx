@@ -1,11 +1,10 @@
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import { labels } from "./project-gallery.data";
-
 import ProjectSlider from "./project-slider/project-slider";
 import GlassButton from "@/components/button/glass-button";
 import styles from "./project-gallery.module.css";
-import { useProjectsData } from "@/data/projects-context";
-import { useTeamData } from "@/data/team-context";
+import { useProjectsData } from "@/data/use-projects-data";
+import { useTeamData } from "@/data/use-team-data";
 
 export default function ProjectGallery(): React.ReactElement {
   const { locale, direction } = usePreferences();

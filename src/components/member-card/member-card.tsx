@@ -9,7 +9,6 @@ type MemberCardProps = {
   image: string;
   to: string;
   className?: string;
-  /** Tightens padding and type on phones, for dense grids like the crew row. */
   compact?: boolean;
   available?: boolean;
   locale: "en" | "fa";

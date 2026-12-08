@@ -1,29 +1,27 @@
-import { useEffect, useId, useState, type ChangeEvent, type FormEvent } from "react";
+﻿import { useId, useState, type ChangeEvent, type FormEvent } from "react";
 import SearchButton from "@/components/button/search-button";
-import { usePreferences } from "@/preferences/preferences-context";
-import type { FilterOption } from "./use-list-search";
+import { usePreferences } from "@/preferences/use-preferences";
 import FilterChips from "./filter-chips";
+import type { FilterOption } from "./search-utils";
 import styles from "./search-bar.module.css";
 
 const copy = {
   en: { search: "Search", placeholder: "Search..." },
-  fa: { search: "جستجو", placeholder: "جستجو..." },
-};
-
-export type SearchFilter = {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  options: readonly FilterOption[];
+  fa: { search: "جست‌وجو", placeholder: "جست‌وجو..." },
 };
 
 type Props = {
   value: string;
   onSearch: (value: string) => void;
-  placeholder?: string | undefined;
-  label?: string | undefined;
-  filter?: SearchFilter | undefined;
+  placeholder?: string;
+  label?: string;
   className?: string | undefined;
+  filter?: {
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
+    options: readonly FilterOption[];
+  };
 };
 
 export default function SearchBar({
@@ -31,8 +29,8 @@ export default function SearchBar({
   onSearch,
   placeholder,
   label,
-  filter,
   className,
+  filter,
 }: Props) {
   const { locale } = usePreferences();
   const t = copy[locale];
@@ -40,9 +38,12 @@ export default function SearchBar({
   const accessibleLabel = label ?? t.search;
 
   const [draft, setDraft] = useState(value);
-  useEffect(() => {
+  const [prevValue, setPrevValue] = useState(value);
+
+  if (prevValue !== value) {
+    setPrevValue(value);
     setDraft(value);
-  }, [value]);
+  }
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const next = event.target.value;
@@ -73,7 +74,15 @@ export default function SearchBar({
         <SearchButton label={accessibleLabel} />
       </form>
 
-      {filter && <FilterChips {...filter} />}
+      {filter && (
+        <FilterChips
+          label={filter.label}
+          value={filter.value}
+          onChange={filter.onChange}
+          options={filter.options}
+        />
+      )}
     </div>
   );
 }
+

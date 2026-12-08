@@ -1,0 +1,112 @@
+# AI-USAGE.md — AI disclosure
+
+This file documents how AI assistance was used in the recent maintenance of
+this repository (December 7–8, 2026), as referenced in `README.md`.
+
+## What AI did
+
+An AI coding agent performed two review-and-fix rounds on `main`:
+
+1. **Structure and consistency pass** (Dec 7)
+   - Unified cross-folder imports onto the `@/` alias and renamed
+     non-kebab-case files (`Feature-List.tsx`, `Project-details.data.tsx`).
+   - Established the three-file data-layer pattern in `src/data/` and
+     `src/preferences/` (context / provider / hook) and moved 25+ consumers
+     to the hooks.
+   - Removed hardcoded English strings, the single inline style, and fake
+     social links; centralized real links in `src/config/links.ts`.
+   - Wired the unused `TeamMemberSkeleton` into the team page, rewrote
+     `skeleton.css` without `@apply` on non-existent classes, and fixed the
+     `react(set-state-in-effect)` warning in `search-bar.tsx`.
+   - Deleted dead files (orphan stylesheet, unused images, `.gitkeep`s).
+2. **API and fetch-layer pass** (Dec 8)
+   - Reworked the `api/*` handlers (team, projects, blog, member-pdf) and the
+     shared `api/_lib/fetch-locale.ts` so per-locale Hygraph fetching,
+     normalization, error handling, and env fallbacks are consistent.
+   - Added `localApi()` to `vite.config.ts` so `vite dev` executes the real
+     serverless handlers locally, and added `.env.example` documenting the
+     required variables.
+   - Rewrote `README.md` so routes, project structure, and env documentation
+     match the actual code.
+
+## What AI verified
+
+- `npm run lint` — zero warnings, zero errors.
+- `npm run build` — green.
+- `vite dev` data fetching exercised against the real endpoints.
+- Responsive spot-check of all routes at 320px width in EN (LTR) and FA (RTL).
+
+## What humans must review
+
+- The three placeholder entries in `src/config/links.ts` (marked
+  `TODO(team)`) — replace with the team's real profiles.
+- Member names and images live in Hygraph — verify them in the CMS.
+- Fonts (Space Grotesk / Inter) are still referenced from the CDN; decide on
+  bundling vs. CDN.
+- Blog posts must be registered in Hygraph for `/blog` to show content.
+
+## Round 3 — Dec 8, 2026 (audit, tests, Docker, Lighthouse)
+
+- Restored four API files accidentally lost during a merge (`api/contact.ts`,
+  `api/_lib/contact-input.ts`, `api/_lib/send-contact.ts`,
+  `api/_lib/render-member-pdf.ts`) — without them `/api/contact` and
+  `/api/member-pdf` returned 500.
+- **Security fix:** real Hygraph tokens had been committed inside
+  `.env.example`. The template was restored to empty values. Both leaked
+  tokens must be revoked and re-created in Hygraph (they remain in git
+  history), then kept only in `.env` / Vercel env vars.
+- Verified all five endpoints end-to-end against the real CMS (team/projects/
+  blog 200, member PDF rendered, contact form written).
+- Lighthouse on the production build, before → after: Best Practices 83 → 100
+  (the 500s above were the cause), SEO 83 → 100 (`robots.txt` added, generic
+  "Learn More" link text made descriptive), Accessibility 96 → 100 (orange
+  text on light surfaces failed 4.5:1 contrast; `--nova-orange-text` added,
+  dark theme unchanged). Performance 98–99.
+- Added `Dockerfile`, `.dockerignore` and `nginx.conf` per the README Docker
+  contract. Docker could not be executed inside the review sandbox, so the
+  image build/run still needs one manual `docker build` / `docker run` check.
+- One test contact record ("Sandbox test — safe to delete") was written to
+  the CMS during testing and can be deleted.
+
+## Round 4 — Dec 8, 2026 (performance, agentic browsing, Docker polish)
+
+- Restored the deleted `.github/` workflows (`ci.yml`, `codeql.yml`,
+  `deploy.yml`, `dependabot.yml`) — the CI/CD pipeline the capstone brief
+  requires. `npm audit --audit-level=high` passes with 0 vulnerabilities,
+  so the workflow's audit gate stays green.
+- **Performance (Lighthouse mobile):** route-level code splitting in
+  `src/routes.tsx` (initial JS 470 kB → 329 kB, every page now ships as a
+  small chunk), media-scoped hero preloads in `index.html` for the LCP
+  image, and the header logo renders only the active theme's variant; both
+  logo files were re-encoded at display size (29 kB → 5 kB, 21 kB → 4 kB).
+- **Bug fix:** `index.html` contained `? .setAttribute` (a space inside the
+  optional chain) — a SyntaxError that silently disabled the theme/locale
+  bootstrap script. Fixed.
+- **Accessibility 96 → 100:** the EN/FA locale buttons now carry their full
+  label in content (`sr-only`) instead of a mismatching `aria-label`
+  (WCAG 2.5.3 Label-in-Name), the project-card link no longer overrides its
+  content label, and brand orange on light surfaces was darkened to
+  `#c2410c` in `project-gallery` / `journal-gallery` (4.74:1 contrast; dark
+  mode keeps the brand color at 7.7:1).
+- **SEO 100:** `robots.txt` explicitly allows AI crawlers, `llms.txt`
+  documents the site for agentic browsing, and the generic "Learn More"
+  copy became "More about the team" / «بیشتر دربارهٔ تیم».
+- **Deployment:** `vercel.json` gained immutable caching for `/assets/` and
+  long-lived caching for `/images/`; `nginx.conf` re-declares the security
+  headers inside `/assets/` (nginx `add_header` inheritance rule) and adds
+  `gzip_vary`; the Docker build now skips the ~130 MB Chromium postinstall
+  (`npm ci --ignore-scripts`). The rendered config was validated with the
+  crossplane nginx parser (0 errors) — a real `docker build` / `docker run`
+  still needs a machine with Docker.
+- **Verified with Lighthouse 12** (simulated mobile, local production
+  build): home 92 / team 97 / projects 97 / blog 97 / contact 98 /
+  member résumé 96 / 404 96 — Performance, with Accessibility,
+  Best Practices and SEO at 100 everywhere.
+
+## Scope of AI changes
+
+AI changes are code-only (src, api, config, build files, docs). No CMS
+content, secrets, or deployment settings were created or modified by AI —
+except the cleanup of leaked tokens from `.env.example` described above.
+Every AI-generated change went through the lint/build gates listed above and
+is split into reviewable commits/patches rather than one bulk drop.

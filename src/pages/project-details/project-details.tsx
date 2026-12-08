@@ -1,10 +1,10 @@
 import { useParams } from "react-router";
-import { usePreferences } from "@/preferences/preferences-context";
-import { useProjectsData } from "@/data/projects-context";
-import { pageCopy } from "./Project-details.data";
+import { usePreferences } from "@/preferences/use-preferences";
+import { useProjectsData } from "@/data/use-projects-data";
+import { pageCopy } from "./project-details.data";
 import ProjectHero from "./project-hero";
 import InfoSection from "./info-section";
-import FeatureList from "./Feature-List";
+import FeatureList from "./feature-list";
 import ContributorList from "./contributor-list";
 import ProjectLinks from "./project-links";
 import styles from "./project-details.module.css";
@@ -17,8 +17,18 @@ const ProjectDetails = (): React.ReactElement => {
   const copy = pageCopy[locale];
   const project = projects.find((p) => p.slug === slug);
 
-  if (status === "loading") return <p className={styles.notFound} role="status">Loading project…</p>;
-  if (status === "error") return <p className={styles.notFound} role="alert">Project could not be loaded. Please try again later.</p>;
+  if (status === "loading")
+    return (
+      <p className={styles.notFound} role="status">
+        {copy.loading}
+      </p>
+    );
+  if (status === "error")
+    return (
+      <p className={styles.notFound} role="alert">
+        {copy.error}
+      </p>
+    );
 
   if (!project) return <NotFound />;
 

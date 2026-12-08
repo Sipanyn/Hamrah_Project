@@ -1,165 +1,130 @@
-/* 03 — About Nova. The station artwork is a full-bleed background behind the
-   copy: its bright half stays on the left while the dark starfield carries the
-   story on the right. Colours are pulled from the tokens in index.css so the
-   section reads correctly in both themes. */
-
 .about {
-  --about-image: url("/images/about/about-light.webp");
-  /* Each artwork gets its own ratio so `contain` fills the full width. */
-  --about-ratio: 2133 / 522;
-  /* No veil here: the bright artwork needs near-black ink and a deeper
-     orange for the eyebrow so every word keeps contrast on the blue sky. */
-  --about-ink: var(--text);
-  --about-ink-soft: color-mix(in srgb, var(--text) 92%, transparent);
-  --about-accent: color-mix(in srgb, var(--nova-orange) 35%, var(--text));
-
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  /* Keep the fixed header from covering the eyebrow when linked to #about. */
-  scroll-margin-top: 6rem;
-  /* Match the artwork's own ratio so `contain` fills the section exactly —
-     no empty band, no side gaps. */
-  aspect-ratio: var(--about-ratio);
-  padding-block: clamp(0.5rem, 1.5vw, 1.5rem);
-  overflow: hidden;
-  background-color: var(--bg);
-  background-image: var(--about-image);
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  color: var(--about-ink);
+    --about-image: url("/images/about/about-light.webp");
+    --about-ratio: 2133 / 522;
+    --about-ink: var(--text);
+    --about-ink-soft: color-mix(in srgb, var(--text) 92%, transparent);
+    --about-accent: color-mix(in srgb, var(--nova-orange) 35%, var(--text));
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    scroll-margin-top: 6rem;
+    aspect-ratio: var(--about-ratio);
+    padding-block: clamp(0.5rem, 1.5vw, 1.5rem);
+    overflow: hidden;
+    background-color: var(--bg);
+    background-image: var(--about-image);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    color: var(--about-ink);
 }
 
-/* Dark theme uses the deep-space artwork and a dark veil for light ink. */
-:global(:root[data-theme="dark"]) .about,
-:global(:root.dark) .about {
-  --about-image: url("/images/about/about.webp");
-  --about-ratio: 2134 / 489;
-  --about-ink-soft: color-mix(in srgb, var(--text) 82%, transparent);
-  --about-accent: var(--nova-orange);
-  --about-veil: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--on-accent) 34%, transparent) 34%,
-    color-mix(in srgb, var(--on-accent) 88%, transparent) 100%
-  );
-  --about-veil-stacked: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--on-accent) 58%, transparent),
-    color-mix(in srgb, var(--on-accent) 88%, transparent)
-  );
+ :global(:root[data-theme="dark"]) .about,
+ :global(:root.dark) .about {
+    --about-image: url("/images/about/about.webp");
+    --about-ratio: 2134 / 489;
+    --about-ink-soft: color-mix(in srgb, var(--text) 82%, transparent);
+    --about-accent: var(--nova-orange);
+    --about-veil: linear-gradient( 90deg, transparent 0%, color-mix(in srgb, var(--on-accent) 34%, transparent) 34%, color-mix(in srgb, var(--on-accent) 88%, transparent) 100%);
+    --about-veil-stacked: linear-gradient( to bottom, color-mix(in srgb, var(--on-accent) 58%, transparent), color-mix(in srgb, var(--on-accent) 88%, transparent));
 }
 
 .veil {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--about-veil);
-  pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--about-veil);
+    pointer-events: none;
 }
 
 .inner {
-  width: 100%;
-  max-width: 88rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
-/* Physical left margin keeps the story over the image's dark right side in
-   both LTR and RTL; text alignment itself still follows `dir`. */
 .content {
-  width: min(100%, 34rem);
-  margin-left: auto;
+    width: min(100%, 34rem);
+    margin-left: auto;
 }
 
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  color: var(--about-ink-soft);
-  font-size: var(--text-eyebrow);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--about-ink-soft);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
 }
 
 .index {
-  color: var(--about-accent);
+    color: var(--about-accent);
 }
 
 .dash {
-  color: var(--about-ink-soft);
+    color: var(--about-ink-soft);
 }
 
 .heading {
-  margin: clamp(0.5rem, 1.2vw, 0.9rem) 0 0;
-  color: var(--about-ink);
-  /* Scaled to the panorama's height so the whole story stays inside it. */
-  font-size: clamp(1.5rem, 2.3vw, 2.6rem);
-  line-height: 1.15;
-  text-wrap: balance;
+    margin: clamp(0.5rem, 1.2vw, 0.9rem) 0 0;
+    color: var(--about-ink);
+    font-size: clamp(1.5rem, 2.3vw, 2.6rem);
+    line-height: 1.15;
+    text-wrap: balance;
 }
 
 .description {
-  max-width: 32rem;
-  margin: clamp(0.75rem, 1.5vw, 1.1rem) 0 0;
-  color: var(--about-ink-soft);
-  font-size: var(--text-body-fluid);
-  line-height: 1.7;
+    max-width: 32rem;
+    margin: clamp(0.75rem, 1.5vw, 1.1rem) 0 0;
+    color: var(--about-ink-soft);
+    font-size: var(--text-body-fluid);
+    line-height: 1.7;
 }
 
 .actions {
-  margin-top: clamp(1.4rem, 2.8vw, 2rem);
+    margin-top: clamp(1.4rem, 2.8vw, 2rem);
 }
 
 .cta {
-  font-size: 0.8125rem !important;
-  white-space: nowrap;
+    font-size: 0.8125rem !important;
+    white-space: nowrap;
 }
 
-/* Below the artwork's natural height at full width, `contain` would leave
-   empty space and push the copy out of the image. Cover instead so the image
-   always sits behind every word. */
 @media (max-width: 1279px) {
-  .about {
-    aspect-ratio: auto;
-    min-height: clamp(22rem, 45vw, 30rem);
-    padding-block: clamp(3.5rem, 8vw, 5rem);
-    background-size: cover;
-    background-position: 26% center;
-  }
-
-  /* With the image behind the whole copy, the overlay tints evenly. */
-  .veil {
-    background: var(--about-veil-stacked);
-  }
-
-  /* On small screens the copy crosses the bright station detail, so a soft
-     glass panel keeps it legible without painting over the artwork. */
-  .content {
-    width: min(100%, 38rem);
-    margin-inline: auto;
-    padding: clamp(1rem, 4vw, 1.75rem);
-    border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
-    border-radius: var(--radius-card);
-    background: color-mix(in srgb, var(--bg) 84%, transparent);
-    -webkit-backdrop-filter: blur(0.6px);
-    backdrop-filter: blur(0.6px);
-  }
+    .about {
+        aspect-ratio: auto;
+        min-height: clamp(22rem, 45vw, 30rem);
+        padding-block: clamp(3.5rem, 8vw, 5rem);
+        background-size: cover;
+        background-position: 26% center;
+    }
+    .veil {
+        background: var(--about-veil-stacked);
+    }
+    .content {
+        width: min(100%, 38rem);
+        margin-inline: auto;
+        padding: clamp(1rem, 4vw, 1.75rem);
+        border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+        border-radius: var(--radius-card);
+        background: color-mix(in srgb, var(--bg) 84%, transparent);
+        -webkit-backdrop-filter: blur(0.6px);
+        backdrop-filter: blur(0.6px);
+    }
 }
 
 @media (max-width: 640px) {
-  .about {
-    background-position: 20% center;
-  }
-
-  .heading {
-    font-size: clamp(1.6rem, 7vw, 2.1rem);
-  }
-
-  .description {
-    font-size: 0.95rem;
-  }
+    .about {
+        background-position: 20% center;
+    }
+    .heading {
+        font-size: clamp(1.6rem, 7vw, 2.1rem);
+    }
+    .description {
+        font-size: 0.95rem;
+    }
 }

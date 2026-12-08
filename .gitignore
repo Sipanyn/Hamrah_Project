@@ -25,3 +25,5 @@ dist-ssr
 
 .vercel
 .env*
+# Keep the env template itself committable — it has empty values, no secrets.
+!.env.example

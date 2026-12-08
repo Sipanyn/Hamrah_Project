@@ -1,28 +1,13 @@
 import GlassButton from "@/components/button/glass-button";
 import BlogCard from "@/components/blog/blog-card";
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import { getLatestPosts } from "@/data/posts";
-import { useBlogData } from "@/data/blog-context";
+import { useBlogData } from "@/data/use-blog-data";
 import styles from "./journal-gallery.module.css";
 
-const copy = {
-  en: {
-    index: "04",
-    eyebrow: "SPACE JOURNAL",
-    headingFirst: "Stories from",
-    headingSecond: "our journey.",
-    description: "Insights, ideas and thoughts from our space.",
-    cta: "Read Journal",
-  },
-  fa: {
-    index: "۰۴",
-    eyebrow: "ژورنال فضایی",
-    headingFirst: "داستان‌هایی از",
-    headingSecond: "سفر ما.",
-    description: "نگاه‌ها، ایده‌ها و فکرهایی از فضای ما.",
-    cta: "خواندن یادداشت‌ها",
-  },
-} as const;
+import { copy } from "./journal-gallery.copy";
+
+
 
 const JournalGallery = (): React.ReactElement => {
   const { locale, direction } = usePreferences();
