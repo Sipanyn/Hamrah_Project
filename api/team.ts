@@ -1,6 +1,10 @@
-﻿import { fetchLocale } from "./_lib/fetch-locale";
+﻿import { fetchLocale } from "./_lib/fetch-locale.js";
 import { normalizeAuthor } from "./_lib/team-normalize";
-import type { HygraphAuthor, TeamGraphQLResponse, TeamMember } from "./_lib/team-types";
+import type {
+  HygraphAuthor,
+  TeamGraphQLResponse,
+  TeamMember,
+} from "./_lib/team-types";
 import { teamQuery } from "./_lib/team-query";
 
 const fallbackEndpoint =
@@ -63,9 +67,7 @@ export default {
 
       const index = (items: HygraphAuthor[]) =>
         new Map(
-          items
-            .filter((item) => item.slug)
-            .map((item) => [item.slug!, item]),
+          items.filter((item) => item.slug).map((item) => [item.slug!, item]),
         );
 
       const english = index(en.result?.data?.authors ?? []);
@@ -73,9 +75,7 @@ export default {
       const slugs = new Set([...english.keys(), ...persian.keys()]);
 
       const members = [...slugs]
-        .map((slug) =>
-          normalizeAuthor(english.get(slug), persian.get(slug)),
-        )
+        .map((slug) => normalizeAuthor(english.get(slug), persian.get(slug)))
         .filter((member): member is TeamMember => member !== null)
         .sort((a, b) => a.sortOrder - b.sortOrder);
 
