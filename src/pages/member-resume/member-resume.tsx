@@ -4,6 +4,8 @@ import GlassButton from "@/components/button/glass-button";
 import ExperienceTimeline from "@/components/experience-timeline/experience-timeline";
 import ProjectCard from "@/components/project-card/project-card";
 import SkillPill from "@/components/skill-pill/skill-pill";
+import MemberSocialLinks from "@/components/member-social-links/member-social-links";
+import AvailableBadge from "@/components/available-badge/available-badge";
 import { usePreferences } from "@/preferences/preferences-context";
 import { useTeamData } from "@/data/team-context";
 import { useProjectsData } from "@/data/projects-context";
@@ -17,6 +19,7 @@ const pageCopy = {
     skills: "Skills",
     experience: "Experience",
     projects: "Projects",
+    socialLinks: "Find me online",
     back: "Back to the crew",
     resume: "Download CV",
     resumeComingSoon: "CV coming soon",
@@ -31,6 +34,7 @@ const pageCopy = {
     skills: "مهارت‌ها",
     experience: "سوابق کاری",
     projects: "پروژه‌ها",
+    socialLinks: "شبکه‌های اجتماعی",
     back: "بازگشت به اعضای تیم",
     resume: "دانلود رزومه",
     resumeComingSoon: "رزومه به‌زودی",
@@ -119,16 +123,20 @@ export default function MemberResume(): React.ReactElement {
           {member.bio[locale] && (
             <p className={styles.bio}>{member.bio[locale]}</p>
           )}
-          {!isPrint && (
-            <GlassButton
-              type="button"
-              size="md"
-              onClick={handleDownload}
-              disabled={downloading}
-            >
-              {downloading ? copy.downloading : copy.resume}
-            </GlassButton>
-          )}
+          <MemberSocialLinks title={copy.socialLinks} links={member.socialLinks} />
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            {!isPrint && (
+              <GlassButton
+                type="button"
+                size="md"
+                onClick={handleDownload}
+                disabled={downloading}
+              >
+                {downloading ? copy.downloading : copy.resume}
+              </GlassButton>
+            )}
+            {member.available && <AvailableBadge locale={locale} />}
+          </div>
         </div>
         <div className={styles.portraitWrap}>
           <img

@@ -19,6 +19,11 @@ type HygraphAuthor = {
   avatar?: { url?: string | null } | null;
   bio?: string | null;
   skills?: string | null;
+  githubUrl?: string | null;
+  linkedinUrl?: string | null;
+  xUrl?: string | null;
+  websiteUrl?: string | null;
+  available?: boolean | null;
   sortOrder?: number | null;
   experiences?: HygraphExperience[] | null;
 };
@@ -83,6 +88,13 @@ function normalizeAuthor(en: HygraphAuthor | undefined, fa: HygraphAuthor | unde
     avatar: en?.avatar?.url || fa?.avatar?.url || "",
     bio: localized(en?.bio, fa?.bio),
     skills: localizedSkills(en?.skills, fa?.skills),
+    socialLinks: {
+      githubUrl: en?.githubUrl?.trim() || fa?.githubUrl?.trim() || "",
+      linkedinUrl: en?.linkedinUrl?.trim() || fa?.linkedinUrl?.trim() || "",
+      xUrl: en?.xUrl?.trim() || fa?.xUrl?.trim() || "",
+      websiteUrl: en?.websiteUrl?.trim() || fa?.websiteUrl?.trim() || "",
+    },
+    available: en?.available ?? fa?.available ?? false,
     experiences: mergeExperiences(en?.experiences ?? [], fa?.experiences ?? []),
     sortOrder: en?.sortOrder ?? fa?.sortOrder ?? 0,
   };
@@ -113,6 +125,11 @@ export default {
           avatar { url }
           bio
           skills
+          githubUrl
+          linkedinUrl
+          xUrl
+          websiteUrl
+          available
           sortOrder
           experiences(orderBy: sortOrder_ASC) {
             id
