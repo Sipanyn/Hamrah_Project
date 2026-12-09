@@ -12,11 +12,11 @@ export function getInitialPreferences(): Preferences {
       const parsed = JSON.parse(saved) as Partial<Preferences>;
       return { locale: parsed.locale === "fa" ? "fa" : "en", theme: parsed.theme === "dark" ? "dark" : "light" };
     }
-  } catch {}
+  } catch { /* Storage may be disabled; use defaults. */ }
   return { locale: "en", theme: "light" };
 }
 
 export function persistPreferences(preferences: Preferences): void {
   try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences)); }
-  catch { }
+  catch { /* Storage may be disabled. */ }
 }
