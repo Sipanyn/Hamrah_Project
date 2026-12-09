@@ -2,9 +2,10 @@
     --frame-border: var(--glass-button-border);
     position: relative;
     isolation: isolate;
-    width: min(calc(100% - 2 * var(--page-gutter)), 76rem);
+    width: min(calc(100% - 2 * var(--page-gutter, 1.5rem)), 76rem);
     max-width: 76rem;
-    margin: var(--page-top-gap) auto 2.5rem;
+    margin-inline: auto;
+    margin-block: var(--page-top-gap, 2rem) 2.5rem;
     padding: 1.25rem 1rem 2rem;
     border: 1px solid var(--frame-border);
     border-radius: 1.5rem;
