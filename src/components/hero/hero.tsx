@@ -19,7 +19,7 @@ type HeroProps = {
   missionTo?: string;
 };
 
-export default function Hero({ missionTo = "/#about" }: HeroProps) {
+export default function Hero({ missionTo = "/about" }: HeroProps) {
   const { locale } = usePreferences();
   const t = labels[locale];
 

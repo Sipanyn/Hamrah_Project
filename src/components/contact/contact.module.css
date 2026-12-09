@@ -80,6 +80,15 @@
     width: 100%;
 }
 
+.haveIdea:not(.visible) .content > * { opacity: 0; }
+.visible .heading { animation: idea-enter 600ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+.visible .subheading { animation: idea-enter 600ms cubic-bezier(0.2, 0.75, 0.25, 1) 180ms both; }
+.visible .actions { animation: idea-enter 600ms cubic-bezier(0.2, 0.75, 0.25, 1) 360ms both; }
+@keyframes idea-enter {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .heading {
     margin: 0;
     color: var(--scene-ink);
@@ -97,4 +106,9 @@
 
 .actions {
     margin-top: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haveIdea:not(.visible) .content > * { opacity: 1; }
+  .visible .heading, .visible .subheading, .visible .actions { animation: none; }
 }

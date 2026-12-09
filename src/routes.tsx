@@ -12,6 +12,7 @@ const router = createBrowserRouter([
     element: <SiteLayout />,
     children: [
       { path: "/", lazy: page(() => import("@/pages/home/home")) },
+      { path: "/about", lazy: page(() => import("@/pages/about-nova/about-nova")) },
       { path: "/team", lazy: page(() => import("@/pages/team-members/team-members")) },
       { path: "/team/:slug", lazy: page(() => import("@/pages/member-resume/member-resume")) },
       { path: "/projects", lazy: page(() => import("@/pages/projects-list/projects-list")) },

@@ -13,12 +13,29 @@ const Crew = (): React.ReactElement => {
   const { locale, direction } = usePreferences();
   const { members, status } = useTeamData();
   const t = copy[locale];
+  const sectionRef = useRef<HTMLElement>(null);
+  const [hasEntered, setHasEntered] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || hasEntered) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        setHasEntered(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.01 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [hasEntered]);
+
   return (
     <section
+      ref={sectionRef}
       id="crew"
       dir={direction}
       aria-labelledby="crew-heading"
-      className={styles.crew}
+      className={`${styles.crew} ${hasEntered ? styles.visible : ""}`}
     >
       <div className={styles.inner}>
         <div className={styles.intro}>
@@ -64,9 +81,11 @@ const Crew = (): React.ReactElement => {
             </p>
           )}
           {status === "ready" &&
-            members.map((member) => (
+            members.map((member, index) => (
               <MemberCard
                 key={member.slug}
+                className={styles.cardReveal}
+                style={{ "--card-delay": `${650 + index * 180}ms` } as CSSProperties}
                 name={member.name[locale]}
                 role={member.role[locale]}
                 image={member.avatar}
@@ -82,3 +101,4 @@ const Crew = (): React.ReactElement => {
   );
 };
 export default Crew;
+import { useEffect, useRef, useState, type CSSProperties } from "react";

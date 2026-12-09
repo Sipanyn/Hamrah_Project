@@ -2,6 +2,7 @@
 import MemberCard from "@/components/member-card/member-card";
 import MemberCardSkeleton from "@/components/member-card/member-card-skeleton";
 import SearchBar from "@/components/search/search-bar";
+import FilterChips from "@/components/search/filter-chips";
 import EmptyState from "@/components/search/empty-state";
 import StatusMessage from "@/components/search/status-message";
 import { useListSearch } from "@/components/search/use-list-search";
@@ -58,13 +59,10 @@ const TeamMembers = (): React.ReactElement => {
           onSearch={setQuery}
           placeholder={t.placeholder}
           label={t.searchLabel}
-          filter={{
-            label: t.filterLabel,
-            value: filter,
-            onChange: setFilter,
-            options,
-          }}
         />
+        <div className={styles.filters}>
+          <FilterChips label={t.filterLabel} value={filter} onChange={setFilter} options={options} />
+        </div>
       </header>
 
       {status === "loading" ? (

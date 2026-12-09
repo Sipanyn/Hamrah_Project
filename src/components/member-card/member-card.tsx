@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import type { CSSProperties } from "react";
 import GlassSurface from "@/components/surface/glass-surface";
 import AvailableBadge from "@/components/available-badge/available-badge";
 import styles from "./member-card.module.css";
@@ -8,7 +9,8 @@ type MemberCardProps = {
   role: string;
   image: string;
   to: string;
-  className?: string;
+  className?: string | undefined;
+  style?: CSSProperties | undefined;
   compact?: boolean;
   available?: boolean;
   locale: "en" | "fa";
@@ -20,6 +22,7 @@ export default function MemberCard({
   image,
   to,
   className = "",
+  style,
   compact = false,
   available = false,
   locale,
@@ -27,6 +30,7 @@ export default function MemberCard({
   return (
     <Link
       to={to}
+      style={style}
       className={`group block rounded-card text-text no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-nova-orange focus-visible:outline-offset-4 ${className}`}
     >
       <GlassSurface interactive className="rounded-card">
