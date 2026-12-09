@@ -1,6 +1,6 @@
 ﻿import { useMemo } from "react";
 import MemberCard from "@/components/member-card/member-card";
-import TeamMemberSkeleton from "./skeleton";
+import MemberCardSkeleton from "@/components/member-card/member-card-skeleton";
 import SearchBar from "@/components/search/search-bar";
 import EmptyState from "@/components/search/empty-state";
 import StatusMessage from "@/components/search/status-message";
@@ -18,6 +18,8 @@ const getSearchText = (member: TeamMember) =>
 const getFilterValues = (member: TeamMember) => [
   member.available ? "true" : "false",
 ];
+
+const SKELETON_COUNT = 4;
 
 const TeamMembers = (): React.ReactElement => {
   const { locale } = usePreferences();
@@ -66,19 +68,14 @@ const TeamMembers = (): React.ReactElement => {
       </header>
 
       {status === "loading" ? (
-        <div className={styles.grid}>
-          {Array.from({ length: 4 }).map((_, index) => (
-            <div
-              key={index}
-              className={styles.skeletonCard}
-              aria-hidden="true"
-            >
-              <TeamMemberSkeleton className="portrait-skeleton" />
-              <TeamMemberSkeleton className="name-skeleton" />
-              <TeamMemberSkeleton className="role-skeleton" />
-            </div>
-          ))}
-        </div>
+        <>
+          <p className="sr-only" role="status">{t.loading}</p>
+          <div className={styles.grid}>
+            {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
+              <MemberCardSkeleton key={index} />
+            ))}
+          </div>
+        </>
       ) : status === "error" ? (
         <StatusMessage text={t.error} tone="alert" />
       ) : results.length > 0 ? (
