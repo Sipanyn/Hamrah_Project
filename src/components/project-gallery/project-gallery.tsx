@@ -26,7 +26,7 @@ export default function ProjectGallery(): React.ReactElement {
   return (
     <section className={styles.gallery} dir={direction}>
       <div className={styles.intro}>
-        <span className={styles.eyebrow}>
+        <span className={`${styles.eyebrow} ${locale === "en" ? "latin-metadata" : ""}`}>
           <span className={styles.eyebrowIndex}>{t.eyebrowIndex}</span> —{" "}
           {t.eyebrow}
         </span>

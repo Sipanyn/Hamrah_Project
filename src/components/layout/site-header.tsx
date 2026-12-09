@@ -52,7 +52,7 @@ export default function Navbar() {
   ];
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative whitespace-nowrap py-2 text-[12px] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:bg-nova-orange after:transition-transform ${isActive ? "text-[var(--text)] after:scale-x-100" : "text-[var(--text-secondary)] after:scale-x-0 hover:text-[var(--text)] hover:after:scale-x-100"}`;
+    `${styles.navLink} relative whitespace-nowrap py-2 text-[12px] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-center after:bg-nova-orange after:transition-transform ${isActive ? "text-[var(--text)] after:scale-x-100" : "text-[var(--text-secondary)] after:scale-x-0 hover:text-[var(--text)] hover:after:scale-x-100"}`;
 
   const navItems = (mobile = false) => (
     <>

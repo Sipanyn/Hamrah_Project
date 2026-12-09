@@ -9,6 +9,22 @@
     box-shadow 320ms ease;
 }
 
+.navLink {
+  font-weight: 600;
+}
+
+.navLink[aria-current="page"] {
+  font-weight: 700;
+}
+
+:global(:root[data-theme="light"]) .navLink {
+  color: #273448;
+}
+
+:global(:root[data-theme="light"]) .navLink[aria-current="page"] {
+  color: #111820;
+}
+
 /* A frosted surface keeps the nav — and the open mobile menu — legible in both themes. */
 :global(:root[data-theme="light"]) .novaNavbar:not([data-scrolled="true"]),
 :global(:root[data-theme="dark"]) .novaNavbar:not([data-scrolled="true"]),

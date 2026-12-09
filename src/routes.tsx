@@ -10,6 +10,7 @@ import BlogPosts from "./pages/blog-posts/blog-posts";
 import BlogPostDetails from "./pages/blog-post-details/blog-post-details";
 import NotFound from "./pages/not-found/not-found";
 import ContactUs from "./pages/contact-us/contact-us";
+import AboutNovaPage from "./pages/about-nova/about-nova";
 import SiteLayout from "./components/layout/site-layout";
 
 const router = createBrowserRouter([
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
     element: <SiteLayout />,
     children: [
       { path: "/", element: <Home /> },
+      { path: "/about", element: <AboutNovaPage /> },
       { path: "/team", element: <TeamMembers /> },
       { path: "/team/:slug", element: <MemberResume /> },
       { path: "/projects", element: <ProjectsList /> },
