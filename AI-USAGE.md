@@ -146,3 +146,26 @@ and a `vite preview` smoke test (`/`, `/favicon.svg`, `/api/blog`,
 `/api/team` all respond). Not verified here (no Docker/CI runners in the
 agent sandbox): a real `docker build`/`docker run` and the actual GitHub
 Actions run — both must be done by the team after merging.
+
+## Round 5 — Dec 9, 2026 (crew/team loading skeletons)
+
+- **Loading states share one placeholder:** added
+  `src/components/member-card/member-card-skeleton.tsx` + `.module.css`, a
+  card-shaped placeholder that mirrors `MemberCard` (4:3 portrait, name and
+  role bars, arrow dot, compact/non-compact padding, RTL-safe). `crew.tsx`
+  now renders four `MemberCardSkeleton compact` cards instead of a
+  "Loading the crew…" paragraph, and the team page reuses the same component.
+- **Removed** the old `src/pages/team-members/skeleton.{tsx,css}` — a
+  page-level, global-class skeleton with a hardcoded `@apply` stylesheet that
+  duplicated the card layout.
+- **Accessibility:** the visible text is gone but the loading announcement
+  stays for screen readers via an `sr-only` `role="status"` element, and every
+  placeholder is `aria-hidden`.
+- Checked with a stalled `/api/*` response in the browser: four skeletons in
+  EN/LTR, FA/RTL, light and dark, at 1440 / 390 / 320 px; the crew section
+  keeps its exact loaded height at desktop and the placeholders sit within
+  ~6–10 px of the real cards at narrow widths.
+- Verified in this round: `npm run lint` (0 warnings, 0 errors) and
+  `npm run build` (green). `npm test` could not be run: this branch's
+  `package.json` has no `test` script.
+

@@ -1,0 +1,80 @@
+.portrait {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: color-mix(in srgb, var(--surface-elevated) 72%, transparent);
+    background-image: radial-gradient( ellipse at 50% 45%, color-mix(in srgb, var(--cosmic-blue) 12%, transparent) 0%, color-mix(in srgb, var(--cosmic-blue) 4%, transparent) 42%, transparent 74%);
+}
+
+.details,
+.compactDetails {
+    padding: 1rem;
+}
+
+.shimmer {
+    display: block;
+    border-radius: 0.375rem;
+    background-color: var(--surface-elevated);
+    background-image: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--surface-elevated) 55%, var(--text-muted)) 50%, transparent 100%);
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    animation: shimmer-sweep 1.6s ease-in-out infinite;
+}
+
+.name {
+    width: 60%;
+    height: 0.9375rem;
+}
+
+.role {
+    width: 42%;
+    height: 0.8125rem;
+    margin-top: 0.5625rem;
+}
+
+.arrow {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+@keyframes shimmer-sweep {
+    from {
+        background-position: 150% 0;
+    }
+    to {
+        background-position: -150% 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .compactDetails {
+        padding: 0.7rem;
+    }
+    .name {
+        height: 0.875rem;
+    }
+    .role {
+        height: 0.75rem;
+        margin-top: 0.375rem;
+    }
+    .arrow {
+        width: 0.6875rem;
+        height: 0.6875rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .compactDetails {
+        padding: 0.6rem;
+    }
+    .arrow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shimmer {
+        animation: none;
+        background-image: none;
+    }
+}
