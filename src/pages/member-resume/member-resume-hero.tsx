@@ -9,7 +9,6 @@ import styles from "./member-resume.module.css";
 type Copy = {
   eyebrow: string;
   resume: string;
-  print: string;
   downloading: string;
   back: string;
   socialLinks: string;
@@ -67,13 +66,6 @@ export default function MemberResumeHero({
                   disabled={downloading}
                 >
                   {downloading ? copy.downloading : copy.resume}
-                </GlassButton>
-                <GlassButton
-                  type="button"
-                  size="md"
-                  onClick={() => window.print()}
-                >
-                  {copy.print}
                 </GlassButton>
               </>
             )}
