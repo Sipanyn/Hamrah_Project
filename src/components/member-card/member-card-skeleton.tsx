@@ -1,4 +1,5 @@
 import GlassSurface from "@/components/surface/glass-surface";
+import Skeleton from "@/components/skeleton/skeleton";
 import styles from "./member-card-skeleton.module.css";
 
 type MemberCardSkeletonProps = {
@@ -16,10 +17,10 @@ export default function MemberCardSkeleton({
           className={`flex items-end justify-between gap-3 ${compact ? styles.compactDetails : styles.details}`}
         >
           <div className="min-w-0 flex-1">
-            <span className={`${styles.shimmer} ${styles.name}`} />
-            <span className={`${styles.shimmer} ${styles.role}`} />
+            <Skeleton className={styles.name} />
+            <Skeleton className={styles.role} />
           </div>
-          <span className={`${styles.shimmer} shrink-0 ${styles.arrow}`} />
+          <Skeleton className={`${styles.arrow} shrink-0`} />
         </div>
       </GlassSurface>
     </div>

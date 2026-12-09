@@ -1,7 +1,7 @@
 import GlassButton from "@/components/button/glass-button";
 import MemberCard from "@/components/member-card/member-card";
 import MemberCardSkeleton from "@/components/member-card/member-card-skeleton";
-import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
+
 import { usePreferences } from "@/preferences/use-preferences";
 import { useTeamData } from "@/data/use-team-data";
 import styles from "./crew.module.css";
@@ -44,32 +44,38 @@ const Crew = (): React.ReactElement => {
               className={`${styles.cta} no-underline`}
             >
               {t.cta}
-              <ArrowIcon pointing={direction === "rtl" ? "left" : "right"} />
             </GlassButton>
           </div>
         </div>
         <div className={styles.grid}>
           {status === "loading" && (
             <>
-              <p className="sr-only" role="status">{t.loading}</p>
+              <p className="sr-only" role="status">
+                {t.loading}
+              </p>
               {Array.from({ length: SKELETON_COUNT }).map((_, index) => (
                 <MemberCardSkeleton key={index} compact />
               ))}
             </>
           )}
-          {status === "error" && <p className={styles.description} role="alert">{t.error}</p>}
-          {status === "ready" && members.map((member) => (
-            <MemberCard
-              key={member.slug}
-              name={member.name[locale]}
-              role={member.role[locale]}
-              image={member.avatar}
-              available={member.available}
-              locale={locale}
-              to={`/team/${member.slug}`}
-              compact
-            />
-          ))}
+          {status === "error" && (
+            <p className={styles.description} role="alert">
+              {t.error}
+            </p>
+          )}
+          {status === "ready" &&
+            members.map((member) => (
+              <MemberCard
+                key={member.slug}
+                name={member.name[locale]}
+                role={member.role[locale]}
+                image={member.avatar}
+                available={member.available}
+                locale={locale}
+                to={`/team/${member.slug}`}
+                compact
+              />
+            ))}
         </div>
       </div>
     </section>
