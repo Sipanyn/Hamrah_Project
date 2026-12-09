@@ -155,16 +155,43 @@ Actions run — both must be done by the team after merging.
   role bars, arrow dot, compact/non-compact padding, RTL-safe). `crew.tsx`
   now renders four `MemberCardSkeleton compact` cards instead of a
   "Loading the crew…" paragraph, and the team page reuses the same component.
+- **Project gallery too:** `ProjectGallery` ignored the projects `status`, so
+  the home page mounted an empty Swiper with live arrows while the request was
+  in flight. It now consumes `status`, renders `ProjectSliderSkeleton`
+  (`project-slider/project-slider-skeleton.tsx`, three `ProjectCardSkeleton`
+  cards in the slider's own sizing/mask/peek geometry) while loading, and a
+  `StatusMessage` on failure instead of silently showing nothing.
+  `ProjectCardSkeleton` mirrors `ProjectCard` (2.1 aspect ratio, row-reverse
+  layout, 42%/58% split, icon + mission + title + owner bars). Added `loading`
+  and `error` copy to `project-gallery.data.ts` for both locales.
+- **Shared primitive:** added `src/components/skeleton/` (one shimmer block,
+  `aria-hidden`, honours `prefers-reduced-motion`); `MemberCardSkeleton` and
+  `ProjectCardSkeleton` both build their bars from it, so the shimmer
+  keyframes exist once.
+- **Projects list too:** `src/pages/projects-list/projects-list.tsx` swapped its
+  "Loading projects…" line for `ProjectResultsSkeleton`
+  (`project-results-skeleton.tsx`), which renders three `ProjectCardSkeleton`
+  cards inside the existing `projects-list.module.css` grid — same 286×144 px
+  card box as the loaded results, so the list does not jump when data lands.
+  The visible text moved to an `sr-only` `role="status"`.
+- **Filter chips too:** `ProjectFilterControls` is replaced by
+  `project-filter-controls-skeleton.tsx` while the projects request runs — four
+  pill placeholders laid out as two rows of two, reusing the `Skeleton`
+  primitive and the chip geometry from `search-bar.module.css`
+  (`min-height: 2.25rem`, `--radius-pill`, `0.5rem` gap/padding). The filter
+  block and the whole page header measure exactly the same height in both
+  states, so nothing below it moves.
 - **Removed** the old `src/pages/team-members/skeleton.{tsx,css}` — a
   page-level, global-class skeleton with a hardcoded `@apply` stylesheet that
   duplicated the card layout.
 - **Accessibility:** the visible text is gone but the loading announcement
   stays for screen readers via an `sr-only` `role="status"` element, and every
   placeholder is `aria-hidden`.
-- Checked with a stalled `/api/*` response in the browser: four skeletons in
-  EN/LTR, FA/RTL, light and dark, at 1440 / 390 / 320 px; the crew section
-  keeps its exact loaded height at desktop and the placeholders sit within
-  ~6–10 px of the real cards at narrow widths.
+- Checked with a stalled `/api/*` response in the browser: skeletons in
+  EN/LTR, FA/RTL, light and dark at 1440 / 768 / 390 / 320 px. The gallery's
+  skeleton cards measure 416×198 px against 416×198 px for the real cards,
+  the section is within 8 px of its loaded height, and no viewport overflows
+  horizontally.
 - Verified in this round: `npm run lint` (0 warnings, 0 errors) and
   `npm run build` (green). `npm test` could not be run: this branch's
   `package.json` has no `test` script.

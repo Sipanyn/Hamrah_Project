@@ -1,5 +1,7 @@
 import ProjectFilterControls from "./project-filter-controls";
+import ProjectFilterControlsSkeleton from "./project-filter-controls-skeleton";
 import ProjectResults from "./project-results";
+import ProjectResultsSkeleton from "./project-results-skeleton";
 import SearchBar from "@/components/search/search-bar";
 import EmptyState from "@/components/search/empty-state";
 import StatusMessage from "@/components/search/status-message";
@@ -23,17 +25,22 @@ export default function ProjectsList(): React.ReactElement {
       <SearchBar className={styles.search} value={filters.query} onSearch={filters.setQuery}
         placeholder={t.placeholder} label={t.searchLabel} />
       <div className={styles.filters}>
-        <ProjectFilterControls projects={projects} members={members} locale={locale}
-          allLabel={t.all} member={filters.member} tag={filters.tag}
-          setMember={filters.setMember} setTag={filters.setTag}
-          memberLabel={t.memberFilterLabel} tagLabel={t.tagFilterLabel} />
+        {status === "loading" ? <ProjectFilterControlsSkeleton /> : (
+          <ProjectFilterControls projects={projects} members={members} locale={locale}
+            allLabel={t.all} member={filters.member} tag={filters.tag}
+            setMember={filters.setMember} setTag={filters.setTag}
+            memberLabel={t.memberFilterLabel} tagLabel={t.tagFilterLabel} />
+        )}
       </div>
     </header>
 
     {status === "ready" && <p role="status" className={styles.count}>
       {t.count(filters.results.length)}
     </p>}
-    {status === "loading" ? <StatusMessage text={t.loading} /> : null}
+    {status === "loading" ? <>
+      <p className="sr-only" role="status">{t.loading}</p>
+      <ProjectResultsSkeleton />
+    </> : null}
     {status === "error" ? <StatusMessage text={t.error} tone="alert" /> : null}
     {status === "ready" && filters.results.length > 0 &&
       <ProjectResults projects={filters.results} members={members} locale={locale} />}

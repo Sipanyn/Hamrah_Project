@@ -7,6 +7,8 @@ type LocaleLabels = {
   viewAll: string;
   previous: string;
   next: string;
+  loading: string;
+  error: string;
 };
 
 export const labels: Record<"en" | "fa", LocaleLabels> = {
@@ -19,6 +21,8 @@ export const labels: Record<"en" | "fa", LocaleLabels> = {
     viewAll: "View All Projects",
     previous: "Previous project",
     next: "Next project",
+    loading: "Loading projects…",
+    error: "The projects could not be loaded. Please try again later.",
   },
   fa: {
     eyebrowIndex: "۰۲",
@@ -29,5 +33,7 @@ export const labels: Record<"en" | "fa", LocaleLabels> = {
     viewAll: "مشاهده همه پروژه‌ها",
     previous: "پروژه قبلی",
     next: "پروژه بعدی",
+    loading: "در حال بارگذاری پروژه‌ها…",
+    error: "بارگذاری پروژه‌ها ممکن نشد. لطفاً بعداً دوباره تلاش کنید.",
   },
 };
