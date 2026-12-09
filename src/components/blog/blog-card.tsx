@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import type { CSSProperties } from "react";
 import GlassSurface from "@/components/surface/glass-surface";
 import PostCover from "./post-cover";
 import TagPill from "./tag-pill";
@@ -10,12 +11,14 @@ type BlogCardProps = {
   /** "compact" is the smaller card used in the home page journal section. */
   variant?: "default" | "compact";
   className?: string;
+  style?: CSSProperties | undefined;
 };
 
 export default function BlogCard({
   post,
   variant = "default",
   className = "",
+  style,
 }: BlogCardProps) {
   const { locale } = usePreferences();
   const author = post.author;
@@ -25,6 +28,7 @@ export default function BlogCard({
   return (
     <Link
       to={`/blog/${post.slug}`}
+      style={style}
       className={`group block h-full rounded-card text-text no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-nova-orange focus-visible:outline-offset-4 ${className}`}
     >
       <GlassSurface interactive className="flex h-full flex-col rounded-card">

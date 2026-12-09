@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import GlassButton from "@/components/button/glass-button";
 import { usePreferences } from "@/preferences/preferences-context";
 import styles from "./contact.module.css";
@@ -17,14 +18,35 @@ const copy = {
 
 const Contact = (): React.ReactElement => {
   const { locale, direction } = usePreferences();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [hasEntered, setHasEntered] = useState(false);
   const t = copy[locale];
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || hasEntered) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.01 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [hasEntered]);
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       dir={direction}
       aria-labelledby="have-idea-heading"
-      className={`${styles.haveIdea} border-t border-(--border)`}
+      className={`${styles.haveIdea} ${hasEntered ? styles.visible : ""} border-t border-(--border)`}
     >
       <div aria-hidden="true" className={styles.horizon} />
       <div aria-hidden="true" className={styles.veil} />

@@ -72,5 +72,13 @@
   }
 }
 
+@media (min-width: 768px) and (max-width: 1024px) {
+  .grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 1.5rem) / 2);
+    justify-self: center;
+  }
+}
+
 
 

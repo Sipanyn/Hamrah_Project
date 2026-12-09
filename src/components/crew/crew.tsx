@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import GlassButton from "@/components/button/glass-button";
 import MemberCard from "@/components/member-card/member-card";
 import { ArrowIcon } from "@/components/project-gallery/arrow-icon";
@@ -32,13 +33,34 @@ const Crew = (): React.ReactElement => {
   const { locale, direction } = usePreferences();
   const { members, status } = useTeamData();
   const t = copy[locale];
+  const sectionRef = useRef<HTMLElement>(null);
+  const [hasEntered, setHasEntered] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || hasEntered) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.01 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [hasEntered]);
 
   return (
     <section
+      ref={sectionRef}
       id="crew"
       dir={direction}
       aria-labelledby="crew-heading"
-      className={styles.crew}
+      className={`${styles.crew} ${hasEntered ? styles.visible : ""}`}
     >
       <div className={styles.inner}>
         <div className={styles.intro}>
@@ -72,9 +94,11 @@ const Crew = (): React.ReactElement => {
         <div className={styles.grid}>
           {status === "loading" && <p className={styles.description} role="status">{t.loading}</p>}
           {status === "error" && <p className={styles.description} role="alert">{t.error}</p>}
-          {status === "ready" && members.map((member) => (
+          {status === "ready" && members.map((member, index) => (
             <MemberCard
               key={member.slug}
+              className={styles.cardReveal}
+              style={{ "--card-delay": `${650 + index * 180}ms` } as CSSProperties}
               name={member.name[locale]}
               role={member.role[locale]}
               image={member.avatar}

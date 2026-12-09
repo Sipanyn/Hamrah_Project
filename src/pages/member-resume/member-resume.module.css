@@ -89,9 +89,10 @@
 .portraitWrap {
   position: relative;
   display: grid;
-  align-self: stretch;
+  align-self: center;
+  width: 100%;
   min-height: 26rem;
-  place-items: end center;
+  place-items: center;
 }
 
 .portraitWrap::after {
@@ -110,7 +111,7 @@
   width: min(100%, 34rem);
   max-height: 32rem;
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center;
   filter: drop-shadow(0 1rem 2rem rgb(0 0 0 / 24%));
 }
 
