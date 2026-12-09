@@ -26,6 +26,16 @@
   z-index: 1;
 }
 
+.availabilityBadge {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+  white-space: normal;
+  text-align: center;
+}
+
 /* Optional denser variant used by the crew row. The base values match the
    default card; the phone query is what actually makes it compact. */
 .compactDetails {

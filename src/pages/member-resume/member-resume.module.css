@@ -1,8 +1,8 @@
 .page {
-  width: calc(100% - 3rem);
+  width: min(calc(100% - 2 * var(--page-gutter)), 76rem);
   max-width: 76rem;
   margin: 0 auto;
-  padding: 1.25rem 0 4rem;
+  padding: var(--page-top-gap) 0 4rem;
   color: var(--text);
   overflow-x: clip;
 }
@@ -168,8 +168,8 @@
 
 @media (max-width: 760px) {
   .page {
-    width: calc(100% - 2rem);
-    max-width: 40rem;
+    width: min(calc(100% - 2 * var(--page-gutter)), 76rem);
+    max-width: 76rem;
     padding-block-start: 0.75rem;
   }
 
