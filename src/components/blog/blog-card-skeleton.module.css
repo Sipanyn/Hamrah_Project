@@ -1,0 +1,13 @@
+.cover {
+    width: 100%;
+    background-color: color-mix(in srgb, var(--surface-elevated) 72%, transparent);
+    background-image: radial-gradient( ellipse at 50% 45%, color-mix(in srgb, var(--cosmic-blue) 12%, transparent) 0%, color-mix(in srgb, var(--cosmic-blue) 4%, transparent) 42%, transparent 74%);
+}
+
+.coverSquare {
+    aspect-ratio: 16 / 9;
+}
+
+.coverWide {
+    aspect-ratio: 16 / 8;
+}

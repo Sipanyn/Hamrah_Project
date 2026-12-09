@@ -6,6 +6,7 @@ export const copy = {
     headingSecond: "our journey.",
     description: "Insights, ideas and thoughts from our space.",
     cta: "Read Journal",
+    loading: "Loading journal posts",
   },
   fa: {
     index: "۰۴",
@@ -14,6 +15,7 @@ export const copy = {
     headingSecond: "سفر ما.",
     description: "نگاه‌ها، ایده‌ها و فکرهایی از فضای ما.",
     cta: "خواندن یادداشت‌ها",
+    loading: "در حال بارگذاری یادداشت‌ها",
   },
 } as const;
 
