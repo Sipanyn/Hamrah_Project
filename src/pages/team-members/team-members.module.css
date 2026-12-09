@@ -1,72 +1,10 @@
-.page {
-    width: min(calc(100% - 2 * var(--page-gutter)), 76rem);
-    margin-inline: auto;
-    padding-block: var(--page-top-gap) 4rem;
-    color: var(--text);
-  }
-  
-  .header {
-    display: grid;
-    direction: ltr;
-    grid-template-areas:
-      "title search"
-      "filters .";
-    grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
-    align-items: end;
-    column-gap: 2rem;
-    row-gap: 1.5rem;
-    margin-block-end: 2rem;
-  }
-  
-  .title {
-    grid-area: title;
-    margin: 0;
-    color: var(--text);
-    font-size: var(--text-page-title);
-    line-height: 1.1;
-  }
-  
-  .search {
-    grid-area: search;
-    width: 100%;
-  }
-
-  .filters {
-    grid-area: filters;
-    min-width: 0;
-  }
-  
-  .grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
-  
-  @media (min-width: 640px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  
-  @media (min-width: 768px) {
-    .header {
-      margin-block-end: 2.5rem;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .header {
-      grid-template-areas:
-        "title"
-        "search"
-        "filters";
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 1.25rem;
-    }
-  }
-  
-  @media (min-width: 1024px) {
-    .grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
+.page { width:min(calc(100% - 2 * var(--page-gutter)),76rem); margin-inline:auto; padding-block:var(--page-top-gap) 4rem; color:var(--text); }
+.header { display:grid; direction:ltr; grid-template-areas:"title search" "filters ."; grid-template-columns:minmax(0,1fr) minmax(20rem,26rem); align-items:end; column-gap:2rem; row-gap:1.5rem; margin-block-end:2rem; }
+.title { grid-area:title; margin:0; color:var(--text); font-size:var(--text-page-title); line-height:1.1; }
+.search { grid-area:search; width:100%; }
+.filters { grid-area:filters; min-width:0; }
+.grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){.header{margin-block-end:2.5rem}}
+@media(max-width:767px){.header{grid-template-areas:"title" "search" "filters";grid-template-columns:minmax(0,1fr);row-gap:1.25rem}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

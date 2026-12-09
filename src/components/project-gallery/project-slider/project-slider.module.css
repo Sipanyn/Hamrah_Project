@@ -185,13 +185,13 @@
     }
 }
 
-:global([data-theme="light"]) .arrow {
+ :global([data-theme="light"]) .arrow {
     border-color: rgb(15 23 42 / 15%);
     background: #ffffff;
     color: #0f172a;
 }
 
-:global([data-theme="light"]) .arrow:hover {
+ :global([data-theme="light"]) .arrow:hover {
     border-color: #475569;
     background: #f1f5f9;
 }

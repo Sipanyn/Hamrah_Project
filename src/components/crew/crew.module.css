@@ -1,202 +1,141 @@
-/* 01 — The Crew. Dark mode is the primary design; every colour comes from the
-   tokens in index.css so the section also adapts when the theme is light. */
-
 .crew {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  /* Keep the fixed header from covering the eyebrow when linked to #crew. */
-  scroll-margin-top: 6rem;
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(
-      circle at 6% 12%,
-      color-mix(in srgb, var(--cosmic-blue) 16%, transparent),
-      transparent 34%
-    ),
-    radial-gradient(
-      circle at 96% 88%,
-      color-mix(in srgb, var(--nova-orange) 9%, transparent),
-      transparent 30%
-    );
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    scroll-margin-top: 6rem;
+    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+    background-color: var(--bg);
+    background-image: radial-gradient( circle at 6% 12%, color-mix(in srgb, var(--cosmic-blue) 16%, transparent), transparent 34%), radial-gradient( circle at 96% 88%, color-mix(in srgb, var(--nova-orange) 9%, transparent), transparent 30%);
 }
 
-/* A handful of faint star specks keeps the wide canvas from feeling flat. */
 .crew::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    radial-gradient(1px 1px at 14% 26%, var(--text-muted) 99%, transparent),
-    radial-gradient(1px 1px at 32% 78%, var(--text-muted) 99%, transparent),
-    radial-gradient(1px 1px at 47% 16%, var(--text-muted) 99%, transparent),
-    radial-gradient(1px 1px at 63% 64%, var(--text-muted) 99%, transparent),
-    radial-gradient(1px 1px at 78% 34%, var(--text-muted) 99%, transparent),
-    radial-gradient(1px 1px at 91% 72%, var(--text-muted) 99%, transparent);
-  opacity: 0.55;
-  content: "";
-  pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: radial-gradient(1px 1px at 14% 26%, var(--text-muted) 99%, transparent), radial-gradient(1px 1px at 32% 78%, var(--text-muted) 99%, transparent), radial-gradient(1px 1px at 47% 16%, var(--text-muted) 99%, transparent), radial-gradient(1px 1px at 63% 64%, var(--text-muted) 99%, transparent), radial-gradient(1px 1px at 78% 34%, var(--text-muted) 99%, transparent), radial-gradient(1px 1px at 91% 72%, var(--text-muted) 99%, transparent);
+    opacity: 0.55;
+    content: "";
+    pointer-events: none;
 }
 
 .inner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 2.6fr);
-  align-items: center;
-  gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  width: 100%;
-  max-width: 88rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 2.6fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 .intro {
-  min-width: 0;
-  text-align: start;
+    min-width: 0;
+    text-align: start;
 }
 
-.crew:not(.visible) .intro,
-.crew:not(.visible) .cardReveal {
-  opacity: 0;
-}
-
-.visible .intro {
-  animation: crew-intro-enter 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
-.visible .cardReveal {
-  animation: crew-card-enter 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-  animation-delay: var(--card-delay, 650ms);
-}
-
+.crew:not(.visible) .intro, .crew:not(.visible) .cardReveal { opacity: 0; }
+.visible .intro { animation: crew-intro-enter 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+.visible .cardReveal { animation: crew-card-enter 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both; animation-delay: var(--card-delay, 650ms); }
 @keyframes crew-intro-enter {
-  from {
-    opacity: 0;
-    transform: translateY(1.25rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes crew-card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem) scale(0.985);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(1.5rem) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--text-eyebrow);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
 }
 
 .index {
-  color: var(--nova-orange);
-  font-weight: 500;
+    color: var(--nova-orange);
+    font-weight: 500;
 }
 
 .dash {
-  color: var(--text-muted);
+    color: var(--text-muted);
 }
 
 .heading {
-  margin: clamp(0.6rem, 1.2vw, 1rem) 0 0;
-  color: var(--text);
-  font-size: clamp(1.75rem, 2.3vw, 2.5rem);
-  line-height: 1.15;
-  text-wrap: balance;
+    margin: clamp(0.6rem, 1.2vw, 1rem) 0 0;
+    color: var(--text);
+    font-size: clamp(1.75rem, 2.3vw, 2.5rem);
+    line-height: 1.15;
+    text-wrap: balance;
 }
 
 .description {
-  max-width: 21rem;
-  margin: clamp(0.9rem, 2vw, 1.5rem) 0 0;
-  color: var(--text-secondary);
-  font-size: var(--text-body-fluid);
-  line-height: 1.7;
+    max-width: 21rem;
+    margin: clamp(0.9rem, 2vw, 1.5rem) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--text-body-fluid);
+    line-height: 1.7;
 }
 
 .actions {
-  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .cta {
-  font-size: 0.8125rem !important;
-  white-space: nowrap;
+    font-size: 0.8125rem !important;
+    white-space: nowrap;
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.3vw, 1.25rem);
-  min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.3vw, 1.25rem);
+    min-width: 0;
 }
 
-/* Below the wide-desktop composition the story moves above the cards. */
 @media (max-width: 1280px) {
-  .inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 3rem);
-  }
-
-  .intro {
-    max-width: 36rem;
-  }
-
-  .description {
-    max-width: 30rem;
-  }
+    .inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(2rem, 4vw, 3rem);
+    }
+    .intro {
+        max-width: 36rem;
+    }
+    .description {
+        max-width: 30rem;
+    }
 }
 
 @media (max-width: 900px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 560px) {
-  .crew {
-    padding-block: 3rem;
-  }
-
-  .heading {
-    font-size: clamp(1.7rem, 7vw, 2.25rem);
-  }
-
-  .description {
-    max-width: 100%;
-  }
+    .crew {
+        padding-block: 3rem;
+    }
+    .heading {
+        font-size: clamp(1.7rem, 7vw, 2.25rem);
+    }
+    .description {
+        max-width: 100%;
+    }
 }
 
-/* Phones keep the two-column grid — one column made the portraits enormous.
-   A tighter gutter leaves more room for each card at 320px. */
 @media (max-width: 420px) {
-  .grid {
-    gap: 0.625rem;
-  }
+    .grid {
+        gap: 0.625rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crew:not(.visible) .intro,
-  .crew:not(.visible) .cardReveal {
-    opacity: 1;
-  }
-
-  .visible .intro,
-  .visible .cardReveal {
-    animation: none;
-  }
+  .crew:not(.visible) .intro, .crew:not(.visible) .cardReveal { opacity: 1; }
+  .visible .intro, .visible .cardReveal { animation: none; }
 }

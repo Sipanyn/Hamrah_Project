@@ -39,8 +39,8 @@
     outline-offset: 4px;
 }
 
-:global(html[dir="rtl"]) .backLink span,
-:global(html[dir="rtl"]) .external {
+ :global(html[dir="rtl"]) .backLink span,
+ :global(html[dir="rtl"]) .external {
     transform: scaleX(-1);
 }
 

@@ -1,61 +1,9 @@
-.page {
-    width: min(calc(100% - 2 * var(--page-gutter)), 76rem);
-    margin-inline: auto;
-    padding-block: var(--page-top-gap) 4rem;
-    color: var(--text);
-  }
-  
-  .header {
-    display: grid;
-    direction: ltr;
-    grid-template-areas:
-      "title search"
-      "filters .";
-    grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
-    align-items: end;
-    column-gap: 2rem;
-    row-gap: 1.5rem;
-    margin-block-end: 2rem;
-  }
-  
-  .title {
-    grid-area: title;
-    margin: 0;
-    color: var(--text);
-    font-size: var(--text-page-title);
-    line-height: 1.1;
-  }
-  
-  .search {
-    grid-area: search;
-    width: 100%;
-  }
-
-  .filters {
-    grid-area: filters;
-    min-width: 0;
-  }
-  
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 26rem));
-    justify-content: center;
-    gap: 1.5rem;
-  }
-  
-  @media (min-width: 768px) {
-    .header {
-      margin-block-end: 2.5rem;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .header {
-      grid-template-areas:
-        "title"
-        "search"
-        "filters";
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 1.25rem;
-    }
-  }
+.page { width:min(calc(100% - 2 * var(--page-gutter)),76rem); margin-inline:auto; padding-block:var(--page-top-gap) 4rem; color:var(--text); }
+.header { display:grid; direction:ltr; grid-template-areas:"title search" "filters ."; grid-template-columns:minmax(0,1fr) minmax(20rem,26rem); align-items:end; column-gap:2rem; row-gap:1.5rem; margin-block-end:2rem; }
+.title { grid-area:title; margin:0; color:var(--text); font-size:var(--text-page-title); line-height:1.1; }
+.search { grid-area:search; width:100%; }
+.filters { grid-area:filters; display:grid; gap:.5rem; min-width:0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),26rem)); justify-content:center; gap:1.5rem; }
+.count { margin:0 0 1rem; color:var(--text-secondary); font-size:.875rem; }
+@media(min-width:768px){.header{margin-block-end:2.5rem}}
+@media(max-width:767px){.header{grid-template-areas:"title" "search" "filters";grid-template-columns:minmax(0,1fr);row-gap:1.25rem}}

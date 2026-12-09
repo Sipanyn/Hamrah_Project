@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import GlassButton from "@/components/button/glass-button";
 import TextInput from "@/components/input/text-input";
 import TextareaInput from "@/components/input/textarea-input";

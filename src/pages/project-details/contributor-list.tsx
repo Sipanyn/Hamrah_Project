@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { usePreferences } from "@/preferences/preferences-context";
-import { useTeamData } from "@/data/team-context";
+import { usePreferences } from "@/preferences/use-preferences";
+import { useTeamData } from "@/data/use-team-data";
 import styles from "./project-details.module.css";
 
 type ContributorListProps = {

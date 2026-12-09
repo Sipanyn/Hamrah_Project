@@ -16,8 +16,8 @@
     box-shadow: var(--liquid-outline), inset 0 1px 1px var(--liquid-highlight), inset 0 -2px 4px var(--liquid-shade), 0 4px 12px rgb(0 0 0 / 12%);
 }
 
-:root[data-theme="dark"] .glass-surface,
-:root.dark .glass-surface {
+ :root[data-theme="dark"] .glass-surface,
+ :root.dark .glass-surface {
     --liquid-fill: rgb(255 255 255 / 7%);
     --liquid-fill-hover: rgb(255 255 255 / 12%);
 }

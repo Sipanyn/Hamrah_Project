@@ -1,4 +1,4 @@
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import { tagLabels, type TagKey } from "@/data/posts";
 
 type TagPillProps = {

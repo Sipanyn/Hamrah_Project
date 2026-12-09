@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import GlassButton from "@/components/button/glass-button";
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import styles from "./contact.module.css";
 
 const copy = {

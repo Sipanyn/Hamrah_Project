@@ -1,4 +1,4 @@
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import { Link } from "react-router";
 import type { Post } from "@/data/posts";
 import PostCover from "./post-cover";
@@ -7,7 +7,6 @@ type RelatedPostItemProps = {
   post: Post;
 };
 
-/** سطر کوچک پست مرتبط: تصویر مربعی + عنوان. برای ستون کناری صفحه‌ی مقاله. */
 export default function RelatedPostItem({ post }: RelatedPostItemProps) {
   const { locale } = usePreferences();
 

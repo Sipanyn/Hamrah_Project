@@ -1,15 +1,15 @@
 .button {
-  flex: 0 0 2.5rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
 }
 
 .button :global(.glass-button__content) {
-  padding: 0;
+    padding: 0;
 }
 
 .icon {
-  width: 1.125rem;
-  height: 1.125rem;
+    width: 1.125rem;
+    height: 1.125rem;
 }

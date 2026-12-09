@@ -1,4 +1,4 @@
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import GlassButton from "@/components/button/glass-button";
 import styles from "./about-nova.module.css";
 

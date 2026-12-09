@@ -1,0 +1,28 @@
+﻿export const copy = {
+  en: {
+    title: "Team Members",
+    placeholder: "Search members...",
+    searchLabel: "Search members",
+    filterLabel: "Filter members by availability",
+    all: "All",
+    availableOnly: "Available for collaboration",
+    emptyTitle: "No members found.",
+    emptyText: "Try a different name or role, or clear the filters.",
+    clear: "Clear filters",
+    loading: "Loading team...",
+    error: "The team could not be loaded. Please try again later.",
+  },
+  fa: {
+    title: "اعضای تیم",
+    placeholder: "جست‌وجو در اعضای تیم...",
+    searchLabel: "جست‌وجو در اعضای تیم",
+    filterLabel: "فیلتر اعضا بر اساس آمادگی همکاری",
+    all: "همه",
+    availableOnly: "آماده همکاری",
+    emptyTitle: "عضوی پیدا نشد.",
+    emptyText: "نام یا نقش دیگری را امتحان کنید یا فیلترها را پاک کنید.",
+    clear: "پاک کردن فیلترها",
+    loading: "در حال بارگذاری اعضای تیم...",
+    error: "بارگذاری اعضای تیم ممکن نشد. لطفاً بعداً دوباره تلاش کنید.",
+  },
+} as const;

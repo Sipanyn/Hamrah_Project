@@ -1,29 +1,24 @@
 .portrait {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
 }
 
 .portrait::before {
-  position: absolute;
-  z-index: 0;
-  inset: 6% 10% 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    color-mix(in srgb, var(--cosmic-blue) 12%, transparent) 0%,
-    color-mix(in srgb, var(--cosmic-blue) 4%, transparent) 42%,
-    transparent 74%
-  );
-  content: "";
-  filter: blur(22px);
-  pointer-events: none;
+    position: absolute;
+    z-index: 0;
+    inset: 6% 10% 0;
+    border-radius: 50%;
+    background: radial-gradient( ellipse at 50% 45%, color-mix(in srgb, var(--cosmic-blue) 12%, transparent) 0%, color-mix(in srgb, var(--cosmic-blue) 4%, transparent) 42%, transparent 74%);
+    content: "";
+    filter: blur(22px);
+    pointer-events: none;
 }
 
 .portraitImage {
-  position: relative;
-  z-index: 1;
+    position: relative;
+    z-index: 1;
 }
 
 .availabilityBadge {
@@ -36,56 +31,44 @@
   text-align: center;
 }
 
-/* Optional denser variant used by the crew row. The base values match the
-   default card; the phone query is what actually makes it compact. */
 .compactDetails {
-  padding: 1rem;
+    padding: 1rem;
 }
 
 .compactName {
-  font-size: 0.875rem;
+    font-size: 0.875rem;
 }
 
 .compactArrow {
-  font-size: 1rem;
+    font-size: 1rem;
 }
 
 @media (max-width: 640px) {
-  .compactDetails {
-    gap: 0.5rem;
-    padding: 0.7rem;
-  }
-
-  .compactName {
-    font-size: 0.8125rem;
-  }
-
-  .compactArrow {
-    font-size: 0.875rem;
-  }
+    .compactDetails {
+        gap: 0.5rem;
+        padding: 0.7rem;
+    }
+    .compactName {
+        font-size: 0.8125rem;
+    }
+    .compactArrow {
+        font-size: 0.875rem;
+    }
 }
 
 @media (max-width: 360px) {
-  .compactDetails {
-    padding: 0.6rem;
-  }
-
-  .compactName {
-    font-size: 0.75rem;
-  }
-
-  /* At 320px the arrow costs more space than it adds, so names get the row. */
-  .compactArrow {
-    display: none;
-  }
+    .compactDetails {
+        padding: 0.6rem;
+    }
+    .compactName {
+        font-size: 0.75rem;
+    }
+    .compactArrow {
+        display: none;
+    }
 }
 
-:global(:root[data-theme="dark"]) .portrait::before,
-:global(:root.dark) .portrait::before {
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    color-mix(in srgb, var(--cosmic-blue) 22%, transparent) 0%,
-    color-mix(in srgb, var(--cosmic-blue) 8%, transparent) 42%,
-    transparent 74%
-  );
+ :global(:root[data-theme="dark"]) .portrait::before,
+ :global(:root.dark) .portrait::before {
+    background: radial-gradient( ellipse at 50% 45%, color-mix(in srgb, var(--cosmic-blue) 22%, transparent) 0%, color-mix(in srgb, var(--cosmic-blue) 8%, transparent) 42%, transparent 74%);
 }

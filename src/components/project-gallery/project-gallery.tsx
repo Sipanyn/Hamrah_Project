@@ -1,15 +1,16 @@
-import { usePreferences } from "@/preferences/preferences-context";
+import { usePreferences } from "@/preferences/use-preferences";
 import { labels } from "./project-gallery.data";
-
 import ProjectSlider from "./project-slider/project-slider";
+import ProjectSliderSkeleton from "./project-slider/project-slider-skeleton";
+import StatusMessage from "@/components/search/status-message";
 import GlassButton from "@/components/button/glass-button";
 import styles from "./project-gallery.module.css";
-import { useProjectsData } from "@/data/projects-context";
-import { useTeamData } from "@/data/team-context";
+import { useProjectsData } from "@/data/use-projects-data";
+import { useTeamData } from "@/data/use-team-data";
 
 export default function ProjectGallery(): React.ReactElement {
   const { locale, direction } = usePreferences();
-  const { projects } = useProjectsData();
+  const { projects, status } = useProjectsData();
   const { members } = useTeamData();
   const t = labels[locale];
   const sliderProjects = projects.map((project) => ({
@@ -43,12 +44,21 @@ export default function ProjectGallery(): React.ReactElement {
         </div>
       </div>
 
-      <ProjectSlider
-        projects={sliderProjects}
-        direction={direction}
-        previousLabel={t.previous}
-        nextLabel={t.next}
-      />
+      {status === "loading" ? (
+        <>
+          <p className="sr-only" role="status">{t.loading}</p>
+          <ProjectSliderSkeleton />
+        </>
+      ) : status === "error" ? (
+        <StatusMessage text={t.error} tone="alert" />
+      ) : (
+        <ProjectSlider
+          projects={sliderProjects}
+          direction={direction}
+          previousLabel={t.previous}
+          nextLabel={t.next}
+        />
+      )}
     </section>
   );
 }
