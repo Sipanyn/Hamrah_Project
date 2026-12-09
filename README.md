@@ -3,6 +3,8 @@
 A bilingual (English/Persian) team portfolio built with React, TypeScript,
 Vite, React Router, Tailwind CSS, and Hygraph-backed API routes.
 
+live URL:https://hamrah-project.vercel.app/
+
 ## Features
 
 - Home, team, member résumé, projects, project details, blog, contact, and 404 pages.
