@@ -197,3 +197,66 @@ button {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* Clean print output (Ctrl+P / paper): ink-friendly colors, no chrome. */
+
+@media print {
+     :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-elevated: #f2f2ef;
+        --text: #0b0b0d;
+        --text-secondary: #3f444d;
+        --text-muted: #6b7078;
+        --border: #d9dbdf;
+        --input: #ffffff;
+        --glass-button-bg: transparent;
+        --glass-button-hover: transparent;
+        --glass-button-border: #d9dbdf;
+        --glass-button-hover-border: #d9dbdf;
+        --glass-button-highlight: transparent;
+    }
+    header,
+    footer,
+    nav,
+    button,
+    kbd,
+    [aria-hidden="true"] {
+        display: none !important;
+    }
+    html,
+    body {
+        min-width: 0;
+        background: #ffffff !important;
+    }
+    body {
+        color: #0b0b0d !important;
+    }
+    main,
+    article,
+    section {
+        display: block;
+    }
+    a {
+        color: inherit !important;
+        text-decoration: none !important;
+    }
+    .glass-button,
+    [class*="glass"] {
+        background: transparent !important;
+        box-shadow: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    section,
+    li,
+    img {
+        break-inside: avoid;
+    }
+    h1,
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+}
