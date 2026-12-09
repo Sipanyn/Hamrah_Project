@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { createServer, defineConfig, loadEnv, type PreviewServer, type ViteDevServer } from "vite";
+import { createServer, loadEnv, type PreviewServer, type ViteDevServer } from "vite";
+import { defineConfig } from "vitest/config";
 import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
 const API_ROUTES = "team|projects|blog|contact|member-pdf";
@@ -77,5 +78,11 @@ export default defineConfig(({ mode }) => {
 
     server: { host: true },
     preview: { host: true },
+    test: {
+      environment: "jsdom",
+      setupFiles: ["./src/test/setup.ts"],
+      css: false,
+      include: ["src/**/*.test.{ts,tsx}", "api/**/*.test.ts"],
+    },
   };
 });

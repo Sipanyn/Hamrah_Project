@@ -9,7 +9,11 @@ Vite, React Router, Tailwind CSS, and Hygraph-backed API routes.
 - Shared CMS data providers for team members, projects, and posts.
 - Shareable project search and member/technology filters (`q`, `member`, `tag`).
 - English/Persian locale switching, RTL/LTR layout, and persistent theme.
-- PDF résumé generation through the Vercel API.
+- Command palette with `Ctrl+K` / `Cmd+K` (also from the header search button):
+  jump to any page, member, project, or post; switch theme and language.
+- Clean printable résumé (`Print résumé` button or browser print) alongside the
+  PDF download.
+- Unit tests with Vitest + Testing Library.
 
 ## Local development
 
@@ -17,6 +21,7 @@ Vite, React Router, Tailwind CSS, and Hygraph-backed API routes.
 npm ci
 npm run dev
 npm run lint
+npm test
 npm run build
 ```
 
@@ -42,5 +47,6 @@ Vercel API. Set `API_ORIGIN` to the Vercel origin without a trailing slash. CMS 
 
 ## Quality gates
 
-GitHub Actions runs dependency installation, security audit, lint, and build.
+GitHub Actions runs dependency installation, security audit, lint, unit tests,
+and build on every push and pull request to `main`.
 See `AGENTS.md` for contribution rules and `AI-USAGE.md` for the AI disclosure.

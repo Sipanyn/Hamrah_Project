@@ -9,6 +9,7 @@ import styles from "./member-resume.module.css";
 type Copy = {
   eyebrow: string;
   resume: string;
+  print: string;
   downloading: string;
   back: string;
   socialLinks: string;
@@ -58,14 +59,23 @@ export default function MemberResumeHero({
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
             {!isPrint && (
-              <GlassButton
-                type="button"
-                size="md"
-                onClick={onDownload}
-                disabled={downloading}
-              >
-                {downloading ? copy.downloading : copy.resume}
-              </GlassButton>
+              <>
+                <GlassButton
+                  type="button"
+                  size="md"
+                  onClick={onDownload}
+                  disabled={downloading}
+                >
+                  {downloading ? copy.downloading : copy.resume}
+                </GlassButton>
+                <GlassButton
+                  type="button"
+                  size="md"
+                  onClick={() => window.print()}
+                >
+                  {copy.print}
+                </GlassButton>
+              </>
             )}
 
             {member.available && <AvailableBadge locale={locale} />}

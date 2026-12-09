@@ -45,7 +45,7 @@ export default function BlogPostDetails(): React.ReactElement {
     </div>
     <div className={styles.container}>
       <BlogPostMeta post={post} locale={locale} minutes={t.minutes} />
-      <BlogPostContent post={post} related={related} locale={locale} relatedLabel={t.related} />
+      <BlogPostContent post={post} related={related} locale={locale} relatedLabel={t.related} viewResumeLabel={t.viewResume} />
     </div>
   </article>;
 }

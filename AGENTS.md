@@ -21,6 +21,7 @@ headlessly with `puppeteer-core` + `@sparticuz/chromium`.
 | `npm ci` | Install exactly the locked dependencies (Node 22+). |
 | `npm run dev` | Vite dev server; also executes the real `api/*` handlers locally via the `localApi()` middleware in `vite.config.ts`. |
 | `npm run lint` | `oxlint` — must finish with zero warnings and zero errors. |
+| `npm test` | `vitest run` — unit tests (`.test.ts(x)` in `src/` and `api/`); must pass. |
 | `npm run build` | `tsc -b && vite build` — must succeed; type errors fail the build. |
 | `npm run preview` | Serve the production build locally. |
 
@@ -96,11 +97,21 @@ endpoint in a handler — read it from `process.env` like `api/team.ts` does.
 ## Before you commit
 
 1. `npm run lint` → zero warnings, zero errors.
-2. `npm run build` → green.
-3. Smoke-test both locales (EN and FA/RTL) on every page you touched.
-4. If you changed layout or CSS, verify no horizontal overflow at 320px.
-5. Update `README.md` when routes, env vars, or project structure change,
+2. `npm test` → all unit tests green.
+3. `npm run build` → green.
+4. Smoke-test both locales (EN and FA/RTL) on every page you touched.
+5. If you changed layout or CSS, verify no horizontal overflow at 320px.
+6. Update `README.md` when routes, env vars, or project structure change,
    and keep `AI-USAGE.md` honest about what AI contributed.
+
+## Testing
+
+Unit tests live next to the code they cover (`*.test.ts` / `*.test.tsx`) and
+run with Vitest + Testing Library in jsdom (`vite.config.ts` holds the `test`
+config, `src/test/setup.ts` loads jest-dom matchers). Cover pure helpers and
+hooks (search normalization, data merging, URL filters, preferences) and
+keyboard-driven components such as the command palette. New behavior needs a
+test; a bug fix needs a test that first reproduces the bug.
 
 ## Where the data comes from
 

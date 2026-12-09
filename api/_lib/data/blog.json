@@ -4,7 +4,7 @@
             "author": {
                 "slug": "elaheh-ghelichi",
                 "name": { "en": "Elaheh Ghelichi", "fa": "الهه قلیچی" },
-                "role": { "en": "Froented Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
+                "role": { "en": "Frontend Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
                 "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejd5e36f0i06pf5x7w2pe5"
             },
             "publishedAt": "2026-12-07T23:00:00+00:00",
@@ -107,7 +107,7 @@
             "author": {
                 "slug": "elaheh-ghelichi",
                 "name": { "en": "Elaheh Ghelichi", "fa": "الهه قلیچی" },
-                "role": { "en": "Froented Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
+                "role": { "en": "Frontend Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
                 "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejd5e36f0i06pf5x7w2pe5"
             },
             "publishedAt": "2026-12-07T23:00:00+00:00",
@@ -298,7 +298,7 @@
             "author": {
                 "slug": "elaheh-ghelichi",
                 "name": { "en": "Elaheh Ghelichi", "fa": "الهه قلیچی" },
-                "role": { "en": "Froented Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
+                "role": { "en": "Frontend Developer", "fa": "توسعه‌دهنده فرانت‌اند" },
                 "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxejd5e36f0i06pf5x7w2pe5"
             },
             "publishedAt": "2026-12-04T23:00:00+00:00",
@@ -564,6 +564,97 @@
                 ]
             },
             "sections": { "en": [], "fa": [] }
+        },
+{
+            "slug": "shareable-filters",
+            "author": {
+                "slug": "yasamin-elmi",
+                "name": {
+                    "en": "Yasamin Elmi",
+                    "fa": "یاسمین علمی"
+                },
+                "role": {
+                    "en": "Frontend Developer",
+                    "fa": "توسعه دهنده فرانت‌اند"
+                },
+                "avatar": "https://ap-south-1.graphassets.com/cmwrwkwo60qfj06ms9cbfdia1/cmxekvocw6mmm06pf4lxs1nxg"
+            },
+            "publishedAt": "2026-12-03T23:00:00+00:00",
+            "tag": "decision",
+            "cover": "",
+            "title": {
+                "en": "Filters that survive a page refresh",
+                "fa": "فیلترهایی که با رفرش صفحه از بین نمی‌روند"
+            },
+            "seoTitle": {
+                "en": "Filters that survive a page refresh",
+                "fa": "فیلترهایی که با رفرش صفحه از بین نمی‌روند"
+            },
+            "excerpt": {
+                "en": "Why we moved the projects search, member and tag filters into the URL — and what that changed for sharing links.",
+                "fa": "چرا جست‌وجوی پروژه‌ها و فیلترهای عضو و برچسب را به آدرس صفحه منتقل کردیم و این کار لینک‌ها را چه تغییری داد."
+            },
+            "metaDescription": {
+                "en": "How we made the projects page search and filters shareable by keeping them in the URL with React Router search params.",
+                "fa": "چطور جست‌وجو و فیلترهای صفحه پروژه‌ها را با پارامترهای آدرس در React Router قابل اشتراک کردیم."
+            },
+            "readingMinutes": null,
+            "intro": {
+                "en": [
+                    "The projects page has a search box, a member filter and a tag filter. Our first version kept all of that in component state, which meant the filters vanished on every reload and the filtered view was impossible to share. If I filtered the list to Sipan's React projects and sent the link to a teammate, they landed on the unfiltered page and had to redo my steps.",
+                    "We decided to move the whole filter state into the URL as search params, and it turned out to be one of those decisions that pays for itself again and again."
+                ],
+                "fa": [
+                    "صفحه پروژه‌ها یک باکس جست‌وجو، یک فیلتر عضو و یک فیلتر برچسب دارد. نسخه اول ما همه این‌ها را در state کامپوننت نگه می‌داشت؛ یعنی با هر بار رفرش، فیلترها از بین می‌رفتند و دیدنِ نتیجه فیلترشده قابل اشتراک نبود. اگر فهرست را به پروژه‌های ری‌اکت سیپان محدود می‌کردم و لینک را برای هم‌تیمی‌ام می‌فرستادم، او به صفحه بدون فیلتر می‌رسید و باید همه کارها را از نو انجام می‌داد.",
+                    "تصمیم گرفتیم کل وضعیت فیلترها را به صورت پارامترهای جست‌وجو به آدرس صفحه منتقل کنیم و این تصمیم یکی از آن تصمیم‌هایی شد که بارها و بارها جواب داد."
+                ]
+            },
+            "sections": {
+                "en": [
+                    {
+                        "heading": "URL as the single source of truth",
+                        "paragraphs": [
+                            "React Router gives us useSearchParams, so q, member and tag now live in the address bar. The list is derived from those params, not stored beside them, so there is exactly one source of truth. Reloading, going back, or opening the link on another device all render the same filtered list.",
+                            "The back button became a feature by accident: changing a filter pushes a history entry, so stepping back undoes the last filter change just like on any ordinary website."
+                        ]
+                    },
+                    {
+                        "heading": "Small details that mattered",
+                        "paragraphs": [
+                            "We normalize Persian text before comparing it, so searching for مhubbara-style variants like different forms of ی and ک still matches, and Persian digits like ۴۰۴ match their ASCII twins.",
+                            "Empty and default states are cleaned out of the URL, so the plain /projects link stays short and tidy instead of growing q=&member=&tag= junk."
+                        ]
+                    },
+                    {
+                        "heading": "What we would tell our past selves",
+                        "paragraphs": [
+                            "If a page state is worth keeping, it is probably worth sharing. Putting it in the URL cost us almost nothing — no new library, no extra requests — and removed a whole class of 'send me a screenshot' conversations. The filtered link is now the deliverable."
+                        ]
+                    }
+                ],
+                "fa": [
+                    {
+                        "heading": "آدرس، تنها منبع حقیقت",
+                        "paragraphs": [
+                            "React Router و قابلیت useSearchParams به ما کمک کردند تا q، member و tag در نوار آدرس زندگی کنند. فهرست از همین پارامترها ساخته می‌شود و نسخه جداگانه‌ای از آن‌ها ذخیره نمی‌شود؛ پس فقط یک منبع حقیقت وجود دارد. رفرش کردن، دکمه Back یا باز کردن لینک روی دستگاه دیگر، همگی همین نتیجه فیلترشده را نشان می‌دهند.",
+                            "دکمه Back هم بی‌آنکه برنامه‌ریزی کرده باشیم به یک قابلیت تبدیل شد: هر تغییر فیلتر یک رکورد در تاریخچه مرورگر می‌سازد و پس گرفتن آخرین فیلتر دقیقاً مثل هر سایت دیگری کار می‌کند."
+                        ]
+                    },
+                    {
+                        "heading": "جزئیات کوچکی که مهم بودند",
+                        "paragraphs": [
+                            "قبل از مقایسه، متن فارسی را نرمال‌سازی می‌کنیم؛ بنابراین شکل‌های مختلف ی و ک با هم مطابقت دارند و ارقام فارسی مثل ۴۰۴ با معادل انگلیسی‌شان برابر در نظر گرفته می‌شوند.",
+                            "حالت‌های پیش‌فرض و خالی از آدرس پاک می‌شوند تا لینک ساده /projects کوتاه و مرتب بماند و به شکل q=&member=&tag= شلوغ نشود."
+                        ]
+                    },
+                    {
+                        "heading": "چه چیزی به خود گذشته‌مان می‌گفتیم",
+                        "paragraphs": [
+                            "اگر وضعیت یک صفحه ارزش نگه‌داشتن دارد، احتمالاً ارزش به‌اشتراک‌گذاشتن هم دارد. انتقال آن به آدرس تقریباً هیچ هزینه‌ای نداشت — نه کتابخانه جدید و نه درخواست اضافه — و یک دسته کامل از گفت‌وگوهای «اسکرین‌شات بفرست» را حذف کرد. حالا لینک فیلترشده خودِ خروجی است."
+                        ]
+                    }
+                ]
+            }
         }
     ]
 }

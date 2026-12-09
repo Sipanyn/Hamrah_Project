@@ -110,3 +110,39 @@ content, secrets, or deployment settings were created or modified by AI —
 except the cleanup of leaked tokens from `.env.example` described above.
 Every AI-generated change went through the lint/build gates listed above and
 is split into reviewable commits/patches rather than one bulk drop.
+
+## Round 4 — Dec 9, 2026 (final review checklist)
+
+An AI coding agent performed a third review round against the capstone
+checklist:
+
+- **Scroll bug fix:** added `<ScrollRestoration />` to `site-layout.tsx` so
+  navigating between pages (e.g. opening a member résumé) scrolls to the top,
+  and back/forward restores the previous position.
+- **Author → résumé link:** the author block on a post page is now a link to
+  that member's résumé page (`/team/:slug`), with bilingual labels.
+- **Command palette (`Ctrl+K` / `Cmd+K`)** — new `src/components/command-palette/`
+  (context + provider + palette + copy + styles): searches pages, members,
+  projects, and posts, and runs theme/language commands. A header search
+  button opens it too.
+- **Vitest unit tests** (36 tests, 6 files): search normalization and filter
+  options, `useListSearch` URL behavior, post helpers, Hygraph `mergePosts`,
+  preferences storage, and the command palette (open/filter/navigate/theme).
+  Added `test`/`test:watch` scripts, jsdom test setup, and a `Run unit tests`
+  step to `.github/workflows/ci.yml`.
+- **Printable résumé:** global `@media print` rules (light ink-friendly
+  palette, no chrome) plus résumé-specific print layout and a
+  "Print résumé" button next to the PDF download.
+- **Small fixes:** added the missing `public/favicon.svg` (was a 404), fixed
+  the "Froented Developer" typo in the local snapshots, and added an eighth
+  snapshot post authored by Yasamin (shareable filters) — the CMS copy of
+  that post still needs to be created by the team.
+- **Docs:** README (features + test command), AGENTS.md (test commands and a
+  Testing section) updated to match.
+
+Verified in this round: `npm run lint` (0/0), `npm test` (36/36),
+`npm run build` (green), `npm audit --audit-level=high` (0 vulnerabilities),
+and a `vite preview` smoke test (`/`, `/favicon.svg`, `/api/blog`,
+`/api/team` all respond). Not verified here (no Docker/CI runners in the
+agent sandbox): a real `docker build`/`docker run` and the actual GitHub
+Actions run — both must be done by the team after merging.
