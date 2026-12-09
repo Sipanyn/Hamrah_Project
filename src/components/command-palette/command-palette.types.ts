@@ -12,6 +12,7 @@ export type CommandIcon =
   | "project"
   | "post"
   | "theme"
+  | "sun"
   | "language";
 
 export type CommandItem = {
