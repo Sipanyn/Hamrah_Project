@@ -1,7 +1,21 @@
-
 import type { Page } from "puppeteer-core";
 
 const WIDTH = 1200;
+const VIEWPORT_HEIGHT = 900;
+
+async function waitForImages(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const images = Array.from(document.images);
+
+    for (const image of images) {
+      image.loading = "eager";
+    }
+
+    await Promise.all(
+      images.map((image) => image.decode().catch(() => undefined)),
+    );
+  });
+}
 
 export async function preparePdfPage(
   page: Page,
@@ -12,7 +26,7 @@ export async function preparePdfPage(
 ) {
   await page.setViewport({
     width: WIDTH,
-    height: 900,
+    height: VIEWPORT_HEIGHT,
   });
 
   await page.evaluateOnNewDocument((lang, mode) => {
@@ -34,7 +48,12 @@ export async function preparePdfPage(
     timeout: 15000,
   });
 
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+
+  await waitForImages(page);
+
   await page.emulateMediaType("screen");
 
   await page.addStyleTag({
