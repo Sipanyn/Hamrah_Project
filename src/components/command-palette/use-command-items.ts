@@ -29,7 +29,8 @@ export function useCommandItems(query: string) {
       {
         id: "action-theme",
         group: "actions",
-        icon: "theme",
+        // The icon shows the mode you will switch to: sun in dark, moon in light.
+        icon: theme === "dark" ? "sun" : "theme",
         label: t.toggleTheme(theme === "dark" ? t.light : t.dark),
         keywords: locale === "fa" ? "theme پوسته تاریک روشن" : "theme dark light",
         run: toggleTheme,
